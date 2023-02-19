@@ -1,3 +1,17 @@
+# JParse is fast
+<img width="875" alt="image" src="https://user-images.githubusercontent.com/382678/219976362-2c2e88c7-dc26-4ceb-b9d6-ba664c1ca246.png">
+
+<img width="1196" alt="image" src="https://user-images.githubusercontent.com/382678/219976407-eb8200f1-d038-44e2-bea7-504181fc2f52.png">
+
+<img width="1196" alt="image" src="https://user-images.githubusercontent.com/382678/219976427-4aa88b85-69e3-49a2-9301-4d28f4ea4d8f.png">
+
+<img width="1164" alt="image" src="https://user-images.githubusercontent.com/382678/219976440-10ca4901-4a81-4d44-87e4-0fc970955fd4.png">
+
+<img width="1138" alt="image" src="https://user-images.githubusercontent.com/382678/219976452-6015cf98-36ab-4f42-a070-9dcada610cec.png">
+
+Although JParse might be fast. Jackson, for example, is well-known and has 15 to 20 years of maturity (bug fixes). 
+Unless you are looking for a small JSON parser, you are always better off using Jackson. 
+JParse is excellent for folks who want to either embed a parser (copy and paste JParse into their project giving credit to JParse, of course) or want a lightweight JSON parser that works well for things like AWS Lambda or a Docker image. If you want powerful JSON parsing with a small footprint, JParse is your pick. 
 
 #### Parsing normal JSON
 
