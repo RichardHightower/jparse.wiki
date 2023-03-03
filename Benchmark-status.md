@@ -1,3 +1,35 @@
+# Benchmarks after compliance and adding a fast mode for string encode 
+
+```
+Benchmark                                 Mode  Cnt        Score   Error  Units
+BenchMark.readGlossaryEventFastJParse    thrpt    2  1544378.371          ops/s
+BenchMark.readGlossaryEventStrictJParse  thrpt    2  1350973.258          ops/s
+BenchMark.readGlossaryFastJParse         thrpt    2  1009812.240          ops/s
+BenchMark.readGlossaryStrictJParse       thrpt    2   768033.147          ops/s
+BenchMark.readNatsJsonGlossary           thrpt    2   263061.790          ops/s
+
+
+
+Benchmark                                 Mode  Cnt        Score   Error  Units
+BenchMark.readGlossaryEventFastJParse    thrpt    2  1529200.975          ops/s
+BenchMark.readGlossaryEventStrictJParse  thrpt    2  1310883.760          ops/s
+BenchMark.readGlossaryFastJParse         thrpt    2  1028468.789          ops/s
+BenchMark.readGlossaryStrictJParse       thrpt    2   758091.145          ops/s
+BenchMark.readNatsJsonGlossary           thrpt    2   257347.380          ops/s
+
+
+
+Benchmark                                 Mode  Cnt        Score   Error  Units
+BenchMark.readGlossaryEventFastJParse    thrpt    2  1519677.703          ops/s
+BenchMark.readGlossaryEventStrictJParse  thrpt    2  1410075.141          ops/s
+BenchMark.readGlossaryFastJParse         thrpt    2   991175.767          ops/s
+BenchMark.readGlossaryStrictJParse       thrpt    2   795776.224          ops/s
+BenchMark.readNatsJsonGlossary           thrpt    2   259346.737          ops/s
+
+```
+
+# BenchMark after Token Type Enum refactor and improving error messages 2/15/2023
+
 ```
 Benchmark                         Mode  Cnt       Score   Error  Units
 BenchMark.readWebJSONJParse      thrpt    2  214720.377          ops/s
