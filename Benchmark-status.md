@@ -1,4 +1,4 @@
-# Benchmarks after compliance and adding a fast mode for string encode 
+# Benchmarks after compliance and adding a fast mode for string encode 4/2/2023
 
 ```
 Benchmark                                 Mode  Cnt        Score   Error  Units
