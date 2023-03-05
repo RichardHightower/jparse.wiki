@@ -1,3 +1,45 @@
+# Benchamrk Jackson vs. JParse on 4/5/2023
+
+```
+
+Full suite with Jackson vs JParse with some tuning 
+
+Benchmark                               Mode  Cnt        Score   Error  Units
+BenchMark.jParseFastBigDecimalArray    thrpt    2  1215124.826          ops/s
+BenchMark.jParseStrictBigDecimalArray  thrpt    2  1039492.869          ops/s
+BenchMark.jacksonBigDecimalArray       thrpt    2   690981.569          ops/s
+
+BenchMark.jParseFastBigIntArray        thrpt    2   912159.889          ops/s
+BenchMark.jacksonBigIntArray           thrpt    2   897758.697          ops/s
+BenchMark.jParseStrictBigIntArray      thrpt    2   682459.819          ops/s
+
+BenchMark.jParseFastDoubleArrayFast    thrpt    2   908428.768          ops/s
+BenchMark.jParseStrictDoubleArrayFast  thrpt    2   803214.061          ops/s
+BenchMark.jParseFastDoubleArray        thrpt    2   790712.225          ops/s
+BenchMark.jParseStrictDoubleArray      thrpt    2   699304.157          ops/s
+BenchMark.jacksonDoubleArray           thrpt    2   647033.152          ops/s
+
+BenchMark.jParseFastFloatArrayFast     thrpt    2   901698.329          ops/s
+BenchMark.jParseStrictFloatArrayFast   thrpt    2   812076.799          ops/s
+BenchMark.jParseFastFloatArray         thrpt    2   778261.188          ops/s
+BenchMark.jParseStrictFloatArray       thrpt    2   707744.269          ops/s
+BenchMark.jacksonFloatArray            thrpt    2   484756.380          ops/s
+
+BenchMark.jParseFastIntArray           thrpt    2  1530011.397          ops/s
+BenchMark.jacksonIntArray              thrpt    2  1155919.401          ops/s
+BenchMark.jParseStrictIntArray         thrpt    2  1028120.461          ops/s
+BenchMark.jParseFastIntArrayFast       thrpt    2   967096.072          ops/s
+BenchMark.jParseStrictIntArrayFast     thrpt    2   727882.654          ops/s
+
+BenchMark.jParseFastLongArray          thrpt    2  1591470.201          ops/s
+BenchMark.jacksonLongArray             thrpt    2  1073341.474          ops/s
+BenchMark.jParseStrictLongArray        thrpt    2  1000679.844          ops/s
+BenchMark.jParseFastLongArrayFast      thrpt    2   971806.552          ops/s
+BenchMark.jParseStrictLongArrayFast    thrpt    2   707145.346          ops/s
+
+JParse is faster than Jackson with every type of number array parses, including all primitives. 
+```
+
 # Benchmarks after compliance and adding a fast mode for string encode 4/2/2023
 
 ```
