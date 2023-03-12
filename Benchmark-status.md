@@ -1,3 +1,32 @@
+# Benchamrk Jackson vs. JParse on 4/11/2023
+
+```
+Benchmark                            Mode  Cnt        Score   Error  Units
+BenchMark.readGlossaryJParseFast    thrpt    2  1046168.418          ops/s
+BenchMark.readGlossaryJParseStrict  thrpt    2   834228.472          ops/s
+BenchMark.readGlossaryJackson       thrpt    2   480766.582          ops/s
+BenchMark.readGlossaryJsonIter      thrpt    2   518097.711          ops/s
+
+BenchMark.readWebJSONJParseFast     thrpt    2   239626.169          ops/s
+BenchMark.readWebJSONJParseStrict   thrpt    2   221463.913          ops/s
+BenchMark.readWebJsonJackson        thrpt    2   107875.826          ops/s
+BenchMark.readWebJsonJsonIter       thrpt    2   119422.797          ops/s
+
+
+Benchmark                          Mode  Cnt        Score   Error  Units
+BenchMark.jParseFastFloatArray    thrpt    2   905004.563          ops/s
+BenchMark.jParseStrictFloatArray  thrpt    2   794882.120          ops/s
+BenchMark.jacksonFloatArray       thrpt    2   474279.220          ops/s
+BenchMark.jsonIteratorFloatArray  thrpt    2   555286.375          ops/s
+
+
+BenchMark.jParseFastLongArray     thrpt    2  1648877.964          ops/s
+BenchMark.jacksonLongArray        thrpt    2  1138840.199          ops/s
+BenchMark.jParseStrictLongArray   thrpt    2   999877.457          ops/s
+BenchMark.jsonIteratorLongArray   thrpt    2   627151.074          ops/s
+```
+
+
 # Benchamrk Jackson vs. JParse on 4/5/2023
 
 ```
