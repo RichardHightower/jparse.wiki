@@ -1,0 +1,19 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.path.PathParser.parseIndexOrKey
+
+    participant source as CharSource
+    participant parser as PathParser
+    participant tokens as TokenList
+
+    source->>parser: parseIndexOrKey(source, ch, tokens)
+    Note over parser: Parsing index or key
+
+    alt Numeric character
+        parser-->>parser: parseIndex(source, startIndex, tokens, ch)
+    else Single quote
+        parser-->>parser: parseKeyWithQuotes(source, startIndex + 1, tokens, ch)
+    else ETX (end of text)
+        parser->>parser: throw new IllegalStateException("reached end")
+    else Other character
+        parser->>parser: throw new IllegalStateException("Unable to understand char " + ch + " index " + source.getIndex())
+    end

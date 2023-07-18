@@ -1,0 +1,32 @@
+sequenceDiagram
+    title Sequence Diagram for PathParser.parseIndex
+
+    participant source as CharSource
+    participant tokens as TokenList
+    participant ch as char
+
+    source->>PathParser.parseIndex: Call parseIndex()
+
+    PathParser.parseIndex->>ch: Loop: while (true)
+    alt Numeric character
+        ch->>ParseConstants.NUM_0: Case NUM_0
+        ch->>ParseConstants.NUM_1: Case NUM_1
+        ch->>ParseConstants.NUM_2: Case NUM_2
+        ch->>ParseConstants.NUM_3: Case NUM_3
+        ch->>ParseConstants.NUM_4: Case NUM_4
+        ch->>ParseConstants.NUM_5: Case NUM_5
+        ch->>ParseConstants.NUM_6: Case NUM_6
+        ch->>ParseConstants.NUM_7: Case NUM_7
+        ch->>ParseConstants.NUM_8: Case NUM_8
+        ch->>ParseConstants.NUM_9: Case NUM_9
+    else Index bracket end token
+        ch->>ParseConstants.INDEX_BRACKET_END_TOKEN: Case INDEX_BRACKET_END_TOKEN
+        ParseConstants.INDEX_BRACKET_END_TOKEN->>tokens: Break loop
+    else ETX
+        ch->>ParseConstants.ETX: Case ETX
+        ParseConstants.ETX-->>PathParser.parseIndex: Throw IllegalStateException: "reached end"
+    else Default
+        ch->>ParseConstants.DEFAULT: Case Default
+        ParseConstants.DEFAULT-->>PathParser.parseIndex: Throw IllegalStateException: "Unable to understand char " + ch + " index " + source.getIndex()
+    end
+    PathParser.parseIndex-->>tokens: Add Token

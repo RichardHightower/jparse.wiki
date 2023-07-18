@@ -1,0 +1,45 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.path.PathParser.parseKeyWithQuotes
+    participant source as CharSource
+    participant tokens as TokenList
+    participant ch as char
+    participant API as io.nats.jparse.path.PathParser
+    participant Consumer as io.nats.jparse.path.PathParser
+    
+    Note right of API: A note
+    source->>API: parseKeyWithQuotes(source, startIndex, tokens, ch)
+    
+    loop Loop example
+        Note right of API: Another note
+        source->>API: next()
+        API-->Consumer: ch = (char) source.next()
+        alt Alternative example
+            Note right of API: Option 1
+            opt Option 2
+                Note right of API: when the booking process fails
+                API-->Consumer: show failure
+                Consumer-->API: end
+            end
+        end
+        API->>Consumer: continue
+    end
+    
+    API->>source: getIndex()
+    Note right of API: final int endIndex = source.getIndex()
+    API->>source: nextSkipWhiteSpace()
+    
+    opt If condition
+        API->>tokens: add new Token
+    else
+        throw new IllegalStateException
+    end
+    
+    tokens->>API: add new Token
+    Consumer->>tokens: add new Token
+    Consumer->>API: nextSkipWhiteSpace()
+    
+    opt If condition
+        Consumer->>Consumer: throw new IllegalStateException
+    else
+        throw new IllegalStateException
+    end

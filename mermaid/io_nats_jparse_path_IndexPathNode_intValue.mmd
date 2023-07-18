@@ -1,0 +1,11 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.path.IndexPathNode.intValue
+
+    participant IndexPathNode
+    participant source
+    participant token
+    participant int
+
+    IndexPathNode->source: getInt(startIndex, endIndex)
+    source->int: int value
+    int-->IndexPathNode: return int value

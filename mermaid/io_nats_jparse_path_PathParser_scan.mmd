@@ -1,78 +1,22 @@
 sequenceDiagram
     title UML Sequence Diagram for io.nats.jparse.path.PathParser.scan
-
     participant source as CharSource
     participant tokens as TokenList
-    participant A as io.nats.jparse.path.PathParser
-    participant B as io.nats.jparse.path.PathParser
-
-    Note right of A: A note
-
-    source->>A: scan(source, tokens)
-    loop loop
-        ch = (char) source.next()
-        switch(ch)
-            case ParseConstants.INDEX_BRACKET_START_TOKEN:
-                B->>A: parseIndexOrKey(source, (char) source.next(), tokens)
-            case ParseConstants.A:
-                //'B';
-                //'C';
-                //'D';
-                //'E';
-                //'F';
-                //'G';
-                //'H';
-                //'I';
-                //'J';
-                //'K';
-                //'L';
-                //'M';
-                //'N';
-                //'O';
-                //'P';
-                //'Q';
-                //'R';
-                //'S';
-                //'T';
-                //'U';
-                //'V';
-                //'W';
-                //'X';
-                //'Y';
-                //'Z';
-                //'a';
-                //'b';
-                //'c';
-                //'d';
-                //'e';
-                //'f';
-                //'g';
-                //'h';
-                //'i';
-                //'j';
-                //'k';
-                //'l';
-                //'m';
-                //'n';
-                //'o';
-                //'p';
-                //'q';
-                //'r';
-                //'s';
-                //'t';
-                //'u';
-                //'v';
-                //'w';
-                //'x';
-                //'y';
-                //'z';
-                A->>A: parseKeyName(source, ch, tokens)
-            case ParseConstants.DOT:
-                A->>A: parseKeyName(source, (char) source.next(), tokens)
-            case ParseConstants.ETX:
-                break loop
-            else
-                throw new IllegalStateException("Unable to understand char " + ch + " index " + source.getIndex())
+    participant PathParser as io.nats.jparse.path.PathParser
+    
+    source->>PathParser: scan(source, tokens)
+    alt ch is INDEX_BRACKET_START_TOKEN
+        source-->>PathParser: next()
+        PathParser->>PathParser: parseIndexOrKey(source, nextCh, tokens)
+    else ch is A, B, C, ... or Z, a, b, c, ... or z
+        source-->>PathParser: next()
+        PathParser->>PathParser: parseKeyName(source, ch, tokens)
+    else ch is DOT
+        source-->>PathParser: next()
+        PathParser->>PathParser: parseKeyName(source, nextCh, tokens)
+    else ch is ETX
+        break
+    else
+        throw new IllegalStateException("Unable to understand char " + ch + " index " + source.getIndex())
     end
-
-    B->>A: return tokens
+    PathParser-->>source: return tokens

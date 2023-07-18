@@ -1,0 +1,133 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.path.PathParser.parseKeyName
+    participant source as CharSource
+    participant tokens as TokenList
+    participant parser as PathParser
+
+    source->parser: parseKeyName(source, ch, tokens)
+    loop Loop example
+        source->>source: next()
+        parser->>source: next()
+        source-->parser: ch
+        parser-->source: ch
+        parser->>source: getIndex()
+        parser-->>tokens: add(new Token(startIndex, endIndex, TokenTypes.PATH_KEY_TOKEN))
+        loop Switch case
+            source-->parser: ParseConstants.A
+            parser-->parser: continue
+            source-->parser: ParseConstants.B
+            parser-->parser: continue
+            source-->parser: ParseConstants.C
+            parser-->parser: continue
+            source-->parser: ParseConstants.D
+            parser-->parser: continue
+            source-->parser: ParseConstants.E
+            parser-->parser: continue
+            source-->parser: ParseConstants.F
+            parser-->parser: continue
+            source-->parser: ParseConstants.G
+            parser-->parser: continue
+            source-->parser: ParseConstants.H
+            parser-->parser: continue
+            source-->parser: ParseConstants.I
+            parser-->parser: continue
+            source-->parser: ParseConstants.J
+            parser-->parser: continue
+            source-->parser: ParseConstants.K
+            parser-->parser: continue
+            source-->parser: ParseConstants.L
+            parser-->parser: continue
+            source-->parser: ParseConstants.M
+            parser-->parser: continue
+            source-->parser: ParseConstants.N
+            parser-->parser: continue
+            source-->parser: ParseConstants.O
+            parser-->parser: continue
+            source-->parser: ParseConstants.P
+            parser-->parser: continue
+            source-->parser: ParseConstants.Q
+            parser-->parser: continue
+            source-->parser: ParseConstants.R
+            parser-->parser: continue
+            source-->parser: ParseConstants.S
+            parser-->parser: continue
+            source-->parser: ParseConstants.T
+            parser-->parser: continue
+            source-->parser: ParseConstants.U
+            parser-->parser: continue
+            source-->parser: ParseConstants.V
+            parser-->parser: continue
+            source-->parser: ParseConstants.W
+            parser-->parser: continue
+            source-->parser: ParseConstants.X
+            parser-->parser: continue
+            source-->parser: ParseConstants.Y
+            parser-->parser: continue
+            source-->parser: ParseConstants.Z
+            parser-->parser: continue
+            source-->parser: ParseConstants.A_
+            parser-->parser: continue
+            source-->parser: ParseConstants.B_
+            parser-->parser: continue
+            source-->parser: ParseConstants.C_
+            parser-->parser: continue
+            source-->parser: ParseConstants.D_
+            parser-->parser: continue
+            source-->parser: ParseConstants.E_
+            parser-->parser: continue
+            source-->parser: ParseConstants.F_
+            parser-->parser: continue
+            source-->parser: ParseConstants.G_
+            parser-->parser: continue
+            source-->parser: ParseConstants.H_
+            parser-->parser: continue
+            source-->parser: ParseConstants.I_
+            parser-->parser: continue
+            source-->parser: ParseConstants.J_
+            parser-->parser: continue
+            source-->parser: ParseConstants.K_
+            parser-->parser: continue
+            source-->parser: ParseConstants.L_
+            parser-->parser: continue
+            source-->parser: ParseConstants.M_
+            parser-->parser: continue
+            source-->parser: ParseConstants.N_
+            parser-->parser: continue
+            source-->parser: ParseConstants.O_
+            parser-->parser: continue
+            source-->parser: ParseConstants.P_
+            parser-->parser: continue
+            source-->parser: ParseConstants.Q_
+            parser-->parser: continue
+            source-->parser: ParseConstants.R_
+            parser-->parser: continue
+            source-->parser: ParseConstants.S_
+            parser-->parser: continue
+            source-->parser: ParseConstants.T_
+            parser-->parser: continue
+            source-->parser: ParseConstants.U_
+            parser-->parser: continue
+            source-->parser: ParseConstants.V_
+            parser-->parser: continue
+            source-->parser: ParseConstants.W_
+            parser-->parser: continue
+            source-->parser: ParseConstants.X_
+            parser-->parser: continue
+            source-->parser: ParseConstants.Y_
+            parser-->parser: continue
+            source-->parser: ParseConstants.Z_
+            parser-->parser: continue
+            source-->parser: ParseConstants.ETX
+            parser-->parser: break loop
+            source-->parser: ParseConstants.DOT
+            parser-->parser: break loop
+            source-->parser: ParseConstants.INDEX_BRACKET_START_TOKEN
+            parser-->source: getIndex()
+            parser-->>tokens: add(new Token(startIndex, endIndex, TokenTypes.PATH_KEY_TOKEN))
+            parser->>parser: parseIndexOrKey(source, (char) source.next(), tokens)
+            parser-->parser: return
+            source-->parser: default
+            parser-->parser: throw new IllegalStateException("Unable to understand char " + ch + " index " + source.getIndex())
+        end
+        parser-->tokens: add(new Token(startIndex, endIndex, TokenTypes.PATH_KEY_TOKEN))
+    end
