@@ -1,0 +1,94 @@
+sequenceDiagram
+    title UML Sequence Diagram for JsonParserFunctions.parseKeyNoEncode
+    participant Io.Nats.JParse.Parser.FuncTable.JsonParserFunctions as ParserFunctions
+    participant Io.Nats.JParse.Parser.CharSource as CharSource
+    participant TokenList
+    participant Token
+    participant ParseConstants
+    participant UnexpectedCharacterException
+
+    Note right of ParserFunctions: Public Static Method
+
+    ParserFunctions->CharSource: Call nextSkipWhiteSpace()
+    activate CharSource
+    CharSource->CharSource: Get next character
+    CharSource->ParserFunctions: Return character
+    deactivate CharSource
+
+    ParserFunctions->CharSource: Get index
+    activate CharSource
+    CharSource->CharSource: Compute startIndex
+    CharSource->CharSource: Compute tokenListIndex
+    CharSource->TokenList: Call getIndex()
+    activate TokenList
+    TokenList->TokenList: Get index
+    TokenList->ParserFunctions: Return index
+    deactivate TokenList
+    CharSource->ParserFunctions: Return startIndex
+    deactivate CharSource
+
+    ParserFunctions->TokenList: Call placeHolder()
+    activate TokenList
+    TokenList->TokenList: Add placeholder token
+    deactivate TokenList
+
+    ParserFunctions->CharSource: Switch statement
+    activate CharSource
+    CharSource->CharSource: Get next character
+    CharSource->CharSource: Compute strStartIndex
+    CharSource->CharSource: Compute strEndIndex
+    CharSource->TokenList: Call findEndString()
+    activate TokenList
+    TokenList->TokenList: Create new token
+    TokenList->CharSource: Return strEndIndex
+    deactivate TokenList
+    CharSource->TokenList: Add token to list
+    CharSource->ParserFunctions: Set found to true
+    deactivate CharSource
+
+    alt ch is ParseConstants.STRING_START_TOKEN
+        ParserFunctions->Token: Create new Token
+        activate Token
+        Token->Token: Set start and end index
+        Token->Token: Set type to STRING_TOKEN
+        deactivate Token
+        ParserFunctions->ParserFunctions: Set found to true
+    else ch is ParseConstants.OBJECT_END_TOKEN
+        ParserFunctions->TokenList: Call undoPlaceholder()
+        activate TokenList
+        TokenList->TokenList: Remove placeholder token
+        deactivate TokenList
+        ParserFunctions->ParserFunctions: Return true
+    else
+        ParserFunctions->UnexpectedCharacterException: Throw exception
+        activate UnexpectedCharacterException
+        UnexpectedCharacterException->UnexpectedCharacterException: Set message
+        UnexpectedCharacterException->UnexpectedCharacterException: Set source
+        UnexpectedCharacterException->ParserFunctions: Throw exception
+        deactivate UnexpectedCharacterException
+    end
+
+    ParserFunctions->CharSource: Call findObjectEndOrAttributeSep()
+    activate CharSource
+    CharSource->CharSource: Find object end or attribute separator
+    CharSource->ParserFunctions: Return done
+    deactivate CharSource
+
+    alt not done and found
+        ParserFunctions->TokenList: Call set()
+        activate TokenList
+        TokenList->TokenList: Set token at index
+        TokenList->CharSource: Get index
+        deactivate TokenList
+    else
+        alt found and done
+            ParserFunctions->UnexpectedCharacterException: Throw exception
+            activate UnexpectedCharacterException
+            UnexpectedCharacterException->UnexpectedCharacterException: Set message
+            UnexpectedCharacterException->UnexpectedCharacterException: Set source
+            UnexpectedCharacterException->ParserFunctions: Throw exception
+            deactivate UnexpectedCharacterException
+        end
+    end
+
+    ParserFunctions->ParserFunctions: Return done

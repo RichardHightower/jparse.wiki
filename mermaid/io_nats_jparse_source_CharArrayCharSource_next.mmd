@@ -1,0 +1,13 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayCharSource.next()
+    
+    participant CharArrayCharSource as CCS
+    participant int as I
+    
+    CCS->>I: index + 1 >= data.length?
+    I->>CCS: true
+    CCS->>I: index = data.length
+    I-->>CCS: ETX
+    
+    CCS->>I: index + 1
+    I-->>CCS: data[++index]

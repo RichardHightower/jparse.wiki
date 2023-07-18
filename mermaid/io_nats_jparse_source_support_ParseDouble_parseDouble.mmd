@@ -1,0 +1,47 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.support.ParseDouble.parseDouble()
+
+    participant chars
+    participant startIndex
+    participant endIndex
+    participant negative
+    participant i
+    participant result
+    participant ch
+    participant parseFractionPart
+    participant parseExponent
+    participant UnexpectedCharacterException
+
+    Note right of chars: char[] chars
+    Note right of startIndex: int startIndex
+    Note right of endIndex: int endIndex
+    Note right of negative: boolean negative
+    Note right of i: int i
+    Note right of result: double result
+    Note right of ch: char ch
+    Note right of parseFractionPart: result = parseFractionPart(i + 1, endIndex, chars, result)
+    Note right of parseExponent: result = parseExponent(i + 1, endIndex, chars, result)
+    Note right of UnexpectedCharacterException: throw new UnexpectedCharacterException("parsing double", "Illegal character", ch, i)
+
+    A->>chars: chars[i] == '-'
+    A->>i: i++
+    A->>loop: i < endIndex
+    loop Loop example
+        A->>ch: chars[i]
+        alt Integer case
+            A->>result: result = result * 10 + (ch - '0')
+            A->>i: i++
+        else Decimal point case
+            A->>parseFractionPart: result = parseFractionPart(i + 1, endIndex, chars, result)
+            A->>break loop
+        end
+        else Exponent case
+            A->>parseExponent: result = parseExponent(i + 1, endIndex, chars, result)
+            A->>break loop
+        end
+        else Default case
+            A->>UnexpectedCharacterException: throw new UnexpectedCharacterException("parsing double", "Illegal character", ch, i)
+        end
+    end
+    A->>negative: result = -result
+    A->>result

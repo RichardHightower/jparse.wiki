@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant RootNode
+    participant Token
+    participant ObjectNode
+    participant ArrayNode
+
+    Note over RootNode: Start
+
+    RootNode->Token: Get type of rootToken
+    alt rootToken.type is OBJECT_TOKEN
+        RootNode->ObjectNode: Get children tokens from object node
+        ObjectNode-->RootNode: Return children tokens
+    else rootToken.type is ARRAY_TOKEN
+        RootNode->ArrayNode: Get children tokens from array node
+        ArrayNode-->RootNode: Return children tokens
+    else
+        RootNode->RootNode: Get children tokens using default method
+        RootNode-->RootNode: Return children tokens
+    end
+
+    Note over RootNode: End

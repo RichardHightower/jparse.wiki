@@ -1,0 +1,27 @@
+---
+title: Package io.nats.jparse.parser
+---
+classDiagram
+    class JsonParser{
+        <<Interface>>
+    }
+
+    class JsonParserBuilder{
+        -TokenEventListener tokenEventListener
+        -boolean strict
+        -boolean objectsKeysCanBeEncoded
+        -boolean allowHashComment
+        -boolean allowSlashSlashComment
+        -boolean allowSlashStarComment
+        -ParseFunction[] funcTable
+        -ParsePartFunction parseKey
+        -ParseFunction defaultFunc
+        -boolean supportNoQuoteKeys
+    }
+
+    class JsonEventParser{
+        <<Interface>>
+    }
+
+    ParseConstants <|-- JsonParser: implements
+    ParseConstants <|-- JsonEventParser: implements

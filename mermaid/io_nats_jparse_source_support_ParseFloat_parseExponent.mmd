@@ -1,0 +1,46 @@
+sequenceDiagram
+    title UML Sequence Diagram for parseExponent method
+
+    participant ParseFloat
+    participant LookupTable
+    participant UnexpectedCharacterException
+
+    ParseFloat->>ParseFloat: parseExponent(i, endIndex, chars, result)
+    ParseFloat->>LookupTable: get powersOf10
+    ParseFloat->>ParseFloat: exponentNegative = false
+    ParseFloat->>ParseFloat: exponent = 0
+    ParseFloat->>chars[i]: sign = chars[i]
+    Note over ParseFloat: switch statement
+    alt sign == '-'
+        Note right of ParseFloat: Negative exponent
+        ParseFloat->>ParseFloat: exponentNegative = true
+        ParseFloat->>ParseFloat: i++
+    else sign == '+'
+        ParseFloat->>ParseFloat: i++
+    end
+    loop while i < endIndex
+        ParseFloat->>ParseFloat: ch = chars[i]
+        Note over ParseFloat: switch statement
+        alt ch is a digit (0-9)
+            Note right of ParseFloat: Digit found
+            ParseFloat->>ParseFloat: exponent = exponent * 10 + (ch - '0')
+            ParseFloat->>ParseFloat: i++
+        else ch is not a digit
+            Note right of ParseFloat: Invalid character found
+            ParseFloat->>UnexpectedCharacterException: throw exception
+        end
+    end
+    alt exponentNegative is false
+        loop while exponent >= powersOf10.length
+            ParseFloat->>ParseFloat: result *= 1e18f
+            ParseFloat->>ParseFloat: exponent -= 18
+        end
+        ParseFloat->>LookupTable: result *= powersOf10[exponent]
+    else exponentNegative is true
+        loop while -exponent >= powersOf10.length
+            ParseFloat->>ParseFloat: result /= 1e18f
+            ParseFloat->>ParseFloat: exponent += 18
+        end
+        ParseFloat->>LookupTable: result /= powersOf10[-exponent]
+    end
+    ParseFloat-->>ParseFloat: return result

@@ -1,0 +1,16 @@
+sequenceDiagram
+    title UML Sequence Diagram - NumberNode.isInteger Method
+
+    participant NumberNode
+    participant source
+    participant this.token
+    
+    Note right of NumberNode: Check if element type is INT
+
+    NumberNode->>source: Call isInteger method\nwith start and end index of token
+
+    alt elementType is INT
+        source->>NumberNode: Return true
+    else
+        NumberNode->>NumberNode: Return false
+    end

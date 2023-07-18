@@ -1,0 +1,16 @@
+sequenceDiagram
+    title io.nats.jparse.parser.event.JsonEventStrictParser.parseNumber
+
+    participant source
+    participant event
+
+    source->>source: getIndex()
+    alt numberParse.wasFloat() is true
+        source->>source: findEndOfNumber()
+        event->>event: start(TokenTypes.FLOAT_TOKEN, startIndex, source)
+        event->>event: end(TokenTypes.FLOAT_TOKEN, numberParse.endIndex(), source)
+    else
+        source->>source: findEndOfNumber()
+        event->>event: start(TokenTypes.INT_TOKEN, startIndex, source)
+        event->>event: end(TokenTypes.INT_TOKEN, numberParse.endIndex(), source)
+    end

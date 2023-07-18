@@ -1,0 +1,44 @@
+sequenceDiagram
+    title io.nats.jparse.source.CharArrayCharSource.matchChars
+
+    participant Source
+    participant Key
+
+    Note right of Source: A note
+    
+    Source ->> Source: Get length of key
+    Source ->> Source: Get start index
+    Source ->> Source: Get end index
+    
+    alt Length = 1
+        Source ->> Source: Check if key[0] equals data[startIndex]
+    else Length = 2
+        Source ->> Source: Check if key[0] equals data[startIndex] and key[1] equals data[startIndex + 1]
+    else Length = 3
+        Source ->> Source: Check if key[0] equals data[startIndex], key[1] equals data[startIndex + 1] and key[2] equals data[startIndex + 2]
+    else Length = 4
+        Source ->> Source: Check if key[0] equals data[startIndex], key[1] equals data[startIndex + 1], key[2] equals data[startIndex + 2] and key[3] equals data[startIndex + 3]
+    else Length = 5
+        Source ->> Source: Check if key[1] equals data[startIndex + 1], key[3] equals data[startIndex + 3], key[0] equals data[startIndex], key[2] equals data[startIndex + 2] and key[4] equals data[startIndex + 4]
+    else Length = 6
+        Source ->> Source: Check if key[0] equals data[startIndex], key[5] equals data[startIndex + 5], key[3] equals data[startIndex + 3], key[1] equals data[startIndex + 1], key[2] equals data[startIndex + 2] and key[4] equals data[startIndex + 4]
+    else Length = 7
+        Source ->> Source: Check if key[0] equals data[startIndex], key[6] equals data[startIndex + 6], key[3] equals data[startIndex + 3], key[1] equals data[startIndex + 1], key[5] equals data[startIndex + 5], key[2] equals data[startIndex + 2] and key[4] equals data[startIndex + 4]
+    else Length = 8
+        Source ->> Source: Check if key[0] equals data[startIndex], key[7] equals data[startIndex + 7], key[3] equals data[startIndex + 3], key[1] equals data[startIndex + 1], key[5] equals data[startIndex + 5], key[2] equals data[startIndex + 2], key[6] equals data[startIndex + 6] and key[4] equals data[startIndex + 4]
+    else Length = 9
+        Source ->> Source: Check if key[0] equals data[startIndex], key[8] equals data[startIndex + 8], key[2] equals data[startIndex + 2], key[6] equals data[startIndex + 6], key[3] equals data[startIndex + 3], key[7] equals data[startIndex + 7], key[4] equals data[startIndex + 4], key[5] equals data[startIndex + 5] and key[1] equals data[startIndex + 1]
+    else Length = 10
+        Source ->> Source: Check if key[0] equals data[startIndex], key[9] equals data[startIndex + 9], key[6] equals data[startIndex + 6], key[3] equals data[startIndex + 3], key[7] equals data[startIndex + 7], key[2] equals data[startIndex + 2], key[4] equals data[startIndex + 4], key[5] equals data[startIndex + 5], key[1] equals data[startIndex + 1] and key[8] equals data[startIndex + 8]
+    else Length = 11
+        Source ->> Source: Check if key[0] equals data[startIndex], key[10] equals data[startIndex + 10], key[6] equals data[startIndex + 6], key[3] equals data[startIndex + 3], key[7] equals data[startIndex + 7], key[2] equals data[startIndex + 2], key[9] equals data[startIndex + 9], key[4] equals data[startIndex + 4], key[5] equals data[startIndex + 5], key[1] equals data[startIndex + 1] and key[8] equals data[startIndex + 8]
+    else Length = 12
+        Source ->> Source: Check if key[0] equals data[startIndex], key[11] equals data[startIndex + 11], key[3] equals data[startIndex + 3], key[7] equals data[startIndex + 7], key[2] equals data[startIndex + 2], key[6] equals data[startIndex + 6], key[9] equals data[startIndex + 9], key[4] equals data[startIndex + 4], key[5] equals data[startIndex + 5], key[10] equals data[startIndex + 10], key[1] equals data[startIndex + 1] and key[8] equals data[startIndex + 8]
+    else Default case
+        Source ->> Source: Check if key[start] equals data[startIndex], key[end] equals data[startIndex + end] and key[middle] equals data[startIndex + middle]
+        loop Loop example
+            Source ->> Source: Compare each character in the key with the corresponding character in the data
+        end
+    end
+
+    Source ->> Source: Return result

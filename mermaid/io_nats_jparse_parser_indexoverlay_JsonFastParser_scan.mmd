@@ -1,0 +1,34 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.parser.indexoverlay.JsonFastParser.scan
+
+    participant source as CharSource
+    participant tokens as TokenList
+    participant parser as io.nats.jparse.parser.indexoverlay.JsonFastParser
+
+    source->>source: nextSkipWhiteSpace()
+    activate source
+    source-->>parser: ch
+    activate parser
+    parser-->>parser: switch (ch)
+    alt ch = OBJECT_START_TOKEN
+        parser-->>parser: parseObject(source, tokens)
+    else ch = ARRAY_START_TOKEN
+        parser-->>parser: parseArray(source, tokens)
+    else ch = TRUE_BOOLEAN_START
+        parser-->>parser: parseTrue(source, tokens)
+    else ch = FALSE_BOOLEAN_START
+        parser-->>parser: parseFalse(source, tokens)
+    else ch = NULL_START
+        parser-->>parser: parseNull(source, tokens)
+    else ch = STRING_START_TOKEN
+        parser-->>parser: parseString(source, tokens)
+    else ch = NUM_0, NUM_1, NUM_2, NUM_3, NUM_4, NUM_5, NUM_6, NUM_7, NUM_8, NUM_9, MINUS, or PLUS
+        parser-->>parser: parseNumber(source, tokens)
+    else
+        parser-->>parser: throw UnexpectedCharacterException
+    end
+
+    parser-->>tokens: return tokens
+    deactivate parser
+    tokens-->>source: return tokens
+    deactivate source

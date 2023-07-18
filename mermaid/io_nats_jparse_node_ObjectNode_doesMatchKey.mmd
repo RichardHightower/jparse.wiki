@@ -1,0 +1,28 @@
+sequenceDiagram
+    title io.nats.jparse.node.ObjectNode.doesMatchKey for class io.nats.jparse.node.ObjectNode
+
+    participant ObjectNode
+    participant Token
+    participant StringNode
+    participant CharSequence
+
+    ObjectNode->>Token: get itemKey
+    Token->>Token: get keyToken
+    Token-->>ObjectNode: return keyToken
+
+    alt keyToken.type == TokenTypes.STRING_TOKEN
+        Token->>Token: check keyToken length
+        Token-->>ObjectNode: return keyToken length
+        ObjectNode->>Token: call StringNode constructor
+        Token->>StringNode: pass keyToken, source, objectsKeysCanBeEncoded
+        StringNode-->>Token: create StringNode
+        StringNode-->>ObjectNode: return StringNode
+        ObjectNode->>StringNode: call toString()
+        StringNode-->>ObjectNode: return string
+        ObjectNode->>CharSequence: iterate through key
+        CharSequence-->>ObjectNode: return character
+        ObjectNode->>StringNode: check if characters match
+        StringNode-->>ObjectNode: return match result
+    else
+        Token-->>ObjectNode: return false
+    end

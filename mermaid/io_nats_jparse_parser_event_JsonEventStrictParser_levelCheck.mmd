@@ -1,0 +1,14 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.parser.event.JsonEventStrictParser.levelCheck
+
+    participant Parser
+    participant CharSource
+    participant UnexpectedCharacterException
+
+    Parser->CharSource: Call levelCheck method
+    Parser->Parser: Increment nestLevel
+    Parser->Parser: Check if nestLevel is greater than ParseConstants.NEST_LEVEL
+    alt nestLevel > ParseConstants.NEST_LEVEL
+        Parser->UnexpectedCharacterException: Throw UnexpectedCharacterException
+    end
+    Parser->CharSource: Return control to calling method

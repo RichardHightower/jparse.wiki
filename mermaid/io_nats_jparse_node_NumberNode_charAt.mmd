@@ -1,0 +1,16 @@
+sequenceDiagram
+    title io.nats.jparse.node.NumberNode.charAt
+    participant NumberNode
+    participant source
+    participant ArrayIndexOutOfBoundsException
+    participant char
+    
+    NumberNode->>NumberNode: charAt(index)
+    NumberNode->>NumberNode: length()
+    NumberNode->>index: index > length()
+    alt index > length()
+        index->>ArrayIndexOutOfBoundsException: throw ArrayIndexOutOfBoundsException()
+    else
+        NumberNode->>source: source.getChartAt(token.startIndex + index)
+        source->>char: return char
+    end

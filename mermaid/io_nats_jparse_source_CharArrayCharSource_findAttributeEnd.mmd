@@ -1,0 +1,9 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.findAttributeEnd()
+
+    participant CharArrayCharSource
+
+    CharArrayCharSource->CharArrayCharSource: create instance
+    Note right of CharArrayCharSource: instance variables\nindex = 0\ndata = char Array\nlength = data.length\n\nloop:\nfor each character in data\n    check if character is one of the following:\n        - NEW_LINE_WS\n        - CARRIAGE_RETURN_WS\n        - TAB_WS\n        - SPACE_WS\n        - ATTRIBUTE_SEP\n    if true, update instance variable index and exit loop
+
+    CharArrayCharSource-->>CharArrayCharSource: return updated index

@@ -1,0 +1,29 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.findObjectEndOrAttributeSep()
+
+    participant CharArrayCharSource
+    participant findObjectEndOrAttributeSep
+    participant UnexpectedCharacterException
+
+    CharArrayCharSource->>findObjectEndOrAttributeSep: findObjectEndOrAttributeSep()
+
+    loop Loop over character array
+        findObjectEndOrAttributeSep->>CharArrayCharSource: Get data and length
+        CharArrayCharSource->>findObjectEndOrAttributeSep: Get index
+
+        loop Iterate over characters
+            findObjectEndOrAttributeSep->>CharArrayCharSource: Get character data
+            CharArrayCharSource->>findObjectEndOrAttributeSep: Get character
+            findObjectEndOrAttributeSep->>CharArrayCharSource: Increment index
+
+            alt Check for object end token
+                findObjectEndOrAttributeSep-->>CharArrayCharSource: Object end token found
+                findObjectEndOrAttributeSep->>CharArrayCharSource: Set index and return true
+            else Check for attribute separator
+                findObjectEndOrAttributeSep-->>CharArrayCharSource: Attribute separator found
+                findObjectEndOrAttributeSep->>CharArrayCharSource: Set index and return false
+            end
+        end
+
+        findObjectEndOrAttributeSep->>UnexpectedCharacterException: Throw UnexpectedCharacterException
+    end

@@ -1,0 +1,87 @@
+---
+title: Package io.nats.jparse.node
+---
+
+classDiagram
+    class JsonTestUtils {
+    }
+
+    class NullNode {
+        -Token token
+        -CharSource source
+    }
+
+    class Node {
+    }
+
+    class NumberNode {
+        -Token token
+        -CharSource source
+        -NodeType elementType
+        -boolean hashCodeSet
+        -int hashCode
+    }
+
+    class ScalarNode {
+    }
+
+    class StringNode {
+        -Token token
+        -CharSource source
+        -int length
+        -int start
+        -int end
+        -boolean encodeStringByDefault
+        -int hashCode
+        -boolean hashCodeSet
+    }
+
+    class RootNode {
+        -TokenList tokens
+        -CharSource source
+        -Token rootToken
+        -boolean objectsKeysCanBeEncoded
+        -Node root
+    }
+
+    class ObjectNode {
+        -TokenSubList tokens
+        -CharSource source
+        -Token rootToken
+        -boolean objectsKeysCanBeEncoded
+        -List<List<Token>> childrenTokens
+        -Map<Object, Node> elementMap
+        -List<CharSequence> keys
+        -boolean hashCodeSet
+        -int hashCode
+    }
+
+    class ArrayNode {
+        -TokenSubList tokens
+        -CharSource source
+        -Token rootToken
+        -boolean objectsKeysCanBeEncoded
+        -int hashCode
+        -List<List<Token>> childrenTokens
+        -Node[] elements
+        -boolean hashCodeSet
+    }
+
+    class CollectionNode {
+    }
+
+    class BooleanNode {
+        -Token token
+        -CharSource source
+        -boolean value
+    }
+
+    Node <|.. ScalarNode
+    CollectionNode <|.. Node
+    ScalarNode <|-- NullNode
+    ScalarNode <|-- NumberNode
+    ScalarNode <|-- StringNode
+    CollectionNode <|-- RootNode
+    CollectionNode <|-- ObjectNode
+    CollectionNode <|-- ArrayNode
+    ScalarNode <|-- BooleanNode

@@ -1,0 +1,17 @@
+sequenceDiagram
+    title Sequence Diagram: io.nats.jparse.source.CharArrayOffsetCharSource.findEndOfHexEncoding
+
+    participant CharArrayOffsetCharSource
+    participant UnexpectedCharacterException
+
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: findEndOfHexEncoding(index)
+    CharArrayOffsetCharSource-->>UnexpectedCharacterException: Throws UnexpectedCharacterException
+
+    Note right of CharArrayOffsetCharSource: If data[index+1] is a hex character
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: isHex(data[++index])
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: isHex(data[++index])
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: isHex(data[++index])
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: isHex(data[++index])
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Returns index
+
+    CharArrayOffsetCharSource-->>UnexpectedCharacterException: Throws UnexpectedCharacterException

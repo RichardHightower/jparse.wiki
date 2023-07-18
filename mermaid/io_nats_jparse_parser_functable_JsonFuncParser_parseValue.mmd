@@ -1,0 +1,51 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.parser.functable.JsonFuncParser.parseValue
+
+    participant source as CharSource
+    participant tokens as TokenList
+    participant this as JsonFuncParser
+    participant Exception as UnexpectedCharacterException
+
+    source-->this: nextSkipWhiteSpace()
+    this-->>source: ch
+    
+    this-->>source: getIndex()
+    source-->>tokens: getIndex()
+    tokens->>tokens: placeHolder()
+
+    loop doParse
+        source->>this: source
+        tokens->>this: tokens
+        this->>this: ch
+    end
+
+    source-->this: skipWhiteSpace()
+    this->>source: ch
+    
+    alt ch equals OBJECT_END_TOKEN
+        source-->>tokens: getIndex()
+        
+        alt source getIndex equals tokenListIndex
+            Exception->>Exception: throw UnexpectedCharacterException
+        else
+            tokens->>tokens: set
+            source-->>tokens: new Token
+            this->>tokens: ATTRIBUTE_VALUE_TOKEN
+        end
+
+        this->>this: return true
+    else ch equals OBJECT_ATTRIBUTE_SEP
+        source-->>tokens: getIndex()
+        
+        alt source getIndex equals tokenListIndex
+            Exception->>Exception: throw UnexpectedCharacterException
+        else
+            tokens->>tokens: set
+            source-->>tokens: new Token
+            this->>tokens: ATTRIBUTE_VALUE_TOKEN
+        end
+
+        this->>this: return false
+    else
+        Exception->>Exception: throw UnexpectedCharacterException
+    end

@@ -1,0 +1,21 @@
+sequenceDiagram
+    title Sequence diagram for isInteger method
+
+    participant CharArrayOffsetCharSource
+    participant digitChars
+    participant cmpStr
+    participant API
+    participant Consumer
+
+    CharArrayOffsetCharSource->>digitChars: Access data array
+    CharArrayOffsetCharSource->>digitChars: Determine if number is negative
+    CharArrayOffsetCharSource->>digitChars: Calculate length difference 
+    CharArrayOffsetCharSource->>digitChars: Check length comparison
+    CharArrayOffsetCharSource->>digitChars: Compare characters
+
+    CharArrayOffsetCharSource->>API: Request failure message
+    API-->>Consumer: Send failure message
+
+    Note right of CharArrayOffsetCharSource: Return boolean value
+
+    CharArrayOffsetCharSource-->>digitChars: Return result

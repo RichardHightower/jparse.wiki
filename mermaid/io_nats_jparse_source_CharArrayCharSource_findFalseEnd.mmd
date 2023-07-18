@@ -1,0 +1,12 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.findFalseEnd
+    participant CharArrayCharSource
+    participant UnexpectedCharacterException
+    CharArrayCharSource->>CharArrayCharSource: Increment index
+    CharArrayCharSource->>CharArrayCharSource: Increment index
+    CharArrayCharSource->>CharArrayCharSource: Increment index
+    CharArrayCharSource->>CharArrayCharSource: Increment index
+    CharArrayCharSource-->>CharArrayCharSource: Return index
+    alt Found 'alse'
+        CharArrayCharSource-->>UnexpectedCharacterException: Throw UnexpectedCharacterException
+    end

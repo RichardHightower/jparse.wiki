@@ -1,0 +1,44 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.parser.event.JsonEventFastParser.parseValue
+
+    participant source as CharSource
+    participant event as TokenEventListener
+    participant parser as JsonEventFastParser
+
+    note right of parser: Parsing Value
+
+    parser -> source: nextSkipWhiteSpace()
+    note over parser: Start parsing attribute value
+    event -> parser: start(TokenTypes.ATTRIBUTE_VALUE_TOKEN, source.getIndex(), source)
+
+    alt ch equals OBJECT_START_TOKEN
+        parser -> source: parseObject(source, event)
+    else ch equals ARRAY_START_TOKEN
+        parser -> source: parseArray(source, event)
+    else ch equals TRUE_BOOLEAN_START
+        parser -> source: parseTrue(source, event)
+    else ch equals FALSE_BOOLEAN_START
+        parser -> source: parseFalse(source, event)
+    else ch equals NULL_START
+        parser -> source: parseNull(source, event)
+    else ch equals STRING_START_TOKEN
+        parser -> source: parseString(source, event)
+    else ch in NUM_0, NUM_1, ..., NUM_9, MINUS, PLUS
+        parser -> source: parseNumber(source, event)
+    else
+        parser -> source: throw UnexpectedCharacterException("Parsing Value", "Unexpected character", source, ch)
+    end
+
+    note over parser: Skip white space
+
+    source -> source: skipWhiteSpace()
+
+    alt source.getCurrentChar() equals OBJECT_END_TOKEN
+        event -> parser: end(TokenTypes.ATTRIBUTE_VALUE_TOKEN, source.getIndex(), source)
+        parser --> source: true
+    else source.getCurrentChar() equals OBJECT_ATTRIBUTE_SEP
+        event -> parser: end(TokenTypes.ATTRIBUTE_VALUE_TOKEN, source.getIndex(), source)
+        parser --> source: false
+    else
+        parser -> source: throw UnexpectedCharacterException("Parsing Value", "Unexpected character", source, source.getCurrentChar())
+    end

@@ -1,0 +1,25 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayCharSource.findChar
+    
+    participant CharArrayCharSource
+    participant data
+    participant index
+    
+    CharArrayCharSource->>index: get current index
+    CharArrayCharSource->>data: get data array
+    CharArrayCharSource->>data: get data length
+    Note right of CharArrayCharSource: Loop through data array
+    loop Loop through data array
+        CharArrayCharSource->>index: get current index
+        index-->>CharArrayCharSource: index++
+        Note left of CharArrayCharSource: Check if char is found
+        CharArrayCharSource->>data: get data at index
+        data-->>CharArrayCharSource: data comparison
+        alt Char found
+            CharArrayCharSource->>index: set new index
+            CharArrayCharSource->>CharArrayCharSource: return true
+        else Char not found
+            CharArrayCharSource->>index: set new index
+        end
+    end
+    CharArrayCharSource->>CharArrayCharSource: return false

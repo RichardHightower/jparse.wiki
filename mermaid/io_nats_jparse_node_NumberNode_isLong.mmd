@@ -1,0 +1,13 @@
+sequenceDiagram
+  title UML Sequence Diagram: io.nats.jparse.node.NumberNode.isLong
+
+  participant NumberNode
+  participant source
+
+  Note right of NumberNode: A number node object
+
+  NumberNode->>source: Check if elementType is INT
+  activate source
+  source->>NumberNode: Check if token is not an integer
+  deactivate source
+  NumberNode-->>NumberNode: Return the result

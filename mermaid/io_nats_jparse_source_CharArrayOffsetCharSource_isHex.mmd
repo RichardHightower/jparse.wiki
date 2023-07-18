@@ -1,0 +1,58 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.isHex
+
+    participant CharArrayOffsetCharSource
+
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: isHex(datum)
+    alt isHex() Evaluation
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: switch statement
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'A'
+        Note over CharArrayOffsetCharSource: Check if datum is 'A'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'B'
+        Note over CharArrayOffsetCharSource: Check if datum is 'B'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'C'
+        Note over CharArrayOffsetCharSource: Check if datum is 'C'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'D'
+        Note over CharArrayOffsetCharSource: Check if datum is 'D'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'E'
+        Note over CharArrayOffsetCharSource: Check if datum is 'E'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'F'
+        Note over CharArrayOffsetCharSource: Check if datum is 'F'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'a'
+        Note over CharArrayOffsetCharSource: Check if datum is 'a'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'b'
+        Note over CharArrayOffsetCharSource: Check if datum is 'b'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'c'
+        Note over CharArrayOffsetCharSource: Check if datum is 'c'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'd'
+        Note over CharArrayOffsetCharSource: Check if datum is 'd'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'e'
+        Note over CharArrayOffsetCharSource: Check if datum is 'e'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case 'f'
+        Note over CharArrayOffsetCharSource: Check if datum is 'f'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case '0'
+        Note over CharArrayOffsetCharSource: Check if datum is '0'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case '1'
+        Note over CharArrayOffsetCharSource: Check if datum is '1'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case '2'
+        Note over CharArrayOffsetCharSource: Check if datum is '2'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case '3'
+        Note over CharArrayOffsetCharSource: Check if datum is '3'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case '4'
+        Note over CharArrayOffsetCharSource: Check if datum is '4'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case '5'
+        Note over CharArrayOffsetCharSource: Check if datum is '5'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case '6'
+        Note over CharArrayOffsetCharSource: Check if datum is '6'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case '7'
+        Note over CharArrayOffsetCharSource: Check if datum is '7'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case '8'
+        Note over CharArrayOffsetCharSource: Check if datum is '8'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case '9'
+        Note over CharArrayOffsetCharSource: Check if datum is '9'
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: return true
+        Note over CharArrayOffsetCharSource: Return true
+    else
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: return false
+        Note over CharArrayOffsetCharSource: Return false
+    end

@@ -1,0 +1,49 @@
+sequenceDiagram
+    title UML Sequence Diagram for JsonStrictParser.parseArray()
+
+    participant source as CharSource
+    participant tokens as TokenList
+    participant this as JsonStrictParser
+
+    Note over source, tokens: Caller
+
+    source->this: levelCheck(source)
+    this-->>source: Verify level
+
+    alt Done parsing array
+        Note over this: Condition false
+        done --> done: true
+    else Continue parsing array
+        Note over this: Condition true
+        done --> done: false
+        source->this: parseArrayItem(source, tokens)
+        alt Parse array item done
+            Note over this: Condition true
+            done --> done: true
+        else Find comma or end for array
+            Note over this: Condition false
+            done --> done: false
+            source->source: findCommaOrEndForArray
+        end
+    end
+
+    this-->>tokens: placeHolder()
+
+    loop Iterate over array
+        Note over this: Loop condition
+        done --> done: false
+        source->this: parseArrayItem(source, tokens)
+        alt Parse array item done
+            Note over this: Condition true
+            done --> done: true
+        else Find comma or end for array
+            Note over this: Condition false
+            done --> done: false
+            source->source: findCommaOrEndForArray
+        end
+    end
+
+    this->tokens: set(tokenListIndex, arrayToken)
+    tokens-->>this: Update token list
+
+    Note over tokens: Array token

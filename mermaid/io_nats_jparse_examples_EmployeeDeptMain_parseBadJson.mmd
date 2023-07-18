@@ -1,0 +1,17 @@
+sequenceDiagram
+    title UML Sequence Diagram - parseBadJson
+    participant EmployeeDeptMain
+    activate EmployeeDeptMain
+    EmployeeDeptMain->>+toRootNode: niceJson("'hi mom")
+    activate toRootNode
+    toRootNode-->>-EmployeeDeptMain: rootNode
+    deactivate toRootNode
+    EmployeeDeptMain->>+toRootNode: niceJson("['aabc', 'def', 123f3f.9]")
+    activate toRootNode
+    toRootNode-->>-EmployeeDeptMain: rootNode
+    deactivate toRootNode
+    EmployeeDeptMain->>+toRootNode: niceJson("{'name':'rick', 'age':19, 'height'=10}")
+    activate toRootNode
+    toRootNode-->>-EmployeeDeptMain: rootNode
+    deactivate toRootNode
+    deactivate EmployeeDeptMain

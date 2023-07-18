@@ -1,0 +1,26 @@
+sequenceDiagram
+    title JsonEventStrictParser.parseObject
+
+    participant source
+    participant event
+    participant this as JsonEventStrictParser
+
+    note over this: levelCheck(source)
+    
+    event->this: start(TokenTypes.OBJECT_TOKEN, source.getIndex(), source)
+    
+    loop until done is true
+        alt done is false
+            this->this: parseKey(source, event)
+            alt done is false
+                this->this: parseValue(source, event)
+            end
+        end
+    end
+
+    alt source.getCurrentChar() != ParseConstants.OBJECT_END_TOKEN
+        this->source: throw UnexpectedCharacterException
+    else
+        source->source: next()
+        event->this: end(TokenTypes.OBJECT_TOKEN, source.getIndex(), source)
+    end

@@ -1,0 +1,17 @@
+sequenceDiagram
+    title ParseDouble.parseExponent Method
+
+    participant ParseDouble as io.nats.jparse.source.support.ParseDouble
+    participant Method as parseExponent
+
+    ParseDouble->>Method: Call parseExponent()
+    Note over ParseDouble: Private method
+
+    Method->>Method: Check sign
+    Method->>Method: Parse exponent
+
+    Note over Method: Loop through chars
+
+    Method-->>Method: Return result
+
+    ParseDouble-->>Method: Return result

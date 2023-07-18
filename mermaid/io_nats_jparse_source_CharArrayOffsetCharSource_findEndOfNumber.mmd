@@ -1,0 +1,22 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.findEndOfNumber
+    participant CharArrayOffsetCharSource
+    participant UnexpectedCharacterException
+    participant NumberParseResult
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: findEndOfNumber()
+    Note right of CharArrayOffsetCharSource: Initialize variables
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: getCurrentChar()
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: this.data
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: this.sourceEndIndex
+    loop loop
+        Note right of CharArrayOffsetCharSource: loop through data
+        CharArrayOffsetCharSource-->>UnexpectedCharacterException: check characters
+        alt characters match
+            CharArrayOffsetCharSource->>NumberParseResult: return result
+        else characters don't match
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: break loop
+        end
+    end
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: update variables
+    CharArrayOffsetCharSource->>NumberFormatException: throw exception
+    CharArrayOffsetCharSource->>NumberParseResult: return result

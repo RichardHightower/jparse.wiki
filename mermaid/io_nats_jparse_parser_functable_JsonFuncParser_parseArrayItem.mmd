@@ -1,0 +1,31 @@
+sequenceDiagram
+    title UML Sequence Diagram: io.nats.jparse.parser.functable.JsonFuncParser.parseArrayItem
+    
+    participant source as CharSource
+    participant tokens as TokenList
+    participant parser as JsonFuncParser
+    
+    source->>parser: nextSkipWhiteSpace()
+    activate parser
+    parser->>parser: ch = (char) source.nextSkipWhiteSpace()
+    parser->>parser: forLoop
+    loop Parsing Loop
+        parser->>parser: switch (ch)
+        parser-->>parser: case ARRAY_END_TOKEN
+        parser->>source: next()
+        parser->>parser: return true
+        parser-->>parser: case ARRAY_SEP
+        parser->>source: next()
+        parser->>parser: return false
+        parser-->>parser: default
+        parser->>parser: doParse(source, tokens, ch)
+        parser-->>parser: break forLoop
+    end
+    parser->>source: getCurrentChar()
+    parser->>source: next()
+    parser->>parser: return true
+    parser-->>parser: if (source.getCurrentChar() == ARRAY_END_TOKEN)
+    parser->>source: next()
+    parser->>parser: return true
+    parser->>parser: return false
+    deactivate parser

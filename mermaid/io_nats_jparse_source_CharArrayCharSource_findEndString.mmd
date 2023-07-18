@@ -1,0 +1,28 @@
+sequenceDiagram
+    title UML Sequence Diagram - CharArrayCharSource.findEndString()
+
+    title Initialization and Loop
+
+    participant Method
+    participant CharArrayCharSource
+    participant UnexpectedCharacterException
+
+    Method->CharArrayCharSource: findEndString()
+    CharArrayCharSource->CharArrayCharSource: Initialize variables
+
+    loop Search for closing character
+        CharArrayCharSource->CharArrayCharSource: Increment index
+        CharArrayCharSource->CharArrayCharSource: Get data
+        CharArrayCharSource->CharArrayCharSource: Get length
+        CharArrayCharSource->CharArrayCharSource: Get character
+        CharArrayCharSource->CharArrayCharSource: Compare character
+
+        alt Closing character found
+            CharArrayCharSource->CharArrayCharSource: Set index
+            CharArrayCharSource->CharArrayCharSource: Return index
+        else Unexpected character found
+            CharArrayCharSource->UnexpectedCharacterException: Throw exception
+        end
+    end
+
+    UnexpectedCharacterException->Method: Throw exception

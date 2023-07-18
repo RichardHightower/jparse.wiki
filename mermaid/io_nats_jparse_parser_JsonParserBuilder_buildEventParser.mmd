@@ -1,0 +1,18 @@
+sequenceDiagram
+    title JsonParserBuilder.buildEventParser()
+
+    participant JsonParserBuilder
+    participant JsonEventParser
+    participant JsonEventStrictParser
+    participant JsonEventFastParser
+
+    JsonParserBuilder->JsonEventStrictParser: strict() is true
+    JsonEventStrictParser-->>JsonParserBuilder: new JsonEventStrictParser(objectsKeysCanBeEncoded(), tokenEventListener())
+
+    JsonParserBuilder->JsonEventFastParser: strict() is false
+    JsonEventFastParser-->>JsonParserBuilder: new JsonEventFastParser(objectsKeysCanBeEncoded(), tokenEventListener())
+
+    Note over JsonParserBuilder, JsonEventParser: Returns either JsonEventStrictParser or JsonEventFastParser
+    JsonEventParser-->JsonParserBuilder: JsonEventParser object
+
+    JsonParserBuilder->JsonEventParser: Returns JsonEventParser object

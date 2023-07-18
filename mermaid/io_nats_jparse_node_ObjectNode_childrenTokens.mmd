@@ -1,0 +1,14 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.node.ObjectNode.childrenTokens()
+    participant ObjectNode
+    participant NodeUtils
+    
+    ObjectNode->>NodeUtils: GetChildrenTokens(tokens)
+    alt childrenTokens is null
+        Note over ObjectNode: childrenTokens is null
+        NodeUtils-->>ObjectNode: List<List<Token>>()
+    else
+        Note over ObjectNode: childrenTokens is not null
+        NodeUtils-->>ObjectNode: List<List<Token>>()
+    end
+    ObjectNode->>ObjectNode: return childrenTokens

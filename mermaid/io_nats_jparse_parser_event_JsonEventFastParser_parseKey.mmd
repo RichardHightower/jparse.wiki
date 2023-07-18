@@ -1,0 +1,40 @@
+sequenceDiagram
+    participant source: CharSource
+    participant event: TokenEventListener
+    participant this: io.nats.jparse.parser.event.JsonEventFastParser
+    participant throwException: UnexpectedCharacterException
+    
+    title UML Sequence Diagram - io.nats.jparse.parser.event.JsonEventFastParser.parseKey()
+    
+    this->>source: nextSkipWhiteSpace()
+    source-->>this: ch
+    
+    this->>event: start(TokenTypes.ATTRIBUTE_KEY_TOKEN, source.getIndex(), source)
+    
+    opt ch == STRING_START_TOKEN
+        this->>event: start(TokenTypes.STRING_TOKEN, strStartIndex + 1, source)
+        
+        opt objectsKeysCanBeEncoded
+            source->>source: findEndOfEncodedString()
+        else
+            source->>source: findEndString()
+        end
+        
+        this->>event: end(TokenTypes.STRING_TOKEN, strEndIndex, source)
+        
+        this-->>source: found = true
+    else
+        throwException-->>throwException: UnexpectedCharacterException("Parsing key", "Unexpected character found", source)
+    end
+    
+    source-->>this: done = findObjectEndOrAttributeSep()
+    
+    opt !done && found
+        this->>event: end(TokenTypes.ATTRIBUTE_KEY_TOKEN, source.getIndex(), source)
+    else
+        opt found && done
+            throwException-->>throwException: UnexpectedCharacterException("Parsing key", "Not found", source)
+        end
+    end
+    
+    this-->>source: return done

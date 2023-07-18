@@ -1,0 +1,43 @@
+sequenceDiagram
+    title UML Sequence Diagram for calculateLengthAfterEncoding
+    
+    participant ChAUtils as CharArrayUtils
+    participant chars as char[]
+    
+    ChAUtils->>chars: calculateLengthAfterEncoding(chars, startIndex, endIndex, length)
+    
+    loop Loop example
+        ChAUtils->>chars: index = startIndex
+        ChAUtils->>chars: controlCharCount = length
+        
+        opt Check condition
+            chars->>chars: index < (endIndex - 1)
+            alt If condition is met
+                chars->>chars: index++
+                chars->>chars: c = chars[index]
+                chars->>chars: c == '\''
+                chars->>chars: c = chars[index]
+                alt If condition is met
+                    chars->>chars: c != 'u'
+                    chars->>chars: controlCharCount -= 1
+                else
+                    chars->>chars: index + 4 < endIndex
+                    alt If condition is met
+                        chars->>chars: controlCharCount -= 5
+                        chars->>chars: index += 4
+                    end
+                end
+            end
+        end
+        
+        chars->>chars: index >= (endIndex - 1)
+        alt If condition is met
+            break when the booking process fails
+                API-->Consumer: show failure
+            end
+        end
+        
+        chars->>chars: index++
+    end
+    
+    ChAUtils-->>chars: return controlCharCount

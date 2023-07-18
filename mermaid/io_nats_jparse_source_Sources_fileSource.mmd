@@ -1,0 +1,24 @@
+sequenceDiagram
+    title UML Sequence Diagram - fileSource Method
+
+    participant Sources
+    participant File
+    participant Charset
+    participant CharSource
+    participant Files
+    participant Paths
+    participant IOException
+    participant IllegalStateException
+
+    Sources->File: fileSource(fileSource, charset)
+    alt File Exists
+        File->Paths: getAbsolutePath()
+        Paths->Files: readAllBytes(fileSource.getAbsolutePath())
+        Files->Sources: byteSource(data, charset)
+    else File Does Not Exist
+        Sources->IllegalStateException: IllegalStateException(e)
+    end
+
+    IllegalStateException-->>Sources: throw
+
+    Note right of Sources: Return CharSource

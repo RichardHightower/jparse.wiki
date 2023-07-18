@@ -1,0 +1,45 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.parser.event.JsonEventStrictParser.parseValue
+    participant source
+    participant event
+    participant parseObject
+    participant parseArray
+    participant parseTrue
+    participant parseFalse
+    participant parseNull
+    participant parseString
+    participant parseNumber
+    participant UnexpectedCharacterException
+    
+    source->>event: start(TokenTypes.ATTRIBUTE_VALUE_TOKEN, source.getIndex(), source)
+    source->>source: nextSkipWhiteSpace()
+    alt ch == ParseConstants.OBJECT_START_TOKEN
+        source->>parseObject: parseObject(source, event)
+    else ch == ParseConstants.ARRAY_START_TOKEN
+        source->>parseArray: parseArray(source, event)
+    else ch == ParseConstants.TRUE_BOOLEAN_START
+        source->>parseTrue: parseTrue(source, event)
+    else ch == ParseConstants.FALSE_BOOLEAN_START
+        source->>parseFalse: parseFalse(source, event)
+    else ch == ParseConstants.NULL_START
+        source->>parseNull: parseNull(source, event)
+    else ch == ParseConstants.STRING_START_TOKEN
+        source->>parseString: parseString(source, event)
+    else ch is in [ParseConstants.NUM_0, ParseConstants.NUM_1, ParseConstants.NUM_2, ParseConstants.NUM_3, ParseConstants.NUM_4, ParseConstants.NUM_5, ParseConstants.NUM_6, ParseConstants.NUM_7, ParseConstants.NUM_8, ParseConstants.NUM_9, ParseConstants.MINUS, ParseConstants.PLUS]
+        source->>parseNumber: parseNumber(source, event)
+    else
+        source->>UnexpectedCharacterException: throw UnexpectedCharacterException("Parsing Value", "Unexpected character", source, ch)
+    end
+    
+    source->>source: skipWhiteSpace()
+    source->>source: getCurrentChar()
+    
+    alt source.getCurrentChar() == ParseConstants.OBJECT_END_TOKEN
+        event->>source: end(TokenTypes.ATTRIBUTE_VALUE_TOKEN, source.getIndex(), source)
+        source-->>event: true
+    else source.getCurrentChar() == ParseConstants.OBJECT_ATTRIBUTE_SEP
+        event->>source: end(TokenTypes.ATTRIBUTE_VALUE_TOKEN, source.getIndex(), source)
+        source-->>event: false
+    else
+        source->>UnexpectedCharacterException: throw UnexpectedCharacterException("Parsing Value", "Unexpected character", source, source.getCurrentChar())
+    end

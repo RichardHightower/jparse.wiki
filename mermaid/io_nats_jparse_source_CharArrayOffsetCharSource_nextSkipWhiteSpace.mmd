@@ -1,0 +1,47 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.nextSkipWhiteSpace()
+
+    participant Source
+    participant CharArrayOffsetCharSource
+
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Create local variables
+    CharArrayOffsetCharSource-->>Source: Local variables created
+
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Set index to this.index + 1
+    CharArrayOffsetCharSource-->>Source: Index set
+
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Get data from this.data
+    CharArrayOffsetCharSource-->>Source: Data collected
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Get endIndex from sourceEndIndex
+    CharArrayOffsetCharSource-->>Source: endIndex obtained
+
+    loop Loop example
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Set ch to ETX
+        CharArrayOffsetCharSource-->>Source: ch set to ETX
+
+        loop Inner loop
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Increment index by 1
+            CharArrayOffsetCharSource-->>Source: Index incremented
+
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Get character at index
+            CharArrayOffsetCharSource-->>Source: Character obtained
+
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Check if character is a white space
+            CharArrayOffsetCharSource-->>Source: Check performed
+
+            alt If character is a white space
+                CharArrayOffsetCharSource-->>Inner loop: Continue to next iteration
+            else
+                CharArrayOffsetCharSource-->>Inner loop: Break outer loop
+            end
+        end
+
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Set this.index to index
+        CharArrayOffsetCharSource-->>Source: this.index updated
+
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Return ETX if index is equal to endIndex, else return ch
+        CharArrayOffsetCharSource-->>Source: Value returned
+    end
+
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Return value
+    CharArrayOffsetCharSource-->>Source: Value returned

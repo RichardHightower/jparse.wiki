@@ -1,0 +1,21 @@
+sequenceDiagram
+    title io.nats.jparse.node.support.CharArrayUtils.hasEscapeChar()
+    
+    participant Caller
+    participant CharArrayUtils
+    
+    Caller->>CharArrayUtils: hasEscapeChar(array, startIndex, endIndex)
+    CharArrayUtils-->>Caller: hasEscapeChar: boolean
+    
+    loop For loop
+        CharArrayUtils->>CharArrayUtils: currentChar = array[index]
+        CharArrayUtils-->>CharArrayUtils: currentChar == ESCAPE?
+        alt Escape char found
+            CharArrayUtils-->>Caller: return true
+        else
+            CharArrayUtils->>CharArrayUtils: index++
+        end
+        CharArrayUtils->>CharArrayUtils: index < endIndex?
+    end
+    
+    CharArrayUtils->>Caller: return false

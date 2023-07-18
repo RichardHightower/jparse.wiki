@@ -1,0 +1,30 @@
+sequenceDiagram
+    title TokenSubList.countChildren Method
+    
+    participant TokenSubList
+    participant Token
+    
+    TokenSubList->>Token: Initialize variables
+    activate Token
+    Note right of Token: rootTokenStart = rootToken.startIndex<br/>rootTokenEnd = rootToken.endIndex
+    
+    loop For loop
+        TokenSubList->>Token: Get token
+        Token-->>TokenSubList: Return token
+        
+        alt Check token indices
+            TokenSubList->>Token: Compare indices
+            activate Token
+            Note right of Token: token.startIndex >= rootTokenStart<br/>token.endIndex <= rootTokenEnd
+            
+            alt Indices match
+                TokenSubList->>TokenSubList: Increment count
+            else Indices don't match
+                TokenSubList-->>TokenSubList: Break loop
+                deactivate Token
+            end
+        end
+    end
+    
+    TokenSubList-->>TokenSubList: Return count
+    deactivate Token

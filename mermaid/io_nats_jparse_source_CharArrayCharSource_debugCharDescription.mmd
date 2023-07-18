@@ -1,0 +1,23 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayCharSource.debugCharDescription
+
+    participant CharArrayCharSource
+    participant String
+
+    CharArrayCharSource->CharArrayCharSource: debugCharDescription(int c)
+    CharArrayCharSource-->>String: charString = "[SPACE]"
+
+    alt c == ' '
+        CharArrayCharSource-->>String: charString = "[SPACE]"
+    else c == '	'
+        CharArrayCharSource-->>String: charString = "[TAB]"
+    else c == '\n'
+        CharArrayCharSource-->>String: charString = "[NEWLINE]"
+    else c == ETX
+        CharArrayCharSource-->>String: charString = "ETX"
+    else
+        CharArrayCharSource-->>String: charString = "'" + (char) c + "'"
+    end
+
+    CharArrayCharSource->CharArrayCharSource: charString = charString + " with an int value of " + c
+    CharArrayCharSource-->>String: return charString

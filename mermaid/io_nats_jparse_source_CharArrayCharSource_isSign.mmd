@@ -1,0 +1,33 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.isSign
+    
+    participant CharArrayCharSource
+    
+    CharArrayCharSource->CharArrayCharSource: isSign(char ch)
+    activate CharArrayCharSource
+    
+    CharArrayCharSource->CharArrayCharSource: switch(ch)
+    activate CharArrayCharSource
+    
+    CharArrayCharSource->CharArrayCharSource: case MINUS
+    activate CharArrayCharSource
+    
+    CharArrayCharSource->CharArrayCharSource: return true
+    deactivate CharArrayCharSource
+    
+    CharArrayCharSource->CharArrayCharSource: case PLUS
+    activate CharArrayCharSource
+    
+    CharArrayCharSource->CharArrayCharSource: return true
+    deactivate CharArrayCharSource
+    
+    CharArrayCharSource->CharArrayCharSource: default
+    activate CharArrayCharSource
+    
+    CharArrayCharSource->CharArrayCharSource: return false
+    deactivate CharArrayCharSource
+    
+    CharArrayCharSource->CharArrayCharSource: return false
+    deactivate CharArrayCharSource
+    
+    deactivate CharArrayCharSource

@@ -1,0 +1,32 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.parser.indexoverlay.JsonStrictParser.scan
+
+    participant source
+    participant tokens
+    participant this
+
+    source->>this: nextSkipWhiteSpace()
+    this-->>source: next character (ch)
+
+    alt ch == OBJECT_START_TOKEN
+        this->>this: parseObject(source, tokens)
+    else ch == ARRAY_START_TOKEN
+        this->>this: parseArray(source, tokens)
+    else ch == TRUE_BOOLEAN_START
+        this->>this: parseTrue(source, tokens)
+    else ch == FALSE_BOOLEAN_START
+        this->>this: parseFalse(source, tokens)
+    else ch == NULL_START
+        this->>this: parseNull(source, tokens)
+    else ch == STRING_START_TOKEN
+        this->>this: parseString(source, tokens)
+    else ch == NUM_0 or NUM_1 or NUM_2 or NUM_3 or NUM_4 or NUM_5 or NUM_6 or NUM_7 or NUM_8 or NUM_9 or MINUS or PLUS
+        this->>this: parseNumber(source, tokens)
+    else
+        opt ch is not recognized
+            this->>this: throw UnexpectedCharacterException
+        end
+    end
+
+    this-->>source: checkForJunk()
+    this-->>tokens: return tokens

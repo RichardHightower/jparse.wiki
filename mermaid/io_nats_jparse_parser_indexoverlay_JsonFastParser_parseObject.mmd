@@ -1,0 +1,28 @@
+sequenceDiagram
+    title "Sequence Diagram for JsonFastParser.parseObject"
+
+    participant JsonFastParser as Parser
+    participant CharSource as Source
+    participant TokenList as Tokens
+    participant Token as Token
+    
+    Note over Parser: Start parsing object
+    
+    Parser->>Source: getIndex()
+    Source-->>Parser: startSourceIndex
+    Parser->>Tokens: getIndex()
+    Tokens-->>Parser: tokenListIndex
+    
+    Parser->>Tokens: placeHolder()
+    
+    Note over Parser, Source, Tokens: Parsing loop
+    
+    loop until done
+        Parser->>Parser: parseKey()
+        Parser->>Parser: parseValue()
+        Parser-->>Parser: done
+    end
+    
+    Parser->>Source: next()
+    
+    Parser->>Tokens: set(tokenListIndex, Token(startSourceIndex, source.getIndex(), OBJECT_TOKEN))

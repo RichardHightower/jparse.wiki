@@ -1,0 +1,26 @@
+sequenceDiagram
+    title UML Sequence Diagram for method io.nats.jparse.parser.indexoverlay.JsonStrictParser.parseKey
+    participant source as CharSource
+    participant tokens as TokenList
+    participant parser as JsonStrictParser
+    participant exception as UnexpectedCharacterException
+
+    source->parser: parseKey(source, tokens)
+    parser->source: getCurrentChar()
+    source->source: nextSkipWhiteSpace()
+    source->source: getIndex()
+    tokens->tokens: getIndex()
+    tokens->tokens: placeHolder()
+    parser->source: nextSkipWhiteSpace()
+    parser->tokens: getIndex()
+    tokens->tokens: add(new Token(strStartIndex + 1, strEndIndex, TokenTypes.STRING_TOKEN))
+    tokens->parser: found = true
+    parser->source: findObjectEndOrAttributeSep()
+    source-->parser: done
+    tokens-->tokens: set(tokenListIndex, new Token(startIndex + 1, source.getIndex(), TokenTypes.ATTRIBUTE_KEY_TOKEN))
+    tokens-->exception: throw new UnexpectedCharacterException("Parsing key", "Not found", source)
+    source-->exception: throw new UnexpectedCharacterException("Parsing key", "Unexpected character found", source)
+    tokens-->parser: return done
+    parser-->tokens: undoPlaceholder()
+    parser-->source: return true
+    source-->parser: return true

@@ -1,0 +1,41 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayOffsetCharSource.isNumber
+
+    participant io.nats.jparse.source.CharArrayOffsetCharSource
+    participant switch
+    participant NUM_0
+    participant NUM_1
+    participant NUM_2
+    participant NUM_3
+    participant NUM_4
+    participant NUM_5
+    participant NUM_6
+    participant NUM_7
+    participant NUM_8
+    participant NUM_9
+
+    io.nats.jparse.source.CharArrayOffsetCharSource->switch: Call isNumber()
+
+    switch->NUM_0: Check NUM_0
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return true if NUM_0
+    switch->NUM_1: Check NUM_1
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return true if NUM_1
+    switch->NUM_2: Check NUM_2
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return true if NUM_2
+    switch->NUM_3: Check NUM_3
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return true if NUM_3
+    switch->NUM_4: Check NUM_4
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return true if NUM_4
+    switch->NUM_5: Check NUM_5
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return true if NUM_5
+    switch->NUM_6: Check NUM_6
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return true if NUM_6
+    switch->NUM_7: Check NUM_7
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return true if NUM_7
+    switch->NUM_8: Check NUM_8
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return true if NUM_8
+    switch->NUM_9: Check NUM_9
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return true if NUM_9
+    switch-->>io.nats.jparse.source.CharArrayOffsetCharSource: Return false for other cases
+
+    Note over io.nats.jparse.source.CharArrayOffsetCharSource: Return true or false based on the case

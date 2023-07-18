@@ -1,0 +1,75 @@
+sequenceDiagram
+    title io.nats.jparse.source.CharArrayOffsetCharSource.findEndOfFloatFast
+    
+    participant CharArrayOffsetCharSource
+    participant NumberParseResult
+    participant UnexpectedCharacterException
+    
+    CharArrayOffsetCharSource-->>NumberParseResult: findEndOfFloatFast()
+    CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+    Note right of CharArrayOffsetCharSource: Retrieve data and endIndex
+    
+    loop Iterate through characters
+        Note over CharArrayOffsetCharSource: Check character value
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        Note over CharArrayOffsetCharSource: Check character value
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        Note over CharArrayOffsetCharSource: Check character value
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        Note over CharArrayOffsetCharSource: Check character value
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        Note over CharArrayOffsetCharSource: Check character value
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        Note over CharArrayOffsetCharSource: Check character value
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        Note over CharArrayOffsetCharSource: Check character value
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        Note over CharArrayOffsetCharSource: Check character value
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        Note over CharArrayOffsetCharSource: Check character value
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        Note over CharArrayOffsetCharSource: Break when reaching end of loop
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        Note over CharArrayOffsetCharSource: Check character value
+        
+        CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+        NumberParseResult-->>CharArrayOffsetCharSource: Return result
+        
+        alt Parsing JSON Float Number
+            CharArrayOffsetCharSource-->>UnexpectedCharacterException: throw an exception
+        else Continue iterating through characters
+        end
+    end
+    
+    CharArrayOffsetCharSource->>NumberParseResult: new NumberParseResult()
+    NumberParseResult-->>CharArrayOffsetCharSource: Return result

@@ -1,0 +1,28 @@
+sequenceDiagram
+    title UML Sequence Diagram of io.nats.jparse.source.CharArrayOffsetCharSource.findEndOfEncodedStringFast
+
+    participant CharArrayOffsetCharSource
+    participant data
+    participant sourceEndIndex
+
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: create instance
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: initialize variables
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: set index to 0
+
+    loop for each character in data from index to sourceEndIndex
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: get next character from data
+        Note over CharArrayOffsetCharSource: controlChar = false
+
+        alt check for control escape token
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: check if current character is equal to CONTROL_ESCAPE_TOKEN
+            Note right of CharArrayOffsetCharSource: controlChar = !controlChar
+        else check for string end token
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: check if current character is equal to STRING_END_TOKEN
+            alt if not a control character
+                CharArrayOffsetCharSource->>CharArrayOffsetCharSource: update index and return current index
+            else
+                Note over CharArrayOffsetCharSource: controlChar = false
+            end
+        end
+    end
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: throw IllegalStateException

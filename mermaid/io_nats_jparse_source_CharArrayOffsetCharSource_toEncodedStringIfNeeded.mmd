@@ -1,0 +1,22 @@
+sequenceDiagram
+    title io.nats.jparse.source.CharArrayOffsetCharSource.toEncodedStringIfNeeded
+
+    participant CharArrayOffsetCharSource
+    participant CharArrayUtils
+
+    Note right of CharArrayOffsetCharSource: Check if encoding is needed
+
+    CharArrayOffsetCharSource->>CharArrayUtils: hasEscapeChar(data, start, end)
+    activate CharArrayUtils
+
+    alt Escape character found
+        CharArrayUtils-->>CharArrayOffsetCharSource: true
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: getEncodedString(startIndex, endIndex)
+    else
+        CharArrayUtils-->>CharArrayOffsetCharSource: false
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: getString(startIndex, endIndex)
+    end
+
+    deactivate CharArrayUtils
+
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return encoded or original string

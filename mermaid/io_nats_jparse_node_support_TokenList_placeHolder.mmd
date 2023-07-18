@@ -1,0 +1,15 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.node.support.TokenList.placeHolder
+
+    participant TokenList
+    participant System
+
+    TokenList->System: Check length of tokens
+    alt index >= length
+        TokenList->TokenList: Create newTokens array
+        System->System: Double the length of tokens
+        System->TokenList: Copy tokens to newTokens
+        TokenList->TokenList: Update tokens reference
+    else
+        TokenList->TokenList: Increment index
+    end

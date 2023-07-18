@@ -1,0 +1,29 @@
+sequenceDiagram
+    title io.nats.jparse.source.CharArrayOffsetCharSource.findEndOfFloat()
+
+    participant A as io.nats.jparse.source.CharArrayOffsetCharSource
+    participant B as NumberParseResult
+
+    A->A: Get the next character
+    A->A: Check if the character is a number
+    alt If character is not a number
+        A->B: Throw UnexpectedCharacterException
+    else If character is a number
+        A->A: Get the data and end index
+        loop for each character in the data
+            A->A: Check for specific characters
+            alt If specific character is found
+                A->B: Return NumberParseResult
+            else If specific character is not found
+                alt If character is a digit
+                    A->A: Continue loop
+                else If character is an exponent marker
+                    A->A: Return parseFloatWithExponent
+                else
+                    A->B: Throw UnexpectedCharacterException
+                end
+            end
+        end
+    end
+
+    B->A: Return NumberParseResult

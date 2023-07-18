@@ -1,0 +1,21 @@
+sequenceDiagram
+    title UML Sequence Diagram for PathUtils.walkFull
+
+    participant Object
+    participant AtomicInteger
+    participant Map
+    participant List
+
+    Object->>Map: check if object is Map
+    Map->>Object: get key set
+    note right of Object: A note
+
+    loop for each key in Map
+        AtomicInteger->>Object: increment i
+        Map->>List: get value for key
+        List->>Object: iterate over list
+        Object->>AtomicInteger: increment i
+        note over List, AtomicInteger: Another note
+    end
+
+    note over Object: Return i

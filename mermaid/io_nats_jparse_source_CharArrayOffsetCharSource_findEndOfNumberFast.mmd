@@ -1,0 +1,34 @@
+sequenceDiagram
+    title Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.findEndOfNumberFast
+    participant A as io.nats.jparse.source.CharArrayOffsetCharSource
+    participant B as NumberParseResult
+    
+    Note right of A: A note
+    
+    A->>A: Get index + 1 and assign it to i
+    A->>A: Get char at data[i] and assign it to ch
+    A-->>A: Get data from this.data
+    A-->>A: Get sourceEndIndex from this.sourceEndIndex
+    
+    loop Iterate through the data array
+        A->>A: Get char at data[i] and assign it to ch
+        alt Check for special characters
+            A->>A: Check if ch is one of the special characters
+            B->>A: Create a new NumberParseResult with (i - sourceStartIndex, false)
+        else Check for numbers
+            A->>A: Check if ch is a number
+            opt Check for decimal point
+                A->>A: Check if ch is a decimal point
+                B->>A: Call findEndOfFloatFast()
+            end
+            opt Check for exponent marker
+                A->>A: Check if ch is an exponent marker
+                B->>A: Call parseFloatWithExponentFast()
+            end
+        end
+    end
+    
+    A->>A: Set index to i
+    B-->>A: Return the final NumberParseResult
+        
+    Note left of A: Another note

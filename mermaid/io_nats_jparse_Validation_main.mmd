@@ -1,0 +1,21 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.Validation.main
+
+    participant Validation
+    participant File
+    participant System
+    participant JsonParser
+    participant Json
+
+    Validation->File: Create new File instance
+    Validation->System: Print "Event Strict Parser"
+    Validation->Json: Builder -> setStrict(true) -> buildEventParser()
+    Validation->Validation: Call validateParser(file, eventParser, showFail, showPass)
+    Validation->System: Print "Strict Parser"
+    Validation->Json: Builder -> setStrict(true) -> build()
+    Validation->Validation: Call validateParser(file, jsonParser, showFail, showPass)
+    Validation->System: Print Exception stack trace
+
+    Note over Validation: catch Throwable ex
+
+    Validation->System: Print exception stack trace

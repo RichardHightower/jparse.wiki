@@ -1,0 +1,29 @@
+sequenceDiagram
+    participant CharArrayOffsetCharSource
+    participant UnexpectedCharacterException
+    participant index
+    participant sourceStartIndex
+    
+    CharArrayOffsetCharSource->>index: this.data[++index]
+    index-->>CharArrayOffsetCharSource: value
+    
+    alt Check if true boolean
+        CharArrayOffsetCharSource->>index: this.data[++index]
+        index-->>CharArrayOffsetCharSource: value
+        
+        CharArrayOffsetCharSource->>index: this.data[++index]
+        index-->>CharArrayOffsetCharSource: value
+        
+        CharArrayOffsetCharSource->>index: this.data[++index]
+        index-->>CharArrayOffsetCharSource: value
+        
+        CharArrayOffsetCharSource->>index: this.data[++index]
+        index-->>CharArrayOffsetCharSource: value
+        
+        alt True boolean found
+            CharArrayOffsetCharSource->>sourceStartIndex: ++index - sourceStartIndex
+            sourceStartIndex-->>CharArrayOffsetCharSource: trueEnd
+        else True boolean not found
+            UnexpectedCharacterException-->>CharArrayOffsetCharSource: Exception("Parsing JSON True Boolean", "Unexpected character", this)
+        end
+    end

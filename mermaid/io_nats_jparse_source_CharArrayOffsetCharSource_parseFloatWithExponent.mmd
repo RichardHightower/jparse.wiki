@@ -1,0 +1,28 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.parseFloatWithExponent()
+    
+    participant CharArrayOffsetCharSource
+    participant UnexpectedCharacterException
+    participant NumberParseResult
+    
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: parseFloatWithExponent()
+    CharArrayOffsetCharSource-->>NumParseResult: new NumberParseResult(i - sourceStartIndex, true)
+    CharArrayOffsetCharSource-->>NumParseResult: return new NumberParseResult(i - sourceStartIndex, true)
+    CharArrayOffsetCharSource-->>UnexpectedCharacterException: throw new UnexpectedCharacterException("Parsing exponent part of float", "After exponent expecting number or sign but got", this, ch, this.index)
+    CharArrayOffsetCharSource-->>UnexpectedCharacterException: throw new UnexpectedCharacterException("Parsing exponent part of float after sign", "After sign expecting number but got", this, ch, this.index)
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: next()
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: next()
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: isNumberOrSign(ch)
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: next()
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: isSign(ch)
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: next()
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: isNumber(ch)
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: index = index + 1
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: data = this.data
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: endIndex = this.sourceEndIndex
+    loop Loop example
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: i = index + 1
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: ch = data[i]
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: switch(ch)
+        CharArrayOffsetCharSource-->>UnexpectedCharacterException: throw new UnexpectedCharacterException("Parsing Float with exponent", "Unable to find closing for Number", this, ch, i)
+    end

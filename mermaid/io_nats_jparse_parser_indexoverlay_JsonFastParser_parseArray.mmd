@@ -1,0 +1,37 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.parser.indexoverlay.JsonFastParser.parseArray
+
+    participant source
+    participant tokens
+    participant JsonFastParser
+
+    source->>JsonFastParser: getIndex()
+    activate JsonFastParser
+
+    JsonFastParser->>tokens: getIndex()
+    activate tokens
+
+    tokens->>tokens: placeHolder()
+
+    loop until done
+        activate JsonFastParser
+        JsonFastParser->>JsonFastParser: parseArrayItem(source, tokens)
+        deactivate JsonFastParser
+    end
+
+    JsonFastParser->>JsonFastParser: getIndex()
+    activate JsonFastParser
+
+    JsonFastParser->>source: getIndex()
+    activate source
+
+    source->>JsonFastParser: getIndex()
+    deactivate source
+
+    deactivate JsonFastParser
+
+    JsonFastParser->>tokens: set(tokenListIndex, arrayToken)
+    activate tokens
+
+    tokens->>tokens: set()
+    deactivate tokens

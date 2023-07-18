@@ -1,0 +1,36 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.support.ParseFloat.parseFractionPart
+    participant ParseFloat
+    participant Caller
+    participant UnexpectedCharacterException
+    ParseFloat->>ParseFloat: Call parseFractionPart(i, endIndex, chars, result)
+    ParseFloat->>ParseFloat: Initialize fraction = 0.1f
+    loop While loop
+        ParseFloat->>ParseFloat: Get char ch = chars[i]
+        alt Case '0'
+            ParseFloat-->>ParseFloat: Increment result
+        else Case '1'
+            ParseFloat-->>ParseFloat: Increment result
+        else Case '2'
+            ParseFloat-->>ParseFloat: Increment result
+        else Case '3'
+            ParseFloat-->>ParseFloat: Increment result
+        else Case '4'
+            ParseFloat-->>ParseFloat: Increment result
+        else Case '5'
+            ParseFloat-->>ParseFloat: Increment result
+        else Case '6'
+            ParseFloat-->>ParseFloat: Increment result
+        else Case '7'
+            ParseFloat-->>ParseFloat: Increment result
+        else Case '8'
+            ParseFloat-->>ParseFloat: Increment result
+        else Case '9'
+            ParseFloat-->>ParseFloat: Increment result
+        else Case 'e'
+            ParseFloat->>ParseFloat: Call parseExponent(i + 1, endIndex, chars, result)
+        else Default case
+            ParseFloat->>UnexpectedCharacterException: Throw UnexpectedCharacterException
+        end
+    end
+    ParseFloat->>Caller: Return result

@@ -1,0 +1,26 @@
+sequenceDiagram
+    title createNodeForObject Method
+
+    participant NodeUtils
+
+    NodeUtils->>NodeUtils: createNodeForObject(theTokens, source, objectsKeysCanBeEncoded)
+    Note right of NodeUtils: Parse the tokens and create a node object based on the node type
+
+    NodeUtils->>Node: new ArrayNode((TokenSubList) tokens, source, objectsKeysCanBeEncoded)
+    NodeUtils->>Node: new NumberNode(tokens.get(0), source, NodeType.INT)
+    NodeUtils->>Node: new NumberNode(tokens.get(0), source, NodeType.FLOAT)
+    NodeUtils->>Node: new ObjectNode((TokenSubList) tokens, source, objectsKeysCanBeEncoded)
+    NodeUtils->>Node: new StringNode(tokens.get(0), source)
+    NodeUtils->>Node: new BooleanNode(tokens.get(0), source)
+    NodeUtils->>Node: new NullNode(tokens.get(0), source)
+
+    Note left of Node: Create specific node objects based on the node type
+
+    NodeUtils-->>NodeUtils: Return the created node object
+
+    Note right of NodeUtils: Return the created node object to the caller
+
+    NodeUtils-->>NodeUtils: throw IllegalStateException()
+    Note right of NodeUtils: Throw exception for unknown node type
+
+    Note left of NodeUtils: End of switch statement

@@ -1,0 +1,36 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.node.NullNode.charAt()
+
+    participant NullNode
+    participant index
+    participant switch
+
+    Note right of NullNode: charAt(int index)
+
+    NullNode->>index: index variable
+    activate index
+
+    index-->>NullNode: index value
+    deactivate index
+
+    Note over NullNode, switch: switch(index)
+
+    switch->>NullNode: case 0
+    activate switch
+    NullNode-->>switch: 'n'
+    deactivate switch
+
+    switch->>NullNode: case 1
+    activate switch
+    NullNode-->>switch: 'u'
+    deactivate switch
+
+    switch->>NullNode: case 2 or 3
+    activate switch
+    NullNode-->>switch: 'l'
+    deactivate switch
+
+    switch->>NullNode: default
+    activate switch
+    NullNode-->>switch: IllegalStateException()
+    deactivate switch

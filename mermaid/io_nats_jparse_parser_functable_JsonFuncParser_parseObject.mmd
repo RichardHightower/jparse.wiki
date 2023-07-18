@@ -1,0 +1,28 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.parser.functable.JsonFuncParser.parseObject
+    participant source as source
+    participant tokens as tokens
+    participant parseKey as parseKey
+    participant parseValue as parseValue
+    
+    source->>tokens: placeHolder()
+    Note right of tokens: Placeholder\nmethod call
+    tokens-->>source: placeHolder result
+    
+    Note over source,tokens: While loop\n(parseKey.parse()\n OR parseValue())
+    alt parseKey.parse() == true
+        parseKey->>source: parse()
+        Note right of source: parseKey.parse()\nreturns true
+        source-->>parseKey: parse() result
+    else parseValue(source, tokens) == true
+        parseValue->>source: parseValue()
+        Note right of source: parseValue()\nreturns true
+        source-->>parseValue: parseValue() result
+    end
+    
+    source->>source: next()
+    
+    Note right of source: Create and set\nOBJECT_TOKEN
+    tokens->>tokens: set(i, j, OBJECT_TOKEN)
+    
+    source-->>tokens: Token result

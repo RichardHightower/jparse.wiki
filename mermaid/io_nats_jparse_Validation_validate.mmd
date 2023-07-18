@@ -1,0 +1,45 @@
+sequenceDiagram
+    title io.nats.jparse.Validation.validate
+
+    participant File
+    participant String
+    participant boolean
+    participant boolean
+    participant JsonParser
+    participant Validation
+
+    Validation->>File: listFiles()
+    loop For each file
+        File-->>Validation: listFile
+        alt File name starts with match
+            Validation->String: getName()
+            String-->>Validation: match
+            Validation->>CharSource: Sources.fileSource()
+            CharSource-->>Validation: cs
+            Validation->>CharSource: toString()
+            CharSource-->>Validation: jsonString
+            Validation->>JsonParser: parse()
+            JsonParser-->>Validation: jsonString
+            alt showPass is true
+                Validation->>System.out: println()
+                Validation-->>System.out: "PASS! " + listFile
+                Validation->>System.out: println()
+                Validation-->>System.out: cs
+                Validation->>System.out: println()
+                Validation-->>System.out: ""
+            end
+            Validation->>int: pass++
+        else
+            alt showFail is true
+                Validation->>System.out: println()
+                Validation-->>System.out: "FAIL! " + listFile
+                Validation->>System.out: println()
+                Validation-->>System.out: cs
+                Validation->>System.out: println()
+                Validation-->>System.out: ""
+            end
+            Validation->>int: error++
+        end
+    end
+
+    Validation->>int[]: new int[]{pass, error}

@@ -1,0 +1,17 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.parser.functable.JsonFuncParser.parseArray
+    
+    participant source as CharSource
+    participant tokens as TokenList
+    participant parseArrayItem as JsonFuncParser
+    
+    source->parseArrayItem: getIndex()
+    parseArrayItem-->source: getIndex()
+    loop
+        parseArrayItem->>source: parseArrayItem(source, tokens)
+        source-->parseArrayItem: done
+        parseArrayItem-->>parseArrayItem: !done
+    end
+    source->>parseArrayItem: setIndex()
+    note over parseArrayItem: arrayToken = new Token(startSourceIndex, source.getIndex(), TokenTypes.ARRAY_TOKEN)
+    parseArrayItem->>tokens: set(tokenListIndex, arrayToken)

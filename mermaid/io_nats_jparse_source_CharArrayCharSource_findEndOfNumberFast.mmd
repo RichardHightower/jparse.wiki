@@ -1,0 +1,27 @@
+sequenceDiagram
+    title UML Sequence Diagram: io.nats.jparse.source.CharArrayCharSource.findEndOfNumberFast
+    participant CharArrayCharSource
+    participant NumberParseResult
+    participant Integer
+    participant IllegalStateException
+    
+    CharArrayCharSource -> CharArrayCharSource: Create variables i=0, ch=0, data=this.data, length=data.length
+    loop For loop: i < length
+        CharArrayCharSource ->> CharArrayCharSource: Get next character ch=data[i]
+        alt Check for whitespace or delimiters
+            CharArrayCharSource ->> CharArrayCharSource: Check if ch is a whitespace or delimiter
+            alt Found whitespace or delimiter
+                CharArrayCharSource -->> NumberParseResult: Return NumberParseResult(i, false)
+            else Not whitespace or delimiter
+                alt Check for numbers
+                    CharArrayCharSource -->> Integer: Return error if ch is not a number
+                else Found number
+                    CharArrayCharSource ->> CharArrayCharSource: Continue loop
+                end
+            end
+        end
+    end
+    CharArrayCharSource -->> NumberParseResult: Return NumberParseResult(i, false)
+    CharArrayCharSource ->> CharArrayCharSource: Return NumberParseResult(i, false)
+    
+    CharArrayCharSource ->> IllegalStateException: Throw exception if no match is found

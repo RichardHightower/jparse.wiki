@@ -1,0 +1,18 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.Validation.validateParser
+
+    participant Validation
+
+    Validation->>+Validation: validateParser(file, jsonParser, showFail, showPass)
+
+    Validation->>Validation: validate(file, "y_", showFail, showPass, jsonParser)
+    Validation->>Validation: validate(file, "i_", showFail, showPass, jsonParser)
+    Validation->>Validation: validate(file, "n_", showFail, showPass, jsonParser)
+
+    Validation->>Validation: result1 = validate(...)
+    Validation->>Validation: result2 = validate(...)
+    Validation->>Validation: result3 = validate(...)
+
+    Validation->>Validation: System.out.printf("Passed Mandatory %d Failed %d ", result1[0], result1[1])
+    Validation->>Validation: System.out.printf("Passed Optional %d Failed %d ", result2[0], result2[1])
+    Validation->>Validation: System.out.printf("Passed Garbage %d Failed %d ", result3[0], result3[1])

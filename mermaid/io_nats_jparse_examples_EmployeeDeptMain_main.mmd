@@ -1,0 +1,91 @@
+sequenceDiagram
+    participant A as io.nats.jparse.examples.EmployeeDeptMain
+    participant B as RootNode
+    participant C as ArrayNode
+    participant D as Node
+    participant E as Node
+    participant F as Node
+    participant G as Node
+    participant H as Node
+    participant I as Node
+    participant J as Node
+    participant K as Node
+    participant L as Node
+    participant M as Node
+    participant N as Node
+    participant O as File
+    participant P as Sources
+    participant Q as Sources
+    participant R as ObjectNode
+    participant S as ObjectNode
+    participant T as Employee
+    participant U as Employee
+    participant V as Employee
+    participant W as Department
+    participant X as Department
+
+    A->>B: main(String... args)
+    B->>C: Json.toRootNode(Sources.fileSource(file))
+    loop Loop example
+        B-->>A: RootNode rootNode
+        C->>D: Path.atPath("departments[0].employees", rootNode).asCollection().asArray()
+        D-->C: ArrayNode engineeringEmployees
+        C->>E: Path.atPath("[2]", engineeringEmployees)
+        E-->C: Node cindy
+        C->>F: Path.atPath("[2].firstName", engineeringEmployees)
+        F-->C: Node cindyName
+        C->>G: Path.atPath(".id", cindy)
+        G-->C: Node cindyId
+        C->>H: Path.atPath("[2].manager", engineeringEmployees)
+        H-->C: Node manager
+        C->>I: System.out.println("      " + engineeringEmployees.toJsonString())
+        C->>J: System.out.println("      " + cindy.toJsonString())
+        I-->C: void
+        J-->C: void
+        C->>K: manager.asScalar().booleanValue()
+        K-->C: boolean
+        alt Option 1
+            C->>L: System.out.printf("This employee %s is a manager %s%n", cindyName, manager)
+            L-->C: void
+        else Option 2
+            C->>M: cindyName.asScalar().equalsString("Cindy")
+            M-->C: boolean
+            alt Option 1
+                C->>N: System.out.printf("The employee's name is  Cindy %s%n", cindyId)
+                N-->C: void
+            else Option 2
+                C->>O: cindyName instanceof CharSequence
+                O-->C: boolean
+            end
+        end
+        C->>P: cindyId instanceof Number
+        P-->C: boolean
+        C->>Q: engineeringEmployees instanceof List
+        Q-->C: boolean
+        C->>R: cindy instanceof Map
+        R-->C: boolean
+        C->>S: engineeringEmployees.stream().map(node -> node.asCollection().asObject()).filter(objectNode -> objectNode.getString("firstName").equals("Rick")).findFirst()
+        S-->C: Optional<ObjectNode> rick
+        C->>T: rick.ifPresent(node -> {...})
+        T-->C: void
+        C->>U: engineeringEmployees.findObjectNode(objectNode -> objectNode.getString("firstName").equals("Rick"))
+        U-->C: Optional<ObjectNode> rick2
+        C->>V: rick2.ifPresent(node -> {...})
+        V-->C: void
+        C->>W: engineeringEmployees.mapObjectNode(on -> new Employee(on.getString("firstName"), on.getString("lastName"), on.getString("dob"), on.getBoolean("manager"), on.getInt("id"), on.getInt("managerId")))
+        W-->C: List<Employee> employees
+        C->>X: departmentsNode.mapObjectNode(on -> new Department(on.getString("departmentName"), on.getArrayNode("employees").mapObjectNode(en -> new Employee(en.getString("firstName"), en.getString("lastName"), en.getString("dob"), en.getBoolean("manager"), en.getInt("id"), en.getInt("managerId")))))
+        X-->C: List<Department> departments
+        C->>Y: employees.forEach(System.out::println)
+        Y-->C: void
+        loop Loop example
+            C->>Z: departments.forEach(System.out::println)
+            Z-->C: void
+        end
+        C->>AA: parseBadJson()
+        AA-->C: void
+    end
+    C->>AB: catch (Exception ex)
+    AB-->C: void
+    C->>AC: ex.printStackTrace()
+    AC-->C: void

@@ -1,0 +1,29 @@
+---
+title: Package io.nats.jparse.source
+---
+classDiagram
+    class CharSource{
+    }
+
+    class CharArrayOffsetCharSource{
+        - final static char[] MIN_INT_CHARS
+        - final static char[] MAX_INT_CHARS
+        - char[] data
+        - int sourceStartIndex
+        - int sourceEndIndex
+        - int length
+        - int index
+    }
+
+    class Sources{
+    }
+
+    class CharArrayCharSource{
+        - final static char[] MIN_INT_CHARS
+        - final static char[] MAX_INT_CHARS
+        - char[] data
+        - int index
+    }
+
+    CharArrayOffsetCharSource <|.. CharSource: implements
+    CharArrayCharSource <|.. CharSource: implements

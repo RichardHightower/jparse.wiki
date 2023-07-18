@@ -1,0 +1,21 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.path.PathNode.elements
+
+    participant PathNode
+    participant Node
+    participant tokens
+    participant elements
+
+    PathNode->>tokens: invoke size()
+    activate tokens
+    tokens-->>PathNode: return size()
+
+    alt elements is null
+        PathNode->>elements: allocate new Node array
+        activate elements
+        elements-->>PathNode: return new Node array
+    else
+        PathNode->>elements: return elements
+        activate elements
+        elements-->>PathNode: return elements
+    end

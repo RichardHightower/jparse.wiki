@@ -1,0 +1,31 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.nextSkipWhiteSpace
+
+    participant CharArrayCharSource
+
+    CharArrayCharSource->CharArrayCharSource: Initialize variables
+    CharArrayCharSource->CharArrayCharSource: Perform initialization
+
+    alt Loop condition
+        CharArrayCharSource->>CharArrayCharSource: Increment index
+        CharArrayCharSource->CharArrayCharSource: Get data array
+        CharArrayCharSource->CharArrayCharSource: Get data length
+        CharArrayCharSource->>CharArrayCharSource: Get next character
+        opt Skip whitespace characters
+            CharArrayCharSource->>CharArrayCharSource: Check if character is whitespace
+            CharArrayCharSource-->CharArrayCharSource: Next character is whitespace
+            CharArrayCharSource->>CharArrayCharSource: Continue to next iteration
+        end
+        CharArrayCharSource-->CharArrayCharSource: Next character is not whitespace
+        CharArrayCharSource->>CharArrayCharSource: Break the loop
+    end
+
+    CharArrayCharSource->CharArrayCharSource: Set updated index
+    CharArrayCharSource->CharArrayCharSource: Check if end of data is reached
+    alt End of data
+        CharArrayCharSource-->CharArrayCharSource: End of data is reached
+        CharArrayCharSource->>CharArrayCharSource: Return ETX
+    else Not end of data
+        CharArrayCharSource-->CharArrayCharSource: End of data is not reached
+        CharArrayCharSource->>CharArrayCharSource: Return current character
+    end

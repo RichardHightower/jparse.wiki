@@ -1,0 +1,35 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.debugCharDescription
+    participant CharArrayOffsetCharSource
+    participant String
+    participant int
+    participant charString
+    participant ETX
+    participant returnCharString
+    
+    CharArrayOffsetCharSource->>int: c
+    Note right of CharArrayOffsetCharSource: Check character type
+    alt if c is a space
+        int-->>CharArrayOffsetCharSource: ' '
+        String->>charString: "[SPACE]"
+    else if c is a tab
+        int-->>CharArrayOffsetCharSource: '	'
+        String->>charString: "[TAB]"
+    else if c is a newline
+        int-->>CharArrayOffsetCharSource: '
+
+        String->>charString: "[NEWLINE]"
+    else if c is ETX
+        int-->>CharArrayOffsetCharSource: ETX
+        String->>charString: "ETX"
+    else
+        int-->>CharArrayOffsetCharSource: (char) c
+        String->>charString: "'" + (char) c + "'"
+    end
+    
+    CharArrayOffsetCharSource->>charString: " with an int value of " + c
+    CharArrayOffsetCharSource->>returnCharString: charString
+    Note right of CharArrayOffsetCharSource: Return charString
+    
+    returnCharString-->>CharArrayOffsetCharSource: charString
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: return charString

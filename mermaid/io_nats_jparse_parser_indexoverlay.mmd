@@ -1,0 +1,16 @@
+---
+title: Package indexoverlay (io.nats.jparse.parser.indexoverlay)
+---
+
+classDiagram
+    class JsonStrictParser{
+        -boolean objectsKeysCanBeEncoded
+        -int nestLevel
+    }
+
+    class JsonFastParser{
+        -boolean objectsKeysCanBeEncoded
+    }
+
+    JsonStrictParser --|> JsonParser: implements
+    JsonFastParser --|> JsonParser: implements

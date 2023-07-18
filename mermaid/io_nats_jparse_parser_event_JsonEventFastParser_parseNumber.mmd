@@ -1,0 +1,11 @@
+sequenceDiagram
+    title Class: io.nats.jparse.parser.event.JsonEventFastParser
+
+    participant source
+    participant event
+
+    source->>event: start(tokenType, startIndex, source)
+    Note over source, event: parseNumber()
+    Note over source: startIndex = source.getIndex()
+    source->>source: findEndOfNumber()
+    source-->>event: end(tokenType, numberParse.endIndex(), source)

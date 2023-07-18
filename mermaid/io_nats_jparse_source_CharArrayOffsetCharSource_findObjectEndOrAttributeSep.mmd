@@ -1,0 +1,18 @@
+sequenceDiagram
+    title UML Sequence Diagram for findObjectEndOrAttributeSep Method
+
+    participant Caller
+    participant CharArrayOffsetCharSource
+
+    Caller->>CharArrayOffsetCharSource: findObjectEndOrAttributeSep()
+
+    loop Iterate over characters
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Iterate over characters
+        alt Check for object end token
+            CharArrayOffsetCharSource-->>Caller: Return true
+        else Check for attribute separator
+            CharArrayOffsetCharSource-->>Caller: Return false
+        end
+    end
+
+    CharArrayOffsetCharSource-->>Caller: Throw UnexpectedCharacterException

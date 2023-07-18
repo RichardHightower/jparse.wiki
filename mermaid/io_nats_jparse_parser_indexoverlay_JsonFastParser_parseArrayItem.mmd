@@ -1,0 +1,54 @@
+sequenceDiagram
+
+
+
+
+
+
+
+
+
+
+
+
+
+    A->>E: nextSkipWhiteSpace()
+    E-->>A: ch = (char)
+    alt ch = OBJECT_START_TOKEN
+        A->>A: parseObject(source, tokens)
+        break forLoop
+    else ch = ARRAY_START_TOKEN
+        A->>A: parseArray(source, tokens)
+        break forLoop
+    else ch = TRUE_BOOLEAN_START
+        A->>A: parseTrue(source, tokens)
+        break forLoop
+    else ch = FALSE_BOOLEAN_START
+        A->>A: parseFalse(source, tokens)
+        break forLoop
+    else ch = NULL_START
+        A->>A: parseNull(source, tokens)
+        break forLoop
+    else ch = STRING_START_TOKEN
+        A->>A: parseString(source, tokens)
+        break forLoop
+    else ch = NUM_0 or NUM_1 or NUM_2 or NUM_3 or NUM_4 or NUM_5 or NUM_6 or NUM_7 or NUM_8 or NUM_9 or MINUS or PLUS
+        A->>A: parseNumber(source, tokens)
+        break forLoop
+    else ch = ARRAY_END_TOKEN
+        A->>B: source.next()
+        return true
+    else ch = ARRAY_SEP
+        A->>B: source.next()
+        return false
+    else throw UnexpectedCharacterException
+        D->>D: Parsing Array Item, Unexpected character, source, ch
+    end
+
+
+
+
+    A->>B: source.next()
+    return true
+
+    return false

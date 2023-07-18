@@ -1,0 +1,50 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.parser.event.JsonEventFastParser.parseArrayItem
+
+    participant source
+    participant event
+
+    source->>source: getCurrentChar()
+    source-->>source: nextSkipWhiteSpace()
+    alt ch == OBJECT_START_TOKEN
+        event->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+        source->>source: parseObject(source, event)
+        event->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+    else ch == ARRAY_START_TOKEN
+        event->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+        source->>source: parseArray(source, event)
+        event->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+    else ch == TRUE_BOOLEAN_START
+        event->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+        source->>source: parseTrue(source, event)
+        event->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+    else ch == FALSE_BOOLEAN_START
+        event->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+        source->>source: parseFalse(source, event)
+        event->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+    else ch == NULL_START
+        event->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+        source->>source: parseNull(source, event)
+        event->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+    else ch == STRING_START_TOKEN
+        event->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+        source->>source: parseString(source, event)
+        event->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+    else ch is one of NUM_0, NUM_1, NUM_2, ..., NUM_9, MINUS, PLUS
+        event->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+        source->>source: parseNumber(source, event)
+        event->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, source.getIndex(), source)
+        alt source.getCurrentChar() == ARRAY_END_TOKEN or source.getCurrentChar() == ARRAY_SEP
+            alt source.getCurrentChar() == ARRAY_END_TOKEN
+                source->>source: next()
+                return true
+            else
+                // Do nothing
+            end
+        else ch == ARRAY_END_TOKEN
+            source->>source: next()
+            return true
+    else
+        throw new UnexpectedCharacterException("Parsing Array Item", "Unexpected character", source, (char) ch)
+    end
+    return false

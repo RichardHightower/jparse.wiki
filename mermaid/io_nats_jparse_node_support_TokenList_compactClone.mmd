@@ -1,0 +1,12 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.node.support.TokenList.compactClone
+
+    participant TokenList
+    participant Token
+    participant System
+
+    TokenList->>TokenList: compactClone()
+    TokenList->>TokenList: final int length = index
+    TokenList->>Token: final Token[] newTokens
+    TokenList->>System: System.arraycopy(tokens, 0, newTokens, 0, length)
+    TokenList->>TokenList: return new TokenList(newTokens)

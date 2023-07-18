@@ -1,0 +1,28 @@
+---
+title: Package io.nats.jparse.parser.event
+---
+classDiagram
+    class JsonEventFastParser{
+        
+    }
+    
+    class JsonEventAbstractParser{
+        -objectsKeysCanBeEncoded: boolean
+        +arrayItemListener: TokenEventListener
+        +exceptionListener: TokenEventListener
+        -tokenEventListener: TokenEventListener
+        +tokenList: TokenList
+        +stringListener: TokenEventListener
+        +floatListener: TokenEventListener
+        +intListener: TokenEventListener
+        +booleanListener: TokenEventListener
+        +nullListener: TokenEventListener
+        -base: TokenEventListener
+    }
+    
+    class JsonEventStrictParser{
+        -nestLevel: int
+    }
+    
+    JsonEventAbstractParser <|--- JsonEventFastParser: extends
+    JsonEventAbstractParser <|--- JsonEventStrictParser: extends

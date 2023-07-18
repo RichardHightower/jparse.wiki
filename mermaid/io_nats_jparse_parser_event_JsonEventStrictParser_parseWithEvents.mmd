@@ -1,0 +1,26 @@
+sequenceDiagram
+  participant source
+  participant event
+  participant this
+
+  source->>this: nextSkipWhiteSpace()
+  this->>source: int ch
+  alt ch == OBJECT_START_TOKEN
+    this->>this: parseObject(source, event)
+  else ch == ARRAY_START_TOKEN
+    this->>this: parseArray(source, event)
+  else ch == TRUE_BOOLEAN_START
+    this->>this: parseTrue(source, event)
+  else ch == FALSE_BOOLEAN_START
+    this->>this: parseFalse(source, event)
+  else ch == NULL_START
+    this->>this: parseNull(source, event)
+  else ch == STRING_START_TOKEN
+    this->>this: parseString(source, event)
+  else ch == NUM_0 or ch == NUM_1 or ch == NUM_2 or ch == NUM_3 or ch == NUM_4 or ch == NUM_5 or ch == NUM_6 or ch == NUM_7 or ch == NUM_8 or ch == NUM_9 or ch == MINUS or ch == PLUS
+    this->>this: parseNumber(source, event)
+  else
+    this->>source: unexpectedCharacterException
+    source-->>this: error message
+  end
+  source_->>this: checkForJunk()

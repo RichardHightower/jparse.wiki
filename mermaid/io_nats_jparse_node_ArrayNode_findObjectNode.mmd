@@ -1,0 +1,30 @@
+sequenceDiagram
+    title io.nats.jparse.node.ArrayNode.findObjectNode
+
+    participant ArrayNode
+    participant Predicate
+    participant Node
+    participant ObjectNode
+    participant Optional
+
+    ArrayNode->>ArrayNode: elements()
+    loop For loop
+        ArrayNode->>Node: getNodeAt(i)
+        Note over Node: element
+        Node->>Node: type()
+        alt If element is an object
+            Node->>Node: asCollection()
+            Node->>ObjectNode: asObject()
+            Predicate->>ObjectNode: test()
+            alt If predicate test is true
+                ObjectNode->>Optional: node
+            else
+                ObjectNode-->>Node: continue loop
+            end
+        else
+            Node-->>Node: continue loop
+        end
+        Node-->>ArrayNode: continue loop
+    end
+
+    ArrayNode-->>Optional: node

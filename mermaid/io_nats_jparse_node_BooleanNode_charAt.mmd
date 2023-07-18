@@ -1,0 +1,22 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.node.BooleanNode.charAt
+    participant BooleanNode
+    participant SwitchNode
+    participant IllegalStateException
+
+    BooleanNode->>SwitchNode: Check if value is true
+    SwitchNode-->>BooleanNode: Return character based on index
+
+    Note right of BooleanNode: If value is true
+    SwitchNode->>SwitchNode: Switch case
+    SwitchNode-->>BooleanNode: Return character
+
+    Note right of BooleanNode: If value is false
+    SwitchNode->>SwitchNode: Switch case
+    SwitchNode-->>BooleanNode: Return character
+
+    Note over SwitchNode, IllegalStateException: Default case
+    IllegalStateException-->BooleanNode: Throw exception
+
+    SwitchNode->>SwitchNode: Repeat for remaining cases
+    SwitchNode-->>BooleanNode: Return character

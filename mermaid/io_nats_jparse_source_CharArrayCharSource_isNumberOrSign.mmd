@@ -1,0 +1,38 @@
+sequenceDiagram
+    title UML Sequence Diagram: io.nats.jparse.source.CharArrayCharSource.isNumberOrSign
+
+    participant CharArrayCharSource
+    participant switch_case
+    participant NUM_0
+    participant NUM_1
+    participant NUM_2
+    participant NUM_3
+    participant NUM_4
+    participant NUM_5
+    participant NUM_6
+    participant NUM_7
+    participant NUM_8
+    participant NUM_9
+    participant MINUS
+    participant PLUS
+
+    Note right of CharArrayCharSource: A note
+    
+    CharArrayCharSource->>switch_case: Call isNumberOrSign(ch)
+    alt "Check characters"
+        switch_case-->>NUM_0: case NUM_0
+        switch_case-->>NUM_1: case NUM_1
+        switch_case-->>NUM_2: case NUM_2
+        switch_case-->>NUM_3: case NUM_3
+        switch_case-->>NUM_4: case NUM_4
+        switch_case-->>NUM_5: case NUM_5
+        switch_case-->>NUM_6: case NUM_6
+        switch_case-->>NUM_7: case NUM_7
+        switch_case-->>NUM_8: case NUM_8
+        switch_case-->>NUM_9: case NUM_9
+        switch_case-->>MINUS: case MINUS
+        switch_case-->>PLUS: case PLUS
+        switch_case->>CharArrayCharSource: Return true
+    else "Default case"
+        switch_case->>CharArrayCharSource: Return false
+    end

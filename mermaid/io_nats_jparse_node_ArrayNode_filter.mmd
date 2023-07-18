@@ -1,0 +1,23 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.node.ArrayNode.filter
+    
+    participant ArrayNode
+    participant Predicate
+    participant Node
+    participant ArrayList
+    
+    Note over ArrayNode: filter(predicate: Predicate<Node>): List<Node>
+    
+    ArrayNode->>ArrayNode: elements()
+    ArrayNode-->>ArrayNode: elements: Node[]
+    ArrayNode->>ArrayList: ArrayList(length / 2)
+    loop for i=0 to length-1
+        ArrayNode->>ArrayNode: getNodeAt(i)\n(optional)
+        ArrayNode-->>ArrayNode: element: Node
+        Predicate->>Predicate: test(element)
+        Predicate-->>Predicate: Boolean
+        alt Predicate is true
+            ArrayNode->>ArrayList: add(element)
+        end
+    end
+    ArrayList-->>ArrayNode: arrayList: List<Node>

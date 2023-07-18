@@ -1,0 +1,20 @@
+sequenceDiagram
+    title UML Sequence Diagram - findEndOfStringControlEncode
+    participant CharArrayOffsetCharSource
+    participant UnexpectedCharacterException
+    participant findEndOfHexEncoding
+    
+    note left of CharArrayOffsetCharSource: Creates an instance of\nCharArrayOffsetCharSource
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Initialize data and length
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Sets the value of ch
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Performs a switch case on ch
+    
+    note over CharArrayOffsetCharSource: Processing ch value
+    CharArrayOffsetCharSource->>UnexpectedCharacterException: Throws an exception
+    
+    note over CharArrayOffsetCharSource: Processing ch value
+    CharArrayOffsetCharSource->>findEndOfHexEncoding: Calls findEndOfHexEncoding method
+    
+    findEndOfHexEncoding-->>CharArrayOffsetCharSource: Returns the result
+    
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Returns the result or throws an exception

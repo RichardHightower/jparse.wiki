@@ -1,0 +1,13 @@
+sequenceDiagram
+    title Sequence Diagram for JsonStrictParser.levelCheck
+
+    participant JsonStrictParser
+    participant CharSource
+    participant UnexpectedCharacterException
+
+    Note right of JsonStrictParser: +nestLevel : int
+
+    JsonStrictParser->>JsonStrictParser: nestLevel++
+    alt nestLevel > NEST_LEVEL
+        JsonStrictParser->>UnexpectedCharacterException: throw UnexpectedCharacterException("Next level violation", "Too many levels " + nestLevel, source)
+    end

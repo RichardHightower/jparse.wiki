@@ -1,0 +1,20 @@
+sequenceDiagram
+    title UML Sequence Diagram: io.nats.jparse.source.CharArrayCharSource.skipWhiteSpace()
+    participant CharArrayCharSource
+    Note right of CharArrayCharSource: A note
+    CharArrayCharSource->>CharArrayCharSource: Synchronous message
+    CharArrayCharSource-->CharArrayCharSource: Asynchronous message
+    CharArrayCharSource->>CharArrayCharSource: Response message
+    CharArrayCharSource-->>CharArrayCharSource: Asynchronous response message
+    Note left of CharArrayCharSource: Another note
+    loop Loop example
+        alt Alternative example
+            CharArrayCharSource->>CharArrayCharSource: Option 1
+        else Option 2
+            break when the booking process fails
+                API-->Consumer: show failure
+            end
+        end
+        CharArrayCharSource->>CharArrayCharSource: Loop message
+    end
+    CharArrayCharSource->CharArrayCharSource: A very long message that needs to be broken

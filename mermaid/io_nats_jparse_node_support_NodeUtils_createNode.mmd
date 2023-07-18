@@ -1,0 +1,75 @@
+sequenceDiagram
+    title Sequence Diagram for NodeUtils.createNode method
+
+    participant Utils as io.nats.jparse.node.support.NodeUtils
+    participant Token as List<Token>
+    participant CharSource as io.nats.jparse.CharSource
+    participant ArrayNode as io.nats.jparse.node.ArrayNode
+    participant TokenSubList as io.nats.jparse.node.TokenSubList
+    participant NumberNode as io.nats.jparse.node.NumberNode
+    participant ObjectNode as io.nats.jparse.node.ObjectNode
+    participant StringNode as io.nats.jparse.node.StringNode
+    participant BooleanNode as io.nats.jparse.node.BooleanNode
+    participant NullNode as io.nats.jparse.node.NullNode
+    participant IndexPathNode as io.nats.jparse.node.IndexPathNode
+    participant KeyPathNode as io.nats.jparse.node.KeyPathNode
+
+    Utils->Token: Get first token type from tokens
+    Token-->>Utils: Return first token type
+
+    Utils->Utils: Convert token type to node type
+    loop through token types
+        Utils->>Utils: Convert token type to node type
+    end
+
+    Utils->Token: Get corresponding tokens based on node type
+    Token-->>Utils: Return corresponding tokens
+
+    opt nodeType is ARRAY
+        Utils->ArrayNode: Create ArrayNode with tokens, source, and objectsKeysCanBeEncoded
+        ArrayNode-->>Utils: Return created ArrayNode
+    end
+
+    opt nodeType is INT
+        Utils->NumberNode: Create NumberNode with first token, source, and node type INT
+        NumberNode-->>Utils: Return created NumberNode
+    end
+
+    opt nodeType is FLOAT
+        Utils->NumberNode: Create NumberNode with first token, source, and node type FLOAT
+        NumberNode-->>Utils: Return created NumberNode
+    end
+
+    opt nodeType is OBJECT
+        Utils->ObjectNode: Create ObjectNode with tokens, source, and objectsKeysCanBeEncoded
+        ObjectNode-->>Utils: Return created ObjectNode
+    end
+
+    opt nodeType is STRING
+        Utils->StringNode: Create StringNode with first token, source
+        StringNode-->>Utils: Return created StringNode
+    end
+
+    opt nodeType is BOOLEAN
+        Utils->BooleanNode: Create BooleanNode with first token, source
+        BooleanNode-->>Utils: Return created BooleanNode
+    end
+
+    opt nodeType is NULL
+        Utils->NullNode: Create NullNode with first token, source
+        NullNode-->>Utils: Return created NullNode
+    end
+
+    opt nodeType is PATH_INDEX
+        Utils->IndexPathNode: Create IndexPathNode with first token, source
+        IndexPathNode-->>Utils: Return created IndexPathNode
+    end
+
+    opt nodeType is PATH_KEY
+        Utils->KeyPathNode: Create KeyPathNode with first token, source
+        KeyPathNode-->>Utils: Return created KeyPathNode
+    end
+
+    Utils->Utils: Throw IllegalStateException
+
+    Utils-->>Utils: Return created Node

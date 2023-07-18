@@ -1,0 +1,26 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayCharSource.findEndOfEncodedStringFast()
+
+    participant CharArrayCharSource
+    participant Data
+    participant ControlChar
+    participant Index
+
+    Note over CharArrayCharSource: Method call
+    CharArrayCharSource->Index: i = ++index
+    CharArrayCharSource->Data: Get data and length
+    CharArrayCharSource->ControlChar: controlChar = false
+    loop Loop through data
+        CharArrayCharSource->Data: Get next character
+        CharArrayCharSource->ControlChar: Check character
+        alt Check for CONTROL_ESCAPE_TOKEN
+            ControlChar->ControlChar: Toggle controlChar value
+            CharArrayCharSource->Index: Continue loop
+        else Check for STRING_END_TOKEN
+            ControlChar->Data: Check controlChar value
+            ControlChar->Index: Update index and return
+        end
+        CharArrayCharSource->ControlChar: Reset controlChar value
+        CharArrayCharSource->Index: Move to next character
+    end
+    CharArrayCharSource->Index: Throw exception

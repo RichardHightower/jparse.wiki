@@ -1,0 +1,23 @@
+sequenceDiagram
+    title Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.findEndOfFloatFast()
+
+    participant "io.nats.jparse.source.CharArrayCharSource" as CharArrayCharSource
+    participant "NumberParseResult" as NumberParseResult
+    participant "UnexpectedCharacterException" as UnexpectedCharacterException
+
+    Note over CharArrayCharSource: Private Method
+
+    CharArrayCharSource->>NumberParseResult: Create new NumberParseResult
+    Note over CharArrayCharSource, NumberParseResult: Loop through characters in 'data'
+    loop Through characters
+        CharArrayCharSource->>CharArrayCharSource: Increment index
+        CharArrayCharSource->>CharArrayCharSource: Get next character
+
+        Note over CharArrayCharSource, NumberParseResult: Check character value
+
+        CharArrayCharSource->>NumberParseResult: Return NumberParseResult if character matches any of the given values
+        
+        NumberParseResult->>UnexpectedCharacterException: Throw exception if unexpected character encountered
+    end
+
+    CharArrayCharSource->>NumberParseResult: Return NumberParseResult

@@ -1,0 +1,13 @@
+sequenceDiagram
+    title io.nats.jparse.source.support.ParseFloat.parseFloat
+    participant ParseFloat
+    participant UnexpectedCharacterException
+    ParseFloat->>UnexpectedCharacterException: throw exception
+    ParseFloat->>ParseFloat: Check for negative sign
+    ParseFloat->>ParseFloat: Iterate through characters
+    ParseFloat->>ParseFloat: Check for digits
+    ParseFloat->>ParseFloat: Calculate result
+    ParseFloat->>ParseFloat: Check for fraction part
+    ParseFloat->>ParseFloat: Check for exponent
+    ParseFloat->>ParseFloat: Handle default case
+    ParseFloat-->>ParseFloat: Return result

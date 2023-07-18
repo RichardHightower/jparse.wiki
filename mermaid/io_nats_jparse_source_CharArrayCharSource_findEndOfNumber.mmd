@@ -1,0 +1,181 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.findEndOfNumber()
+    
+    participant CharArrayCharSource
+    participant NumberParseResult
+    participant UnexpectedCharacterException
+    
+    Note right of CharArrayCharSource: A note
+    
+    CharArrayCharSource->>CharArrayCharSource: getCurrentChar()
+    
+    CharArrayCharSource-->>NumberParseResult: NumberParseResult
+    
+    CharArrayCharSource->>CharArrayCharSource: getCurrentChar()
+    CharArrayCharSource->>CharArrayCharSource: getData()
+    
+    CharArrayCharSource->>CharArrayCharSource: getIndex()
+    loop Loop example
+        CharArrayCharSource->>CharArrayCharSource: getData()
+    end
+    
+    CharArrayCharSource->>NumberParseResult: getIndex()
+    
+    CharArrayCharSource-->>NumberParseResult: NumberParseResult
+    
+    CharArrayCharSource->>CharArrayCharSource: getData()
+    
+    CharArrayCharSource->>CharArrayCharSource: getLength()
+    
+    CharArrayCharSource->>CharArrayCharSource: start loop
+    
+    CharArrayCharSource->>CharArrayCharSource: getCurrentChar()
+    CharArrayCharSource-->>NumberParseResult: getCurrentChar()
+    
+    CharArrayCharSource->>CharArrayCharSource: getIndex()
+    
+    CharArrayCharSource->>CharArrayCharSource: getData()
+    
+    CharArrayCharSource-->>NumberParseResult: getData()
+    
+    CharArrayCharSource->>CharArrayCharSource: getLength()
+    
+    CharArrayCharSource->>CharArrayCharSource: start loop
+    
+    CharArrayCharSource->>CharArrayCharSource: getCurrentChar()
+    
+    CharArrayCharSource-->>NumberParseResult: getCurrentChar()
+    
+    CharArrayCharSource->>CharArrayCharSource: getIndex()
+    
+    CharArrayCharSource->>CharArrayCharSource: getData()
+    
+    CharArrayCharSource-->>NumberParseResult: getData()
+    
+    CharArrayCharSource->>IntArray: findEndOfNumber
+    
+    CharArrayCharSource-->>NumberParseResult: findEndOfNumber
+    
+    CharArrayCharSource->>IntArray: getIndex()
+    
+    CharArrayCharSource-->>NumberParseResult: getIndex()
+    
+    CharArrayCharSource->>IntArray: getData()
+    
+    CharArrayCharSource-->>NumberParseResult: getData()
+    
+    CharArrayCharSource->>IntArray: getLength()
+    
+    CharArrayCharSource-->>NumberParseResult: getLength()
+    
+    CharArrayCharSource-->>NumberParseResult: start loop
+    
+    loop Loop example
+        alt Alternative example
+        
+            CharArrayCharSource->>IntArray: getChar
+            CharArrayCharSource-->>NumberParseResult: getChar
+            
+        else Option 2
+        
+            CharArrayCharSource->>IntArray: break
+            CharArrayCharSource-->>NumberParseResult: break
+            
+        end
+    end
+    
+    CharArrayCharSource-->>NumberParseResult: end loop
+    
+    CharArrayCharSource->>NumberParseResult: setIndex
+    
+    CharArrayCharSource-->>NumberParseResult: setIndex
+    
+    CharArrayCharSource->>NumberParseResult: findEndOfFloat()
+    
+    CharArrayCharSource-->>NumberParseResult: NumberParseResult
+    
+    CharArrayCharSource->>NumberParseResult: getIndex()
+    
+    CharArrayCharSource-->>NumberParseResult: getIndex()
+    
+    CharArrayCharSource->>NumberParseResult: parseFloatWithExponent()
+    
+    CharArrayCharSource-->>NumberParseResult: NumberParseResult
+    
+    CharArrayCharSource->>NumberParseResult: getIndex()
+    
+    CharArrayCharSource-->>NumberParseResult: getIndex()
+    
+    CharArrayCharSource->>NumberParseResult: new NumberParseResult()
+    
+    CharArrayCharSource-->>NumberParseResult: NumberParseResult
+    
+    CharArrayCharSource-->>NumberParseResult: NumberParseResult
+    
+    CharArrayCharSource-->>NumberParseResult: NumberParseResult
+    
+    CharArrayCharSource->>NumberParseResult: getIndex()
+    
+    CharArrayCharSource-->>NumberParseResult: getCurrentChar()
+    
+    CharArrayCharSource->>NumberParseResult: Exception Message
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: UnexpectedCharacterException
+    
+    CharArrayCharSource->>NumberParseResult: getPosition()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getPosition()
+    
+    CharArrayCharSource->>NumberParseResult: getStartChar()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getStartChar()
+    
+    CharArrayCharSource->>NumberParseResult: getIndex()
+    
+    CharArrayCharSource->>NumberParseResult: getMessage()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getMessage()
+    
+    CharArrayCharSource->>NumberParseResult: getSource()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getSource()
+    
+    CharArrayCharSource->>NumberParseResult: getCharacter()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getCharacter()
+    
+    CharArrayCharSource->>NumberParseResult: getPosition()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getPosition()
+    
+    CharArrayCharSource->>NumberParseResult: getMessage()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getMessage()
+    
+    CharArrayCharSource->>NumberParseResult: getCharacter()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getCharacter()
+    
+    CharArrayCharSource->>NumberParseResult: getPosition()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getPosition()
+    
+    CharArrayCharSource->>NumberParseResult: getMessage()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getMessage()
+    
+    CharArrayCharSource->>NumberParseResult: getStartPosition()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getStartPosition()
+    
+    CharArrayCharSource->>NumberParseResult: getStartPosition()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getStartPosition()
+    
+    CharArrayCharSource->>NumberParseResult: getStartPosition()
+    
+    CharArrayCharSource-->>UnexpectedCharacterException: getStartPosition()
+    
+    CharArrayCharSource->>NumberParseResult: end loop
+    
+    CharArrayCharSource-->>NumberParseResult: new NumberParseResult

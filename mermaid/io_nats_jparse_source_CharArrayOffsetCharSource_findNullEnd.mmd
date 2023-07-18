@@ -1,0 +1,16 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayOffsetCharSource.findNullEnd
+
+    participant CharArrayOffsetCharSource
+    participant UnexpectedCharacterException
+
+    CharArrayOffsetCharSource->>UnexpectedCharacterException: throw UnexpectedCharacterException
+    Note right of CharArrayOffsetCharSource: If JSON Null not found
+
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: this.data[++index] 
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: == 'u'
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: this.data[++index]
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: == 'l'
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: this.data[++index] 
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: == 'l'
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: return ++index - sourceStartIndex

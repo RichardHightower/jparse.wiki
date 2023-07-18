@@ -1,0 +1,21 @@
+sequenceDiagram
+    title io.nats.jparse.source.CharArrayCharSource.findEndOfHexEncoding method
+
+    participant CharArrayCharSource
+    participant UnexpectedCharacterException
+
+    CharArrayCharSource->>CharArrayCharSource: Get data and length
+    CharArrayCharSource->>CharArrayCharSource: Increase index by one
+
+    loop Check if next 4 characters are hex
+        CharArrayCharSource->>CharArrayCharSource: Increase index by one
+        CharArrayCharSource->>CharArrayCharSource: Increase index by one
+        CharArrayCharSource->>CharArrayCharSource: Increase index by one
+        CharArrayCharSource->>CharArrayCharSource: Increase index by one
+
+        alt Characters are hex
+            CharArrayCharSource->>CharArrayCharSource: Return index
+        else Characters are not hex
+            CharArrayCharSource->>UnexpectedCharacterException: Throw exception
+        end
+    end

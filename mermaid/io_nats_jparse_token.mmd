@@ -1,0 +1,28 @@
+---
+title: Package io.nats.jparse.token
+---
+classDiagram
+    class TokenEventListener{
+        
+    }
+    
+    class TokenTypes{
+        +OBJECT_TOKEN: int
+        +ATTRIBUTE_KEY_TOKEN: int
+        +ATTRIBUTE_VALUE_TOKEN: int
+        +ARRAY_TOKEN: int
+        +ARRAY_ITEM_TOKEN: int
+        +INT_TOKEN: int
+        +FLOAT_TOKEN: int
+        +STRING_TOKEN: int
+        +BOOLEAN_TOKEN: int
+        +NULL_TOKEN: int
+        +PATH_KEY_TOKEN: int
+        +PATH_INDEX_TOKEN: int
+    }
+    
+    class Token{
+        -startIndex: int
+        -endIndex: int
+        -type: int
+    }

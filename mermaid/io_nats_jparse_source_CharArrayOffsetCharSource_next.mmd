@@ -1,0 +1,15 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.next
+    participant A as io.nats.jparse.source.CharArrayOffsetCharSource
+    participant B as data[]
+    participant C as sourceEndIndex
+    participant D as index
+
+    A ->> D: index + 1
+    D ->> A: index
+    A ->> C: sourceEndIndex
+    C -->> A: sourceEndIndex
+    A ->> D: index + 1
+    D ->> B: data[]
+    B -->> A: data
+    A ->> B: ETX

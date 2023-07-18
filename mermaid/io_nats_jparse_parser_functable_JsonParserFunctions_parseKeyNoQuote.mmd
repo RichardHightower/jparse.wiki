@@ -1,0 +1,87 @@
+sequenceDiagram
+    title UML Sequence Diagram - JsonParserFunctions.parseKeyNoQuote
+
+    participant source as CharSource
+    participant tokens as TokenList
+
+    source->>source: nextSkipWhiteSpace()
+    activate source
+    source-->>tokens: getIndex() - 1
+    activate tokens
+    tokens-->>tokens: placeHolder()
+    tokens->>tokens: getIndex()
+    tokens-->>source: getIndex()
+    source-->>source: findEndOfEncodedString()
+    source-->>tokens: add(Token)
+    tokens-->>tokens: true
+    tokens->>tokens: getIndex()
+    tokens-->>source: getIndex()
+    tokens-->>source: findAttributeEnd()
+    source-->>tokens: add(Token)
+    tokens-->>tokens: true
+    tokens-->>tokens: getIndex()
+    tokens-->>source: getIndex()
+    source-->>source: findObjectEndOrAttributeSep()
+    tokens-->tokens: set(Token)
+    tokens-->>source: getIndex()
+    source-->>source: findObjectEndOrAttributeSep()
+    tokens-->>tokens: false
+    tokens-->>tokens: true
+    tokens-->>tokens: getIndex()
+    tokens-->>source: getIndex()
+    tokens-->>source: getIndex()
+    tokens-->>source: findAttributeEnd()
+    source-->>tokens: add(Token)
+    tokens-->>tokens: false
+    tokens-->>tokens: true
+    tokens-->>source: getIndex()
+    source-->tokens: getIndex()
+    tokens-->>source: getIndex()
+    tokens-->>source: findObjectEndOrAttributeSep()
+    activate source
+    source-->>source: findObjectEndOrAttributeSep()
+    tokens-->>tokens: false
+    tokens-->>tokens: true
+    tokens-->>tokens: getIndex()
+    tokens-->>source: getIndex()
+    tokens-->>source: getIndex()
+    tokens-->>source: findAttributeEnd()
+    source-->>tokens: add(Token)
+    tokens-->>tokens: true
+    tokens-->>tokens: getIndex()
+    tokens-->>source: getIndex()
+    tokens-->>source: getIndex()
+    source-->>source: findObjectEndOrAttributeSep()
+    tokens-->tokens: set(Token)
+    tokens-->>source: getIndex()
+    source-->source: findObjectEndOrAttributeSep()
+    tokens-->tokens: false
+    tokens-->>tokens: true
+    tokens-->>tokens: getIndex()
+    tokens-->>source: getIndex()
+    tokens-->>source: findAttributeEnd()
+    source->>source: findObjectEndOrAttributeSep()
+
+    alt ch == ParseConstants.STRING_START_TOKEN
+        tokens-->>tokens: undoPlaceholder()
+        tokens-->tokens: true
+    else ch == ParseConstants.OBJECT_END_TOKEN
+        tokens-->tokens: undoPlaceholder()
+        tokens-->>tokens: true
+    else Character.isAlphabetic(ch)
+        source-->>source: getIndex()
+        source-->>source: findAttributeEnd()
+        source-->>tokens: add(Token)
+        tokens-->tokens: true
+    else
+        source-->>source: throw UnexpectedCharacterException
+    end
+
+    source-->>tokens: findObjectEndOrAttributeSep()
+    tokens-->tokens: getIndex()
+    tokens-->>source: getIndex()
+    tokens-->tokens: true
+    tokens-->source: getIndex()
+    tokens-->source: throw UnexpectedCharacterException
+    
+    source-->source: return done

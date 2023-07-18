@@ -1,0 +1,29 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.findChar
+
+    participant CharArrayOffsetCharSource
+    participant data
+    participant sourceEndIndex
+
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Initialize index and data
+    CharArrayOffsetCharSource->>sourceEndIndex: Get end index
+
+    loop Iterate over data
+        CharArrayOffsetCharSource->>sourceEndIndex: Get end index
+        CharArrayOffsetCharSource->>data: Get data
+
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Get index
+        CharArrayOffsetCharSource->>sourceEndIndex: Get end index
+        CharArrayOffsetCharSource->>index: Get current iteration index
+
+        CharArrayOffsetCharSource-->>data: Get element from data
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Assign index
+
+        alt Check if element is equal to c
+            CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return true
+        else
+            CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Continue loop
+        end
+    end
+
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return false

@@ -1,0 +1,17 @@
+sequenceDiagram
+    title UML Sequence Diagram for Method io.nats.jparse.node.ArrayNode.elements
+
+    participant ArrayNode
+    participant Node
+    participant List
+    
+    ArrayNode->Node: childrenTokens()
+    alt elements is null
+        Note right of ArrayNode: Create new Node array\nwith size equal to childrenTokens().size()
+        ArrayNode->List: size()
+        List-->ArrayNode: return size
+        ArrayNode->Node: new Node[]\nwith size from List
+        ArrayNode-->Node: return new Node[]
+    else elements is not null
+        ArrayNode-->Node: return elements
+    end

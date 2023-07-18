@@ -1,0 +1,18 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.node.NumberNode.subSequence
+    participant NumberNode
+    participant Source
+    participant Token
+    Note right of NumberNode:Override method
+    NumberNode->Source: getCharSequence()
+    alt end > length()
+        NumberNode->NumberNode: throw IndexOutOfBoundsException()
+    else
+        NumberNode->Source: getCharSequence()
+        Source->Token: startIndex + token.startIndex
+        Token->Source: token.startIndex
+        NumberNode->Source: getCharSequence()
+        Source->Token: endIndex + token.startIndex
+        Token->Source: token.startIndex
+    end
+    Source-->>NumberNode: charSequence

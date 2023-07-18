@@ -1,0 +1,224 @@
+---
+title: Package io.nats.jparse.node.support
+---
+classDiagram
+    class PathUtils{
+        
+    }
+
+    class MockTokenSubList {
+        -List<Token> tokens
+    }
+    PathUtils <|-- MockTokenSubList: extends
+    
+    class CharArrayUtils {
+        -final char[] controlMap
+        -final int[] hexValueMap
+        -final int ESCAPE
+        -final static int HEX_10s
+        -final static int HEX_100s
+        -final static int HEX_1000s
+    }
+    
+    class TokenSubList extends AbstractList<Token> {
+        -int size
+        -Token[] tokens
+        -int offset
+        -int endIndex
+    }
+    PathUtils <|-- TokenSubList: extends
+    
+    class TokenList extends AbstractList<Token> {
+        -Token[] tokens
+        -int index
+    }
+    
+    class CharSequenceUtils {
+        
+    }
+    
+    class NodeUtils {
+        
+    }
+    
+    class ParseConstants {
+        -int NEST_LEVEL
+        -int ETX
+        -int TRUE_BOOLEAN_START
+        -int NULL_START
+        -int FALSE_BOOLEAN_START
+        -int OBJECT_START_TOKEN
+        -int OBJECT_END_TOKEN
+        -int ARRAY_START_TOKEN
+        -int ARRAY_END_TOKEN
+        -int ATTRIBUTE_SEP
+        -int ARRAY_SEP
+        -int OBJECT_ATTRIBUTE_SEP
+        -int INDEX_BRACKET_START_TOKEN
+        -int INDEX_BRACKET_END_TOKEN
+        -int STRING_START_TOKEN
+        -int STRING_END_TOKEN
+        -int NEW_LINE_WS
+        -int TAB_WS
+        -int CARRIAGE_RETURN_WS
+        -int SPACE_WS
+        -int DEL
+        -int CONTROL_ESCAPE_TOKEN
+        -int NUM_0
+        -int NUM_1
+        -int NUM_2
+        -int NUM_3
+        -int NUM_4
+        -int NUM_5
+        -int NUM_6
+        -int NUM_7
+        -int NUM_8
+        -int NUM_9
+        -int DECIMAL_POINT
+        -int MINUS
+        -int PLUS
+        -int EXPONENT_MARKER
+        -int EXPONENT_MARKER2
+        -String MIN_INT_STR
+        -String MAX_INT_STR
+        -String MIN_LONG_STR
+        -String MAX_LONG_STR
+        -int MIN_INT_STR_LENGTH
+        -int MAX_INT_STR_LENGTH
+        -int MIN_LONG_STR_LENGTH
+        -int MAX_LONG_STR_LENGTH
+        -int DOT
+        -int SINGLE_QUOTE
+        -int A
+        -int B
+        -int C
+        -int D
+        -int E
+        -int F
+        -int G
+        -int H
+        -int I
+        -int J
+        -int K
+        -int L
+        -int M
+        -int N
+        -int O
+        -int P
+        -int Q
+        -int R
+        -int S
+        -int T
+        -int U
+        -int V
+        -int W
+        -int X
+        -int Y
+        -int Z
+        -int A_
+        -int B_
+        -int C_
+        -int D_
+        -int E_
+        -int F_
+        -int G_
+        -int H_
+        -int I_
+        -int J_
+        -int K_
+        -int L_
+        -int M_
+        -int N_
+        -int O_
+        -int P_
+        -int Q_
+        -int R_
+        -int S_
+        -int T_
+        -int U_
+        -int V_
+        -int W_
+        -int X_
+        -int Y_
+        -int Z_
+    }
+    
+    class NumberParseResult {
+        -int endIndex
+        -boolean wasFloat
+    }
+To create UML class diagrams using Mermaid syntax, follow these concise guidelines:
+Start by defining the class diagram using the classDiagram keyword.
+Define a class using the class keyword followed by the class name.
+Specify attributes and methods inside the class using - for attributes and + for methods.
+Use the appropriate data types for attributes and specify the return type for methods.
+Separate attributes and methods with line breaks.
+Add optional annotation text to describe the class.
+Use different symbols to represent relationships:
+Inheritance: Use --|> between the derived class and the base class.
+Composition: Use *-- between the container class and the contained class.
+Aggregation: Use o-- between the container class and the contained class.
+Dependency: Use ..> between the dependent class and the dependency.
+Association: Use -- between two classes.
+Use the appropriate syntax for each relationship.<<Interface>> To represent an Interface class
+Use <<Abstract>> To represent an abstract class
+Use <<Service>> To represent a service class
+Use <<Enumeration>> To represent an enum
+Use <<interface>> to represent an interfaceHere's an example of concise Mermaid code for a class diagram with different relationships:
+```mermaidclassDiagram
+class Animal {
+  name String
+  +eat() void
+}
+
+class Shape {
+    <<interface>>
+}
+
+class Mammal{
+  - furColor: String
+}
+
+class Zoo {
+  name String
+}
+
+class Car {
+    make String
+    model String
+}
+
+class Student {
+    -idCard : IdCard
+}
+
+class IdCard{
+    -id : int
+    -name : string
+}
+
+class Bike{
+    -id : int
+    -name : string
+}
+
+Square --|> Shape : implements
+Student "1" --o "1" IdCard : carries
+Student "1" --o "1" Bike : rides
+Mammal --|> Animal
+Zoo "1" --* "*" Animal
+Zoo "1" -- "1" ZooKeeper
+Car "1" --* "1" Engine
+Car ..> Driver```
+In this example:
+* Mammal inherits from Animal using --|>.
+* Zoo has a composition relationship with Animal using *--.
+* Zoo has an association relationship with ZooKeeper using --.
+* Car has an aggregation relationship with Engine using *--.
+* Car has a dependency relationship with Driver using ..>.
+* Student has a composition relationship with IdCard using --o.
+* Student has a composition relationship with Bike using --o.
+Do not do this class 
+ Foo {}.. There is no syntax class in mermaid.. you can do this Foo {
+   <<interface>>
+}

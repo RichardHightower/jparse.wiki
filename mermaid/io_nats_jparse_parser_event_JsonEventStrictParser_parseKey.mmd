@@ -1,0 +1,39 @@
+sequenceDiagram
+    title io.nats.jparse.parser.event.JsonEventStrictParser.parseKey Method
+
+    participant source as CharSource
+    participant event as TokenEventListener
+    
+    Note right of source: A note
+    
+    source->>event: start(TokenTypes.ATTRIBUTE_KEY_TOKEN, source.getIndex(), source)
+    
+    alt ch is STRING_START_TOKEN
+        source->>event: start(TokenTypes.STRING_TOKEN, strStartIndex + 1, source)
+        
+        alt objectsKeysCanBeEncoded is true
+            source->>source: findEndOfEncodedString()
+        else
+            source->>source: findEndString()
+        end
+        
+        event->>source: end(TokenTypes.STRING_TOKEN, strEndIndex, source)
+    else ch is OBJECT_END_TOKEN
+        opt startChar is OBJECT_ATTRIBUTE_SEP
+            throw new UnexpectedCharacterException("Parsing key", "Unexpected character found", source)
+        end
+        
+        return true
+    else
+        throw new UnexpectedCharacterException("Parsing key", "Unexpected character found", source)
+    end
+    
+    source->>source: findObjectEndOrAttributeSep()
+    
+    alt done is false and found is true
+        event->>source: end(TokenTypes.ATTRIBUTE_KEY_TOKEN, source.getIndex(), source)
+    else done is true and found is true
+        throw new UnexpectedCharacterException("Parsing key", "Not found", source)
+    end
+    
+    return done

@@ -1,0 +1,18 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.findEndOfStringControlEncode
+
+    participant C as io.nats.jparse.source.CharArrayCharSource
+    participant U as UnexpectedCharacterException
+    participant H as findEndOfHexEncoding
+
+    Note over C: data = this.data, length = data.length
+
+    C->>C: ch = data[i]
+
+    alt ch == CONTROL_ESCAPE_TOKEN || ch == STRING_END_TOKEN || ch == 'n' || ch == 'b' || ch == '/' || ch == 'r' || ch == 't' || ch == 'f'
+        C->>C: return i
+    else ch == 'u'
+        C->>H: findEndOfHexEncoding(i)
+    else
+        U->C: throw UnexpectedCharacterException
+    end

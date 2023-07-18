@@ -1,0 +1,31 @@
+sequenceDiagram
+    title io.nats.jparse.node.ArrayNode.filterObjects for class io.nats.jparse.node.ArrayNode
+
+    participant ArrayNode
+    participant Predicate
+    participant Node
+    participant ObjectNode
+    participant NodeType
+    participant ArrayList
+
+    ArrayNode->Node: elements()
+    Node->Node: length
+    Node->ArrayList: new ArrayList
+    ArrayNode->Node: i=0
+    loop i < length
+        Node->Node: element = elements[i]
+        alt element == null
+            Node->ArrayNode: getNodeAt(i)
+            ArrayNode->Node: element
+        end
+        Node->Node: element.type()
+        Node->NodeType: NodeType.OBJECT ?
+        NodeType-->Node: true
+        Node->Node: element.asCollection()
+        Node->ObjectNode: asObject()
+        ObjectNode->Predicate: test(objectNode)
+        Predicate->ArrayList: add(objectNode)
+        Node-->ArrayNode: false
+        ArrayNode->Node: i++
+    end
+    ArrayNode-->ArrayList: return arrayList

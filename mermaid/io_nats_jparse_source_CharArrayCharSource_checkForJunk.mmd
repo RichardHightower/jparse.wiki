@@ -1,0 +1,32 @@
+sequenceDiagram
+    title Sequence Diagram - io.nats.jparse.source.CharArrayCharSource.checkForJunk()
+
+    participant CharArrayCharSource
+    participant UnexpectedCharacterException
+
+    CharArrayCharSource->>CharArrayCharSource: checkForJunk()
+    CharArrayCharSource->>CharArrayCharSource: Set index = this.index
+    CharArrayCharSource->>CharArrayCharSource: Set data = this.data
+    CharArrayCharSource->>CharArrayCharSource: Set length = data.length
+    CharArrayCharSource->>CharArrayCharSource: Set ch = ETX
+
+    loop For loop
+        CharArrayCharSource->>CharArrayCharSource: Check index < length
+        CharArrayCharSource->>CharArrayCharSource: Set ch = data[index]
+
+        alt Check for specific characters
+            CharArrayCharSource->>CharArrayCharSource: Check ch is NEW_LINE_WS
+            CharArrayCharSource->>CharArrayCharSource: Continue the loop
+
+            CharArrayCharSource->>CharArrayCharSource: Check ch is CARRIAGE_RETURN_WS
+            CharArrayCharSource->>CharArrayCharSource: Continue the loop
+
+            CharArrayCharSource->>CharArrayCharSource: Check ch is TAB_WS
+            CharArrayCharSource->>CharArrayCharSource: Continue the loop
+
+            CharArrayCharSource->>CharArrayCharSource: Check ch is SPACE_WS
+            CharArrayCharSource->>CharArrayCharSource: Continue the loop
+
+            CharArrayCharSource->>UnexpectedCharacterException: Throw UnexpectedCharacterException with message "Junk", "Unexpected extra characters", this
+        end
+    end

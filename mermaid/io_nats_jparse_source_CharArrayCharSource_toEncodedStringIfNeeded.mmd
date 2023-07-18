@@ -1,0 +1,15 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.toEncodedStringIfNeeded
+
+    participant CharArrayCharSource
+
+    CharArrayCharSource->CharArrayUtils: hasEscapeChar(data, start, end)
+    CharArrayUtils->CharArrayCharSource: boolean value
+
+    alt Escape Characters Detected
+        CharArrayCharSource-->CharArrayCharSource: getEncodedString(start, end)
+    else
+        CharArrayCharSource-->CharArrayCharSource: getString(start, end)
+    end
+
+    CharArrayCharSource->CharArrayCharSource: return value

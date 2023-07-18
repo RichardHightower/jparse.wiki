@@ -1,0 +1,43 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.parseFloatWithExponentFast
+
+    participant CharArrayOffsetCharSource
+    participant NumberParseResult
+
+    CharArrayOffsetCharSource->>NumberParseResult: parseFloatWithExponentFast()
+
+    Note over CharArrayOffsetCharSource: Initialization
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: int i = index + 1
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: char ch = 0
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: int signOperator = 0
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: final char[] data = this.data
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: final int end = sourceEndIndex
+
+    loop For Loop
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: int i < end
+        CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: char ch = data[i]
+        opt Check for Delimiters
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: switch(ch)
+            CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: case NEW_LINE_WS, case CARRIAGE_RETURN_WS, case TAB_WS, case SPACE_WS, case ATTRIBUTE_SEP, case ARRAY_SEP, case OBJECT_END_TOKEN, case ARRAY_END_TOKEN
+            CharArrayOffsetCharSource->>NumberParseResult: return new NumberParseResult(i - sourceStartIndex, true)
+        end
+
+        opt Check for Sign Operators
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case MINUS, case PLUS
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: signOperator++
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: if (signOperator > 1) 
+            CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: throw new IllegalStateException("Too many sign operators when parsing exponent of float")
+        end
+
+        opt Check for Numeric Characters
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: case NUM_0, case NUM_1, case NUM_2, case NUM_3, case NUM_4, case NUM_5, case NUM_6, case NUM_7, case NUM_8, case NUM_9
+        end
+
+        opt Check for Unexpected Characters
+            CharArrayOffsetCharSource->>NumberParseResult: throw new IllegalStateException("Unexpected character " + ch + " at index " + index)
+        end
+
+        CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: i = i + 1
+    end
+
+    CharArrayOffsetCharSource->>NumberParseResult: return new NumberParseResult(i - sourceStartIndex, true)

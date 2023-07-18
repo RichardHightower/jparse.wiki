@@ -1,0 +1,31 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.parser.event.JsonEventAbstractParser.scan
+
+    participant JsonEventAbstractParser
+
+    participant CharSource
+    participant TokenList
+
+    Note right of JsonEventAbstractParser: Create new TokenList
+
+    JsonEventAbstractParser->CharSource: parseWithEvents(source, base)
+    loop for each event
+        JsonEventAbstractParser->JsonParser: getNextEvent()
+        alt event is startObject
+            JsonEventAbstractParser->TokenList: addToken(START_OBJECT)
+        else event is endObject
+            JsonEventAbstractParser->TokenList: addToken(END_OBJECT)
+        else event is startArray
+            JsonEventAbstractParser->TokenList: addToken(START_ARRAY)
+        else event is endArray
+            JsonEventAbstractParser->TokenList: addToken(END_ARRAY)
+        else event is fieldName
+            JsonEventAbstractParser->TokenList: addToken(FIELD_NAME)
+        else event is value
+            JsonEventAbstractParser->TokenList: addToken(VALUE)
+        else event is nullValue
+            JsonEventAbstractParser->TokenList: addToken(NULL_VALUE)
+        end
+    end
+
+    JsonEventAbstractParser->TokenList: return tokenList

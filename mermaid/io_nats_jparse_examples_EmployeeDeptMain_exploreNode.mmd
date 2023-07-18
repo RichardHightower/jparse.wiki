@@ -1,0 +1,52 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.examples.EmployeeDeptMain.exploreNode
+
+    participant EmployeeDeptMain
+    participant ObjectNode
+    participant int
+    participant String
+    participant boolean
+    participant NumberNode
+    participant StringNode
+    participant BooleanNode
+
+    EmployeeDeptMain->ObjectNode: exploreNode(node)
+    Note right of ObjectNode: Retrieve data fields
+
+    ObjectNode->int: getInt("id")
+    ObjectNode->String: getString("firstName")
+    ObjectNode->String: getString("dob")
+    ObjectNode->boolean: getBoolean("manager")
+    ObjectNode->int: getInt("managerId")
+
+    int-->EmployeeDeptMain: id
+    String-->EmployeeDeptMain: name
+    String-->EmployeeDeptMain: dob
+    boolean-->EmployeeDeptMain: isManager
+    int-->EmployeeDeptMain: managerId
+
+    Note right of EmployeeDeptMain: Print data fields
+
+    EmployeeDeptMain-->System.out: printf(id, name, dob, isManager, managerId)
+
+    Note right of ObjectNode: Retrieve data fields as nodes
+
+    ObjectNode->NumberNode: getNumberNode("id")
+    ObjectNode->StringNode: getStringNode("firstName")
+    ObjectNode->StringNode: getStringNode("dob")
+    ObjectNode->BooleanNode: getBooleanNode("manager")
+    ObjectNode->NumberNode: getNumberNode("managerId")
+
+    NumberNode-->EmployeeDeptMain: idNode
+    StringNode-->EmployeeDeptMain: nameNode
+    StringNode-->EmployeeDeptMain: dobNode
+    BooleanNode-->EmployeeDeptMain: isManagerNode
+    NumberNode-->EmployeeDeptMain: managerIdNode
+
+    Note right of EmployeeDeptMain: Print data fields as nodes
+
+    EmployeeDeptMain-->System.out: printf(idNode, nameNode, dobNode, isManagerNode, managerIdNode)
+
+    Note right of EmployeeDeptMain: Print data fields as converted values
+
+    EmployeeDeptMain-->System.out: printf(idNode.intValue(), nameNode.toString(), dobNode.toString(), isManagerNode.booleanValue(), managerIdNode.intValue())

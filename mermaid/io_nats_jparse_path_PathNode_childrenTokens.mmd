@@ -1,0 +1,37 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.path.PathNode.childrenTokens()
+
+    participant PathNode
+    participant Arrays
+    participant Collections
+    participant Collectors
+
+    PathNode->>Arrays: toArray()
+    Note right of Arrays: tokenArray[]
+    Arrays-->>PathNode: tokenArray
+
+    Note over PathNode: Check if childrenTokens is null
+    
+    opt childrenTokens == null
+        PathNode->>Arrays: toArray()
+        Note right of Arrays: tokenArray[]
+        Arrays-->>PathNode: tokenArray
+
+        PathNode->>Streams: stream(tokenArray)
+        Note right of Streams: Stream<token[]>
+        Streams-->>PathNode: stream
+
+        PathNode->>Collections: map(Collections::singletonList)
+        Note right of Collections: List<SingletonList<token>>
+        Collections-->>PathNode: singletonList
+
+        PathNode->>Collectors: toList()
+        Note right of Collectors: List<List<token>>
+        Collectors-->>PathNode: toList
+
+        Note right of PathNode: childrenTokens created
+    end
+
+    PathNode->>PathNode: return childrenTokens
+
+    Note left of PathNode: childrenTokens returned

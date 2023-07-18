@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant CharArrayCharSource
+    participant NumberParseResult
+    participant UnexpectedCharacterException
+    CharArrayCharSource->>CharArrayCharSource: parseFloatWithExponent()
+    CharArrayCharSource->>CharArrayCharSource: next()
+    CharArrayCharSource-->>UnexpectedCharacterException: throw UnexpectedCharacterException("Parsing exponent part of float", "After exponent expecting number or sign but got", this, ch, this.index)
+    CharArrayCharSource->>CharArrayCharSource: isNumberOrSign(ch)
+    CharArrayCharSource-->NumberParseResult: isNumberOrSign(ch)
+    NumberParseResult->>UnexpectedCharacterException: throw UnexpectedCharacterException("Parsing exponent part of float after sign", "After sign expecting number but got", this, ch, this.index)
+    CharArrayCharSource->>CharArrayCharSource: isSign(ch)
+    CharArrayCharSource-->NumberParseResult: isSign(ch)
+    CharArrayCharSource->>CharArrayCharSource: next()
+    NumberParseResult->>UnexpectedCharacterException: throw UnexpectedCharacterException("Parsing exponent part of float after sign", "After sign expecting number but got", this, ch, this.index)
+    CharArrayCharSource->>CharArrayCharSource: next()
+    CharArrayCharSource->>IntArrayCharSource: data = this.data
+    CharArrayCharSource-->>NumberParseResult: new NumberParseResult(i, true)
+    Note right of CharArrayCharSource: Loop through the data
+    loop Loop example
+        CharArrayCharSource->>IntArrayCharSource: ch = data[i]
+        CharArrayCharSource-->NumberParseResult: ch
+        Note over CharArrayCharSource, NumberParseResult: Switch(ch)
+        NumberParseResult-->>UnexpectedCharacterException: throw UnexpectedCharacterException("Parsing Float with exponent", "Unable to find closing for Number", this, ch, i)
+        NumberParseResult->>UnexpectedCharacterException: throw UnexpectedCharacterException("Parsing Float with exponent", "Unable to find closing for Number", this, ch, i)
+        NumberParseResult-->>CharArrayCharSource: return new NumberParseResult(i, true)
+        CharArrayCharSource-->>NumberParseResult: new NumberParseResult(i, true)
+    end
+    CharArrayCharSource-->>NumberParseResult: new NumberParseResult(i, true)

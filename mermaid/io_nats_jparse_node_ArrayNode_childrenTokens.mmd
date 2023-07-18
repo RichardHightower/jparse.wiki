@@ -1,0 +1,18 @@
+sequenceDiagram
+    title Sequence diagram for io.nats.jparse.node.ArrayNode.childrenTokens()
+
+    participant ArrayNode : io.nats.jparse.node.ArrayNode
+    participant Token : io.nats.jparse.Token
+    participant NodeUtils : io.nats.jparse.util.NodeUtils
+
+    ArrayNode->>NodeUtils: getChildrenTokens(tokens)
+    NodeUtils-->>ArrayNode: childrenTokens
+
+    alt childrenTokens is null
+        ArrayNode->>NodeUtils: getChildrenTokens(tokens)
+        NodeUtils-->>ArrayNode: childrenTokens
+    else
+        ArrayNode-->>ArrayNode: Return childrenTokens
+    end
+
+    ArrayNode->>ArrayNode: Return childrenTokens

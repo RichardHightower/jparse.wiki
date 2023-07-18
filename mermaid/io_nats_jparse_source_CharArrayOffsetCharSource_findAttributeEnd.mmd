@@ -1,0 +1,15 @@
+sequenceDiagram
+    title io.nats.jparse.source.CharArrayOffsetCharSource.findAttributeEnd
+
+    participant CharArrayOffsetCharSource
+    participant caller
+
+    CharArrayOffsetCharSource->>caller: Synchronous message
+    caller-->CharArrayOffsetCharSource: Asynchronous message
+    CharArrayOffsetCharSource->>caller: Response message
+
+    Note left of CharArrayOffsetCharSource: Another note
+
+    loop Loop example
+        CharArrayOffsetCharSource->>caller: Loop message
+    end

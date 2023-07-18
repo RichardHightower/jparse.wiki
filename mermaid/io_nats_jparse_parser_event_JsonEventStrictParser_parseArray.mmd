@@ -1,0 +1,20 @@
+sequenceDiagram
+    title UML Sequence Diagram - JsonEventStrictParser.parseArray
+
+    participant source as Source
+    participant event as TokenEventListener
+    participant parseArrayItem as ParseArrayItem
+
+    Note over source,event: Input: CharSource, TokenEventListener
+    source->event: start(ArrayToken, getIndex(), source)
+
+    loop Until done
+        source->parseArrayItem: parseArrayItem(source, event)
+        
+        alt done
+            event->source: Any Event Call
+            source->source: findCommaOrEndForArray()
+        end
+    end
+
+    event->source: end(ArrayToken, getIndex(), source)

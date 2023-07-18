@@ -1,0 +1,20 @@
+sequenceDiagram
+    title io.nats.jparse.source.CharArrayOffsetCharSource.findCommaOrEndForArray
+    participant io.nats.jparse.source.CharArrayOffsetCharSource
+    participant this
+    Note right of io.nats.jparse.source.CharArrayOffsetCharSource: A note
+    io.nats.jparse.source.CharArrayOffsetCharSource->>this: Synchronous message
+    this->>io.nats.jparse.source.CharArrayOffsetCharSource: Asynchronous message
+    this->>io.nats.jparse.source.CharArrayOffsetCharSource: Response message
+    io.nats.jparse.source.CharArrayOffsetCharSource-->>this: Asynchronous response message
+    Note left of this: Another note
+    loop Loop example
+        alt Alternative example
+            this->>io.nats.jparse.source.CharArrayOffsetCharSource: Option 1
+        else Option 2
+            break when the booking process fails
+                API-->Consumer: show failure
+            end
+        end
+        this->>io.nats.jparse.source.CharArrayOffsetCharSource: Loop message
+    end

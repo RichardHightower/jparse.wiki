@@ -1,0 +1,19 @@
+sequenceDiagram
+    title UML Sequence Diagram for method io.nats.jparse.parser.event.JsonEventFastParser.parseArray
+
+    participant JsonEventFastParser
+    participant CharSource
+    participant TokenEventListener
+
+    Note over JsonEventFastParser: parseArray(source, event)
+
+    JsonEventFastParser -> TokenEventListener: start(ARRAY_TOKEN, source.getIndex(), source)
+
+    loop
+        JsonEventFastParser --> JsonEventFastParser: parseArrayItem(source, event)
+        alt done = true
+            JsonEventFastParser ->> CharSource: findCommaOrEndForArray()
+        else done = false
+            JsonEventFastParser ->> TokenEventListener: end(ARRAY_TOKEN, source.getIndex(), source)
+        end
+    end

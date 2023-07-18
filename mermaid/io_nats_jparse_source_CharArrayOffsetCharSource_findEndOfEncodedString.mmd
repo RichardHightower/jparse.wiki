@@ -1,0 +1,29 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayOffsetCharSource.findEndOfEncodedString
+
+    participant CharArrayOffsetCharSource
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Initialize variables
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return updated index
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Get data length
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return data length
+
+    loop For loop
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Get next character
+        Note right of CharArrayOffsetCharSource: Check character type
+        alt CONTROL_ESCAPE_TOKEN
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Find end of string control encode
+        else STRING_END_TOKEN
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Store index and return
+            CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return index
+        else
+            CharArrayOffsetCharSource->>CharArrayOffsetCharSource: Check character range
+            Alt Valid character
+                CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Continue loop
+            else
+                CharArrayOffsetCharSource->CharArrayOffsetCharSource: Throw exception
+            end
+        end
+    end
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Throw exception - Unable to find closing for String

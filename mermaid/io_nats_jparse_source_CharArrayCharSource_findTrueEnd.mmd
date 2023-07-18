@@ -1,0 +1,19 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayCharSource.findTrueEnd
+
+    participant CharArrayCharSource
+    participant UnexpectedCharacterException
+
+    CharArrayCharSource->>CharArrayCharSource: findTrueEnd()
+    CharArrayCharSource->>CharArrayCharSource: ++index
+    CharArrayCharSource-->>CharArrayCharSource: this.data[index] == 'r' ?
+    CharArrayCharSource->>CharArrayCharSource: ++index
+    CharArrayCharSource-->>CharArrayCharSource: this.data[index] == 'u' ?
+    CharArrayCharSource->>CharArrayCharSource: ++index
+    CharArrayCharSource-->>CharArrayCharSource: this.data[index] == 'e' ?
+    Note over CharArrayCharSource: Return true index
+    CharArrayCharSource->>CharArrayCharSource: ++index
+    CharArrayCharSource->>CharArrayCharSource: return index
+    CharArrayCharSource-->>CharArrayCharSource: this.data[index] != 'r','u','e'
+    UnexpectedCharacterException->>CharArrayCharSource: throw UnexpectedCharacterException
+    UnexpectedCharacterException-->>CharArrayCharSource: return this

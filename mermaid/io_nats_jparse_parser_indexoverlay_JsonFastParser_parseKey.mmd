@@ -1,0 +1,67 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.parser.indexoverlay.JsonFastParser.parseKey
+    participant source as CharSource
+    participant tokens as TokenList
+    participant parser as JsonFastParser
+
+    Note over parser: parseKey(source, tokens)
+
+    parser -> source: nextSkipWhiteSpace()
+    activate source
+    source --> parser: ch
+    deactivate source
+
+    parser -> tokens: getIndex()
+    activate tokens
+    tokens --> parser: startIndex
+    deactivate tokens
+
+    parser -> tokens: getIndex()
+    activate tokens
+    tokens --> parser: tokenListIndex
+    deactivate tokens
+
+    parser -> tokens: placeHolder()
+    activate tokens
+    tokens --> parser: 
+    deactivate tokens
+
+    parser -> source: nextSkipWhiteSpace()
+    activate source
+    source --> parser: ch
+    deactivate source
+
+    parser -> parser: switch(ch)
+    activate parser
+
+    parser -> tokens: add(Token)
+    activate tokens
+    tokens --> parser: 
+    deactivate tokens
+
+    parser -> parser: found = true
+
+    parser --> parser: break
+
+    parser -> tokens: undoPlaceholder()
+    activate tokens
+    tokens --> parser: 
+    deactivate tokens
+
+    parser -> parser: return true
+
+    parser -> parser: throw UnexpectedCharacterException
+    activate parser
+    parser --> parser: 
+
+    parser -> source: findObjectEndOrAttributeSep()
+    activate source
+    source --> parser: done
+    deactivate source
+
+    parser -> tokens: set(Token)
+    activate tokens
+    tokens --> parser: 
+    deactivate tokens
+
+    parser -> parser: return done

@@ -1,0 +1,57 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.node.support.CharArrayUtils.decodeJsonString()
+
+    participant io.nats.jparse.node.support.CharArrayUtils as Utils
+    participant char[] as Chars
+    participant int as StartIndex
+    participant int as EndIndex
+    participant int as Length
+    participant char[] as Builder
+    participant char as C
+    participant int as Index
+    participant int as Idx
+    participant char as Unicode
+
+    Utils->>Chars: decodeJsonString(Chars, StartIndex, EndIndex)
+    activate Utils
+
+    Utils->>Utils: calculateLengthAfterEncoding(Chars, StartIndex, EndIndex, Length)
+    activate Utils
+
+    loop Decode characters
+        Utils->>Chars: chars[index]
+        activate Chars
+
+        alt Check if character is escaped
+            Chars-->>Utils: ' (single quote)
+            alt Check if character is not 'u'
+                Utils->>Utils: builder[idx] = controlMap[c]
+                activate Utils
+            else Check if character is 'u'
+                Utils-->>Utils: index + 4 < endIndex
+                alt Check if unicode is within bounds
+                    Utils->>Chars: getUnicode(chars, index)
+                    activate Chars
+                    Utils->>Utils: builder[idx] = unicode
+                    activate Utils
+                    Utils-->>Utils: index += 4
+                end
+                Utils-->>Utils: idx++
+                activate Utils
+            end
+        else Character is not escaped
+            Utils->>Utils: builder[idx] = c
+            activate Utils
+            Utils-->>Utils: idx++
+        end
+
+        Utils-->>Chars: index >= (endIndex - 1)
+        activate Utils
+    end
+
+    Utils-->>Utils: new String(builder)
+    deactivate Chars
+    deactivate Utils
+
+    Utils-->>Utils: return
+    deactivate Utils

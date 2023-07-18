@@ -1,0 +1,24 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.findFalseEnd
+
+    participant CharArrayOffsetCharSource
+    participant UnexpectedCharacterException
+
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: index++
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: index++
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: index++
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: index++
+
+    alt Check if character is 'a'
+        CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return false if character is not 'a'
+    else Check if character is 'l'
+        CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return false if character is not 'l'
+    else Check if character is 's'
+        CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return false if character is not 's'
+    else Check if character is 'e'
+        CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return false if character is not 'e'
+    end
+
+    CharArrayOffsetCharSource->>UnexpectedCharacterException: Throw UnexpectedCharacterException if condition is not met
+
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return (index + 1) - sourceStartIndex

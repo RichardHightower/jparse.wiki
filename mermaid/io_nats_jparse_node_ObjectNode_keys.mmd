@@ -1,0 +1,21 @@
+sequenceDiagram
+    title UML Sequence Diagram for ObjectNode.keys Method
+    
+    participant ObjectNode
+    participant List
+    participant ArrayList
+    participant Token
+    participant StringNode
+    
+    ObjectNode->>ObjectNode: keys()
+    ObjectNode->>ObjectNode: childrenTokens()
+    ObjectNode-->>List: childrenTokens()
+    List-->>ArrayList: size()
+    ArrayList->>ArrayList: ArrayList initialization
+    List->>List: get(index)
+    List-->>Token: get(index)
+    Token->>Token: getType()
+    Token-->>StringNode: new StringNode()
+    ArrayList->>ArrayList: add(element)
+    List->>List: size()
+    ObjectNode->>ObjectNode: return keys()

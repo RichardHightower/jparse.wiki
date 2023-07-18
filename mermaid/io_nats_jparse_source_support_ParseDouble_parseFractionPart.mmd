@@ -1,0 +1,32 @@
+sequenceDiagram
+    participant ParseDouble
+    participant ParseDoubleUtil
+
+    ParseDouble->>ParseDoubleUtil: parseFractionPart(i, endIndex, chars, result)
+
+    ParseDoubleUtil->>ParseDoubleUtil: Initialize fraction to 0.1
+    loop loop over characters in fraction part
+        ParseDoubleUtil->>ParseDouble: Get next character
+        ParseDouble->>ParseDouble: Check character type
+        alt Character is a digit
+            ParseDoubleUtil->>ParseDouble: Calculate partial fraction value
+        else Character is 'E' or 'e'
+            ParseDoubleUtil->>ParseDoubleUtil: Check for exponent part
+            opt Exponent part exists
+                ParseDoubleUtil->>ParseDoubleUtil: Parse exponent part
+            end
+        end
+    end
+
+    ParseDoubleUtil-->>ParseDouble: Return result
+
+    Note right of ParseDoubleUtil: fraction = 0.1\nfraction /= 10
+    Note over ParseDoubleUtil,ParseDouble: Loop until i < endIndex
+
+    Note over ParseDoubleUtil: Calculate partial fraction value
+
+    Note over ParseDoubleUtil: Throw exception for illegal character
+
+    Note over ParseDouble: Return result
+    
+    title UML Sequence Diagram - parseFractionPart method

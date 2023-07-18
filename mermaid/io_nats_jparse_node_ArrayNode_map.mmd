@@ -1,0 +1,27 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.node.ArrayNode.map
+
+    participant ArrayNode
+    participant Function
+    participant List
+    participant ArrayList
+    participant Node
+
+    ArrayNode->>List: map(mapper)
+    Note over List: Create a new List<R> object
+    List-->>ArrayList: ArrayList<>(this.size())
+    loop Loop over elements
+        Note right of ArrayNode: Initialize loop counter (i) to 0
+        ArrayNode->>ArrayNode: elements()
+        ArrayNode->>ArrayNode: i < elements.length
+        Note over ArrayNode: Get element at position i
+        ArrayNode-->Node: getNodeAt(i)
+        loop Check if element is null
+            Note left of ArrayNode: element == null
+            ArrayNode-->ArrayNode: element = getNodeAt(i)
+        end
+        ArrayNode->>List: list.add(mapper.apply(element))
+        Note over List: Apply mapper function to element and add to list
+        Note right of ArrayNode: Increment i by 1
+    end
+    ArrayNode-->>List: return list

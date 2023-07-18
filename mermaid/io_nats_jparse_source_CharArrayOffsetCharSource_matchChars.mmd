@@ -1,0 +1,42 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayOffsetCharSource.matchChars
+
+    participant Source
+    participant Method
+    participant Key
+    participant Character Array
+
+    Note over Source: startIndex = 0
+    Note over Source: endIndex = length
+    Note over Character Array: data = ...
+    
+    Source->>Method: matchChars(startIndex, endIndex, key)
+    Method-->>Key: Get length
+    Key->>Character Array: Get character at idx
+    Key->>Character Array: Get character at idx + 1
+    Key-->>Method: Compare key.charAt(0) with data[idx] &&\nkey.charAt(1) with data[idx + 1]
+    Method->>Key: Get character at idx + 2
+    Key-->>Method: Compare key.charAt(2) with data[idx + 2]            
+    Method->>Key: Get character at idx + 3
+    Key-->>Method: Compare key.charAt(3) with data[idx + 3]            
+    Method->>Key: Get character at idx + 4
+    Key-->>Method: Compare key.charAt(4) with data[idx + 4]   
+    Method->>Key: Get character at idx + 5
+    Key-->>Method: Compare key.charAt(5) with data[idx + 5]   
+    Method->>Key: Get character at idx + 6
+    Key-->>Method: Compare key.charAt(6) with data[idx + 6]   
+    Method->>Key: Get character at idx + 7
+    Key-->>Method: Compare key.charAt(7) with data[idx + 7]   
+    Method->>Key: Get character at idx + 8
+    Key-->>Method: Compare key.charAt(8) with data[idx + 8]   
+    Method->>Key: Get character at idx + 9
+    Key-->>Method: Compare key.charAt(9) with data[idx + 9]   
+    Method->>Key: Get character at idx + 10
+    Key-->>Method: Compare key.charAt(10) with data[idx + 10]   
+    Method->>Key: Get character at idx + 11
+    Key-->>Method: Compare key.charAt(11) with data[idx + 11]       
+    Method-->>Method: Loop through characters starting from i=1
+    Method-->>Method: Compare key.charAt(i) with data[idx + i]
+    Method-->>Method: Check if all characters match
+    Method-->>Method: Return result of matching process
+    Method->>Source: Return result

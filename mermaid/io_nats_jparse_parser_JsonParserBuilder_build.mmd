@@ -1,0 +1,37 @@
+sequenceDiagram
+    title JsonParserBuilder.build() Method
+
+    participant JsonParserBuilder
+    participant JsonStrictParser
+    participant JsonFuncParser
+    participant JsonFastParser
+    participant source
+    participant tokens
+
+    JsonParserBuilder->JsonStrictParser: Create JsonStrictParser
+    Note right of JsonStrictParser: Check if strict mode is enabled\nand create JsonStrictParser\nwith objects keys encode\nas parameter
+
+    alt isSupportNoQuoteKeys() or isAllowHashComment() or isAllowSlashSlashComment() or parseKey != null
+        JsonStrictParser->JsonParserBuilder: Get the function table
+        Note over JsonParserBuilder: Retrieve the function table\nfrom JsonParserBuilder
+        JsonStrictParser->JsonParserFunctions: Assign parseString function to funcTable[STRING_START_TOKEN]
+        JsonStrictParser->JsonParserFunctions: Assign parseNull function to funcTable[NULL_START]
+        JsonStrictParser->JsonParserFunctions: Assign parseTrue function to funcTable[TRUE_BOOLEAN_START]
+        JsonStrictParser->JsonParserFunctions: Assign parseFalse function to funcTable[FALSE_BOOLEAN_START]
+        loop for i = NUM_0 to NUM_9
+            JsonStrictParser->JsonParserFunctions: Assign parseNumber function to funcTable[i]
+        end
+        JsonStrictParser->JsonParserFunctions: Assign parseNumber function to funcTable[MINUS]
+        JsonStrictParser->JsonParserFunctions: Assign parseNumber function to funcTable[PLUS]
+        Note over JsonParserBuilder: If isAllowHashComment is true,\nassign findChar('
+
+        Note over JsonParserBuilder: If isSupportNoQuoteKeys is true\nand parseKey is null,\nassign parseKeyNoQuote function to parseKey
+        Note over JsonParserBuilder: If isAllowSlashStarComment is true or isAllowSlashSlashComment is true,\nassign findChar('*') and handle comment functions\n to funcTable['/']
+        JsonStrictParser->JsonFuncParser: Create JsonFuncParser
+        Note right of JsonFuncParser: Create JsonFuncParser\nwith objects keys encode\nas parameter,\nfuncTable as an array\ncopied from funcTable in JsonStrictParser,\ndefaultFunc as getDefaultFunc,\nand parseKey as getParseKey
+    else
+        JsonStrictParser->JsonFastParser: Create JsonFastParser
+        Note right of JsonFastParser: Create JsonFastParser\nwith objects keys encode\nas parameter
+    end
+
+    JsonParserBuilder-->JsonParser: Return JsonParser

@@ -1,0 +1,48 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.Path.atPath
+
+    participant Path
+    participant rootNode
+    participant iterator
+    participant node
+    participant pathElement
+    participant objectNode
+    participant key
+    participant arrayNode
+    participant ex
+
+    Note right of Path: Method Call
+
+    Path->>rootNode: Method Parameter
+    Path->>iterator: Method Call
+    iterator-->>Path: Iterator Object
+
+    loop Path Iteration
+        iterator->>iterator: hasNext()
+        alt Node Type is OBJECT
+            node->>node: type()
+            node->>objectNode: Cast to ObjectNode
+            pathElement->>pathElement: asKey()
+            pathElement->>key: Convert to CharSequence
+            objectNode->>node: getNode(key)
+            node-->>Path: Update node
+        else Node Type is ARRAY
+            node->>node: type()
+            node->>arrayNode: Cast to ArrayNode
+            pathElement->>pathElement: asIndex()
+            arrayNode->>node: getNodeAt(index)
+            node-->>Path: Update node
+        else Node Type is other
+            node->>node: type()
+            node->>node: isCollection()
+            node-->>Path: PathException
+        end
+    end
+
+    Note right of Path: Exception Handling
+
+    alt Exception Caught
+        ex->>Path: Throw IllegalStateException
+    end
+
+    Path-->>rootNode: Method Return

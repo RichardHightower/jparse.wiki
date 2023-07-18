@@ -1,0 +1,23 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.skipWhiteSpace method
+
+    participant CharArrayOffsetCharSource
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: skipWhiteSpace(): char
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: get index
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: get data
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: get endIndex
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: initialize index variable
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: initialize data variable
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: initialize endIndex variable
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: initialize ch variable
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: loop through the data
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: get current character
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: check if character is white space
+    alt White space character
+        CharArrayOffsetCharSource->CharArrayOffsetCharSource: continue loop
+    else Non-white space character
+        CharArrayOffsetCharSource->CharArrayOffsetCharSource: break the loop
+    end
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: update index
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: return character

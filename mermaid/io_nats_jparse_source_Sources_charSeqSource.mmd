@@ -1,0 +1,18 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.Sources.charSeqSource
+
+    participant Sources
+    participant CharSequence
+    participant String
+    participant CharArrayCharSource
+    participant CharSource
+
+    Sources->CharSequence: charSeqSource(source)
+    alt source is instance of String
+        CharSequence->String: instanceof check
+        Sources->CharArrayCharSource: create new CharArrayCharSource
+    else
+        CharSequence->String: instanceof check
+        Sources->CharArrayCharSource: create new CharArrayCharSource
+    end
+    CharArrayCharSource-->CharSource: return CharArrayCharSource

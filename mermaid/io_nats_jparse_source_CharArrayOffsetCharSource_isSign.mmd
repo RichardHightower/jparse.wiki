@@ -1,0 +1,17 @@
+sequenceDiagram
+    title UML Sequence Diagram: io.nats.jparse.source.CharArrayOffsetCharSource.isSign
+
+    participant CharArrayOffsetCharSource
+    participant switch
+    participant MINUS
+    participant PLUS
+
+    CharArrayOffsetCharSource->>switch: ch
+
+    switch->>MINUS: MINUS
+    switch->>PLUS: PLUS
+
+    MINUS-->>switch: true
+    PLUS-->>switch: true
+
+    switch->>CharArrayOffsetCharSource: false

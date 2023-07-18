@@ -1,0 +1,24 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.parser.event.JsonEventFastParser.parseWithEvents
+    participant source
+    participant event
+    participant this
+    source->>this: nextSkipWhiteSpace()
+    this->>source: ch
+    alt ch = OBJECT_START_TOKEN
+        this->>this: parseObject(source, event)
+    else ch = ARRAY_START_TOKEN
+        this->>this: parseArray(source, event)
+    else ch = TRUE_BOOLEAN_START
+        this->>this: parseTrue(source, event)
+    else ch = FALSE_BOOLEAN_START
+        this->>this: parseFalse(source, event)
+    else ch = NULL_START
+        this->>this: parseNull(source, event)
+    else ch = STRING_START_TOKEN
+        this->>this: parseString(source, event)
+    else ch = NUM_0..9 or MINUS or PLUS
+        this->>this: parseNumber(source, event)
+    else
+        this->>UnexpectedCharacterException: throw new UnexpectedCharacterException("Scanning JSON", "Unexpected character", source, (char) ch)
+    end

@@ -1,0 +1,43 @@
+---
+title: Package io.nats.jparse
+---
+classDiagram
+    class Validation{
+    }
+
+    class TestKeyLookUp{
+    }
+
+    class Json{
+        -AtomicReference<JsonParserBuilder> builderRef
+        -JsonParser PARSER
+        +String J_PARSE_JSON_STRICT
+        +String J_OBJECT_KEY_CAN_BE_ENCODED
+    }
+
+    class Path{
+    }
+
+    class BenchMark{
+        -JsonParser fastParser
+        -JsonParser funcParser
+        -JsonParser strictParser
+        -JsonEventParser fastEventParser
+        -JsonEventParser strictEventParser
+        +String jsonData
+        +String doublesJsonData
+        +String intsJsonData
+        +String webXmlJsonData
+        +String glossaryJsonData
+        +String glossaryEvent
+        -TypeReference<HashMap<String, Object>> mapTypeRef
+        -TypeLiteral<Map<String, Object>> mapTypeRefJI
+        -TypeReference<List<Object>> listObjects
+        +String glossaryObjectPath
+        +String webXmlObjectPath
+    }
+
+    Validation <|-- Json: has-a
+    BenchMark --> Json: has-a
+    BenchMark --> JsonParser: has-a
+    BenchMark --> JsonEventParser: has-a

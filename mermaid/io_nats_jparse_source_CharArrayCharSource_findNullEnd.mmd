@@ -1,0 +1,15 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.findNullEnd
+
+    participant CharArrayCharSource
+    participant UnexpectedCharacterException
+
+    CharArrayCharSource->CharArrayCharSource: findNullEnd()
+    alt Null found
+        CharArrayCharSource->CharArrayCharSource: this.data[++index] == 'u'
+        CharArrayCharSource->CharArrayCharSource: this.data[++index] == 'l'
+        CharArrayCharSource->CharArrayCharSource: this.data[++index] == 'l'
+        CharArrayCharSource->CharArrayCharSource: return ++index
+    else Null not found
+        CharArrayCharSource->UnexpectedCharacterException: throw Exception
+    end

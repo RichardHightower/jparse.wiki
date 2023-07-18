@@ -1,0 +1,27 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayCharSource.parseFloatWithExponentFast
+    participant CharArrayCharSource
+    participant NumberParseResult
+    participant Index
+    Note right of CharArrayCharSource: Initialize variables
+    CharArrayCharSource->>Index: Assign i = index + 1
+    CharArrayCharSource-->>NumberParseResult: Instantiate NumberParseResult
+    loop For loop
+        CharArrayCharSource->>Index: Assign ch = data[i]
+        alt Check for whitespace or tokens
+            CharArrayCharSource-->Index: Check if ch is a whitespace or token
+            Index-->>NumberParseResult: Return NumberParseResult
+        else Check for sign operator
+            CharArrayCharSource-->Index: Check if ch is a sign operator
+            Index->>NumberParseResult: Increment signOperator
+            alt More than one sign operator
+                NumberParseResult->>NumberParseResult: Throw IllegalStateException
+            end
+        else Check for numeric character
+            CharArrayCharSource-->Index: Check if ch is a numeric character
+        else Unexpected character
+            NumberParseResult->>NumberParseResult: Throw IllegalStateException
+        end
+    end
+    CharArrayCharSource->>Index: Assign i = length
+    CharArrayCharSource-->>NumberParseResult: Instantiate NumberParseResult

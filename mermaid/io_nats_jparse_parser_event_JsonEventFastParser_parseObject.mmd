@@ -1,0 +1,33 @@
+sequenceDiagram
+    title parseObject() - JsonEventFastParser
+    
+    participant source as CharSource
+    participant event as TokenEventListener
+    participant this as io.nats.jparse.parser.event.JsonEventFastParser
+    
+    Note over this: Create OBJECT_TOKEN event
+    this->>event: start(Object_Token, source.getIndex(), source)
+    
+    Note right of this: Loop condition
+    loop while !done
+        Note over this: Parse key
+        this->>this: parseKey(source, event)
+        alt done
+            Note over this: Parse value
+            this->>this: parseValue(source, event)
+        else not done
+            Note over this: Set done to true
+            this->>done: true
+        end
+    end
+    
+    Note over this: Check object end token
+    alt not end token
+        Note over this: Throw exception
+        this-->>source: UnexpectedCharacterException("Parsing Object", "Unexpected character", source, source.getCurrentCharSafe())
+    else end token
+        Note over source: Move to next character
+        source->>source: next()
+        Note over event: End OBJECT_TOKEN event
+        event-->>this: end(Object_Token, source.getIndex(), source)
+    end

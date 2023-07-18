@@ -1,0 +1,55 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.node.ObjectNode.entrySet
+
+    participant ObjectNode
+    participant AbstractSet
+    participant Set
+    participant Entry
+    participant Iterator
+    participant CharSequence
+    participant Node
+
+    ObjectNode->AbstractSet: return new AbstractSet<Entry<CharSequence, Node>>()
+    AbstractSet-->ObjectNode: AbstractSet<Entry<CharSequence, Node>> object
+
+    ObjectNode->AbstractSet: override contains(Object o)
+    AbstractSet->Set: keys()
+    Set-->AbstractSet: Set containing keys
+    AbstractSet->Set: contains(o)
+    Set-->AbstractSet: boolean result
+    AbstractSet-->ObjectNode: boolean result
+
+    ObjectNode->AbstractSet: override iterator()
+    AbstractSet->Set: keys()
+    Set-->AbstractSet: Set containing keys
+    AbstractSet->Set: iterator()
+    Set-->AbstractSet: Iterator
+    AbstractSet-->ObjectNode: Iterator
+
+    Iterator-->ObjectNode: Iterator containing keys
+    ObjectNode->Iterator: override hasNext()
+    Iterator-->ObjectNode: boolean result
+
+    ObjectNode->Iterator: override next()
+    Iterator->CharSequence: iterator.next()
+    CharSequence-->Iterator: CharSequence nextKey
+    Iterator-->>ObjectNode: Entry<CharSequence, Node>
+
+    ObjectNode->Entry: implement getKey()
+    Entry-->ObjectNode: CharSequence nextKey
+
+    ObjectNode->Entry: implement getValue()
+    Entry->ObjectNode: lookupElement(nextKey)
+    ObjectNode-->Entry: Node
+
+    ObjectNode->Entry: implement setValue(Node value)
+    Entry-->ObjectNode: UnsupportedOperationException
+
+    AbstractSet->ObjectNode: return Iterator
+
+    ObjectNode->AbstractSet: override size()
+    AbstractSet->Set: keys()
+    Set-->AbstractSet: Set containing keys
+    AbstractSet->Set: size()
+    Set-->AbstractSet: int result
+    AbstractSet-->ObjectNode: int result

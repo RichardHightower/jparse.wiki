@@ -1,0 +1,47 @@
+sequenceDiagram
+    title io.nats.jparse.source.Sources.readerSource
+
+    participant io.nats.jparse.source.Sources as Sources
+    participant Reader as readerSource
+    participant BufferedReader as reader
+    participant StringBuilder as stringBuilder
+    participant CharArrayCharSource
+
+    Note right of Sources: Create CharSource from Reader
+    Sources->>readerSource: readerSource
+    activate readerSource
+    readerSource->>reader: BufferedReader(readerSource)
+    activate reader
+    readerSource->>reader: readerSource
+    deactivate readerSource
+    loop Read from Reader
+        Note over reader: Read line from Reader
+        reader->>reader: ReadLine()
+        activate reader
+        reader-->>reader: String s
+        reader->>reader: reader.readLine()
+        deactivate reader
+        alt Check if line is null
+            reader-->>Sources: s == null
+        else Append line to StringBuilder
+            Note right of reader: Append line to StringBuilder
+            stringBuilder->>stringBuilder: append(s)
+            activate stringBuilder
+            stringBuilder-->>stringBuilder: StringBuilder stringBuilder + s
+            stringBuilder->>stringBuilder: append('\n')
+            deactivate stringBuilder
+        end
+    end
+    alt Handle Exception
+        Note right of Sources: Throw IllegalStateException
+        Sources->>IllegalStateException: Exception ex
+    else Close Reader
+        Note right of reader: Close the Reader
+        reader->>reader: close()
+        activate reader
+        reader-->>reader: IOException e
+        reader->>IllegalStateException: IllegalStateException(e)
+        deactivate reader
+    end
+    Sources-->>CharArrayCharSource: new CharArrayCharSource(stringBuilder.toString())
+    activate CharArrayCharSource

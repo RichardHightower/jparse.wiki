@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant Benchmark
+    participant Blackhole
+    participant fastParser
+    participant ObjectNode
+    Note right of Benchmark: UML Sequence Diagram
+    Benchmark->Blackhole: jParseFastFloatArray()
+    Blackhole->fastParser: parse(doublesJsonData)
+    fastParser->ObjectNode: asArray()
+    ObjectNode->ObjectNode: getFloatArray()
+    ObjectNode-->>fastParser: Float Array
+    fastParser-->>Blackhole: consume(Float Array)

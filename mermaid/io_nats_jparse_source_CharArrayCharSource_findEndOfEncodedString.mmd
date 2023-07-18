@@ -1,0 +1,47 @@
+sequenceDiagram
+    title io.nats.jparse.source.CharArrayCharSource.findEndOfEncodedString()
+
+    participant CharArrayCharSource
+    participant UnexpectedCharacterException
+    participant RuntimeException
+    participant index
+    participant data
+    participant length
+    participant ch
+    participant CONTROL_ESCAPE_TOKEN
+    participant STRING_END_TOKEN
+    participant SPACE_WS
+
+    Note right of CharArrayCharSource: Create local variables
+
+    CharArrayCharSource->>index: i = ++index
+    CharArrayCharSource->>data: this.data
+    CharArrayCharSource->>length: data.length
+
+    loop For loop
+        CharArrayCharSource->>index: i++
+        CharArrayCharSource->>data: this.data
+        CharArrayCharSource->>length: data.length
+        CharArrayCharSource->>ch: data[i]
+
+        alt Control Escape Token
+            CharArrayCharSource->>CONTROL_ESCAPE_TOKEN: CONTROL_ESCAPE_TOKEN
+            CharArrayCharSource->>i: i + 1
+            CharArrayCharSource->>UnexpectedCharacterException: findEndOfStringControlEncode(i + 1)
+            CharArrayCharSource-->>index: index = i
+            CharArrayCharSource-->>RuntimeException: throw UnexpectedCharacterException
+            CharArrayCharSource-->>CharArrayCharSource: continue
+        else String End Token
+            CharArrayCharSource->>STRING_END_TOKEN: STRING_END_TOKEN
+            CharArrayCharSource-->>index: index = i + 1
+            CharArrayCharSource-->>CharArrayCharSource: return i
+        else Default
+            CharArrayCharSource->>ch: ch >= SPACE_WS
+            CharArrayCharSource-->>CharArrayCharSource: continue
+        else Throw Exception
+            CharArrayCharSource->>UnexpectedCharacterException: UnexpectedCharacterException
+            CharArrayCharSource->>RuntimeException: throw UnexpectedCharacterException
+        end
+    end
+
+    CharArrayCharSource-->>RuntimeException: throw UnexpectedCharacterException

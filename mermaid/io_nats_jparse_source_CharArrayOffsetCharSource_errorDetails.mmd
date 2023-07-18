@@ -1,0 +1,39 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayOffsetCharSource.errorDetails
+
+    participant CharArrayOffsetCharSource
+
+    Note over CharArrayOffsetCharSource: errorDetails(message, index, ch)
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Create StringBuilder
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Append message and newline
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Append debugCharDescription(ch)
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Initialize line, lastLineIndex
+
+    loop For each character in the array
+        CharArrayOffsetCharSource->CharArrayOffsetCharSource: Check if character is newline
+        CharArrayOffsetCharSource->CharArrayOffsetCharSource: Increment line and update lastLineIndex
+    end
+
+    loop For each character in the array from lastLineIndex
+        CharArrayOffsetCharSource->CharArrayOffsetCharSource: Check if character is newline
+        CharArrayOffsetCharSource->CharArrayOffsetCharSource: Break the loop if true
+        CharArrayOffsetCharSource->CharArrayOffsetCharSource: Increment count
+    end
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Append line number
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Append index number
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Append offset index number
+
+    CharArrayOffsetCharSource->CharArrayOffsetCharSource: Append array from lastLineIndex to count
+
+    loop For each character in the index range
+        CharArrayOffsetCharSource->CharArrayOffsetCharSource: Append '.'
+    end
+
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: Return error details

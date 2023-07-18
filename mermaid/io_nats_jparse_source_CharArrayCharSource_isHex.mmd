@@ -1,0 +1,23 @@
+sequenceDiagram
+    title UML Sequence Diagram for Method io.nats.jparse.source.CharArrayCharSource.isHex
+
+    participant CharArrayCharSource
+    participant Switch
+
+    CharArrayCharSource->>Switch: Call isHex(datum)
+    activate Switch
+
+    Switch-->>CharArrayCharSource: Return true/false
+    deactivate Switch
+
+    CharArrayCharSource->>Switch: Evaluate Switch cases
+    activate Switch
+
+    Switch-->>CharArrayCharSource: Return true
+    deactivate Switch
+
+    CharArrayCharSource->>Switch: Evaluate Switch cases
+    activate Switch
+
+    Switch-->>CharArrayCharSource: Return false
+    deactivate Switch

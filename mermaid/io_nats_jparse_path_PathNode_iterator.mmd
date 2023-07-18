@@ -1,0 +1,24 @@
+sequenceDiagram
+  title UML Sequence Diagram for io.nats.jparse.path.PathNode.iterator()
+
+  participant PathNode
+  participant Iterator
+
+  PathNode->>Iterator: Create new Iterator object
+
+  alt hasNext() returns true
+    Iterator->>PathNode: Call tokens() method
+    Iterator->>Iterator: Check if index < tokens().size()
+    Iterator->>Iterator: Return true
+  else hasNext() returns false
+    Iterator->>Iterator: Check if index < tokens().size()
+    Iterator->>Iterator: Return false
+  end
+
+  alt hasNext() returns true
+    Iterator->>Iterator: Increment index by 1
+    Iterator->>PathNode: Call getNodeAt(index)
+    Iterator->>Iterator: Return PathElement
+  else hasNext() returns false
+    Iterator->>Iterator: Return null
+  end

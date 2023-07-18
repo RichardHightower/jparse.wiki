@@ -1,0 +1,23 @@
+sequenceDiagram
+    title CloudEventMain.main Sequence Diagram
+
+    participant CloudEventMain
+    participant File
+    participant ObjectNode
+    participant Sources
+    participant Json
+    participant System
+
+    CloudEventMain->>File: Create File instance
+    CloudEventMain->>Sources: Call fileSource() with File instance
+    Sources->>Json: Convert source to ObjectNode
+    ObjectNode->>ObjectNode: Get value of "subject"
+    ObjectNode->>ObjectNode: Compare value with "glossaryFeed"
+    ObjectNode-->>CloudEventMain: Return comparison result
+    alt If "subject" equals "glossaryFeed"
+        ObjectNode->>ObjectNode: Get value of "id"
+        ObjectNode->>ObjectNode: Get value of "type"
+        ObjectNode->>ObjectNode: Get value of "data"
+        Json->>Json: Serialize "data" to string
+        System->>System: Print formatted output
+    end

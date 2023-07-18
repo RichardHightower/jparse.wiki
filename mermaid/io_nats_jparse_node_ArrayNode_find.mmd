@@ -1,0 +1,19 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.node.ArrayNode.find()
+
+    participant ArrayNode
+    participant Predicate
+    participant Optional
+    participant Node
+
+    ArrayNode->>+Predicate: elements()
+    Predicate->>+Node: test(element)
+    Note over Predicate, Node: Loop through elements
+    alt Element is null
+        Node->>+ArrayNode: getNodeAt(i)
+        ArrayNode->>-Node: element
+    else
+        Node-->>-ArrayNode: element
+    end
+    Predicate-->>-ArrayNode: true
+    ArrayNode->>Optional: ofNullable(node)

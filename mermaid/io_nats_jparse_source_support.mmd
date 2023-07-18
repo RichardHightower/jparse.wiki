@@ -1,0 +1,30 @@
+---
+title: Package io.nats.jparse.source.support
+---
+
+classDiagram
+    class ParseFloat{
+        -static final float[] powersOf10
+    }
+
+    class UnexpectedCharacterException{
+        -CharSource source
+        -String whileDoing
+        -String message
+        -int index
+        -int ch
+    }
+
+    class PathException{
+        
+    }
+
+    class ParseDouble{
+        -static final double[] powersOf10
+    }
+
+    class CharArraySegment implements CharSequence{
+        -int offset
+        -int length
+        -char[] data
+    }

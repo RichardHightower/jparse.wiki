@@ -1,0 +1,56 @@
+sequenceDiagram
+    title UML Sequence Diagram - JsonStrictParser.parseValue()
+
+    participant source as CharSource
+    participant tokens as TokenList
+    participant this as JsonStrictParser
+
+    source->this: nextSkipWhiteSpace()
+    activate this
+    this->source: getIndex()
+    this-->tokens: getIndex()
+    tokens->tokens: placeHolder()
+    deactivate this
+
+    alt ch is OBJECT_START_TOKEN
+        source-->this: parseObject()
+    else ch is ARRAY_START_TOKEN
+        source-->this: parseArray()
+    else ch is TRUE_BOOLEAN_START
+        source-->this: parseTrue()
+    else ch is FALSE_BOOLEAN_START
+        source-->this: parseFalse()
+    else ch is NULL_START
+        source-->this: parseNull()
+    else ch is STRING_START_TOKEN
+        source-->this: parseString()
+    else ch is NUM_0|NUM_1|NUM_2|NUM_3|NUM_4|NUM_5|NUM_6|NUM_7|NUM_8|NUM_9|MINUS|PLUS
+        source-->this: parseNumber()
+    else
+        this-->source: throw UnexpectedCharacterException()
+    end
+    
+    source->this: skipWhiteSpace()
+    activate this
+    this-->source: getCurrentChar()
+    alt getCurrentChar is OBJECT_END_TOKEN
+        source-->this: getIndex()
+        alt source.getIndex() == tokenListIndex
+            this-->source: throw UnexpectedCharacterException()
+        else
+            tokens-->tokens: set()
+            this-->tokens: set()
+            source-->this: true
+        end
+    else getCurrentChar is OBJECT_ATTRIBUTE_SEP
+        source-->this: getIndex()
+        alt source.getIndex() == tokenListIndex
+            this-->source: throw UnexpectedCharacterException()
+        else
+            tokens-->tokens: set()
+            this-->tokens: set()
+            source-->this: false
+        end
+    else
+        this-->source: throw UnexpectedCharacterException()
+    end

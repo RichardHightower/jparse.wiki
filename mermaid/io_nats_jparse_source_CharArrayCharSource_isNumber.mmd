@@ -1,0 +1,18 @@
+sequenceDiagram
+    title UML Sequence Diagram - io.nats.jparse.source.CharArrayCharSource.isNumber
+    participant CharArrayCharSource as CACS
+    Note right of CACS: isNumber(ch)
+    CACS->>CACS: switch(ch)
+    CACS->>CACS: case NUM_0:
+    CACS->>CACS: case NUM_1:
+    CACS->>CACS: case NUM_2:
+    CACS->>CACS: case NUM_3:
+    CACS->>CACS: case NUM_4:
+    CACS->>CACS: case NUM_5:
+    CACS->>CACS: case NUM_6:
+    CACS->>CACS: case NUM_7:
+    CACS->>CACS: case NUM_8:
+    CACS->>CACS: case NUM_9:
+    CACS-->>CACS: return true
+    CACS-->>CACS: default
+    CACS-->>CACS: return false

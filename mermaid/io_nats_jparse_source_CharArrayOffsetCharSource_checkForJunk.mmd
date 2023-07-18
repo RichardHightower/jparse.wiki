@@ -1,0 +1,18 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.checkForJunk()
+    participant CharArrayOffsetCharSource
+    participant UnexpectedCharacterException
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: checkForJunk()
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: get index
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: get data
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: get end
+    CharArrayOffsetCharSource->>UnexpectedCharacterException: create instance
+    loop for each character in data
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: get ch
+        alt character is whitespace
+            CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: continue
+        else
+            UnexpectedCharacterException-->>UnexpectedCharacterException: create instance with message
+            UnexpectedCharacterException-->>CharArrayOffsetCharSource: throw exception
+        end
+    end

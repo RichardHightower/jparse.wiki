@@ -1,0 +1,81 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.errorDetails
+
+    participant CharArrayCharSource
+    participant StringBuilder
+    participant charArray
+    participant StringBuilder2
+    participant Exception
+    participant Exception2
+
+    CharArrayCharSource->>StringBuilder: errorDetails(String message, int index, int ch)
+    activate StringBuilder
+    activate CharArrayCharSource
+
+    StringBuilder->>StringBuilder: buf.append(message)
+    StringBuilder-->>CharArrayCharSource: 
+
+    StringBuilder->>StringBuilder: buf.append("\n")
+    StringBuilder-->>CharArrayCharSource: 
+
+    StringBuilder->>StringBuilder: buf.append("\n")
+    StringBuilder-->>CharArrayCharSource: 
+
+    StringBuilder->>StringBuilder: buf.append("The current character read is " + debugCharDescription(ch))
+    StringBuilder-->>CharArrayCharSource: 
+
+    CharArrayCharSource->>charArray: final char[] array = data
+    activate charArray
+    activate CharArrayCharSource
+
+    loop Loop example
+        alt Alternative example
+            CharArrayCharSource->>charArray: if (array[i] == '\n')
+            activate charArray
+            activate CharArrayCharSource
+            charArray->>CharArrayCharSource: line++
+            charArray->>CharArrayCharSource: lastLineIndex = i + 1
+            charArray-->>CharArrayCharSource: 
+            deactivate charArray
+            deactivate CharArrayCharSource
+        else Option 2
+            break when the booking process fails
+                CharArrayCharSource->>Exception: buf.append(new String(array, lastLineIndex, count))
+                activate Exception
+                activate CharArrayCharSource
+                Exception-->>CharArrayCharSource: 
+
+                alt Exception catch
+                    Exception->>StringBuilder2: new String(array, lastLineIndex, count)
+                    activate StringBuilder2
+                    activate Exception
+                    StringBuilder2-->>Exception: 
+                    Exception-->>CharArrayCharSource: 
+                    deactivate StringBuilder2
+                    deactivate Exception
+                else
+                    Exception->>StringBuilder2: new String(array, start, index)
+                    activate StringBuilder2
+                    activate Exception
+                    StringBuilder2-->>Exception: 
+                    Exception-->>CharArrayCharSource: 
+                    deactivate StringBuilder2
+                    deactivate Exception
+                end
+            end
+        end
+
+        CharArrayCharSource->>Exception: buf.append(".")
+        activate Exception
+        activate CharArrayCharSource
+        Exception-->>CharArrayCharSource: 
+        deactivate Exception
+        deactivate CharArrayCharSource
+
+        CharArrayCharSource->>StringBuilder: return buf.toString()
+        activate StringBuilder
+        activate CharArrayCharSource
+        StringBuilder-->>CharArrayCharSource: 
+        deactivate StringBuilder
+        deactivate CharArrayCharSource
+    end

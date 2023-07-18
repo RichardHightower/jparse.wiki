@@ -1,0 +1,46 @@
+---
+title: Package io.nats.jparse.path
+---
+
+classDiagram
+    class PathNode{
+        -TokenSubList tokens
+        -CharSource source
+        -Token rootToken
+        -int hashCode
+        -List<List<Token>> childrenTokens
+        -Node[] elements
+        -boolean hashCodeSet
+    }
+
+    class PathElement{
+        <<interface>>
+    }
+
+    class PathParser{
+        <<interface>>
+    }
+
+    class KeyPathNode{
+        -Token rootElementToken
+        -CharSource charSource
+    }
+
+    class IndexPathNode{
+        -Token token
+        -CharSource source
+        -boolean hashCodeSet
+        -int hashCode
+    }
+
+    PathNode --|> AbstractList<PathElement>
+    PathNode --|> CollectionNode
+    PathElement --|> ScalarNode
+    KeyPathNode --|> ScalarNode
+    KeyPathNode --|> PathElement
+    IndexPathNode --|> ScalarNode
+    IndexPathNode --|> Number
+    IndexPathNode --|> CharSequence
+    IndexPathNode --|> PathElement
+
+Note: Due to limitations in the Mermaid syntax, not all aspects of the classes (such as the visibility modifiers) can be represented in the diagram.

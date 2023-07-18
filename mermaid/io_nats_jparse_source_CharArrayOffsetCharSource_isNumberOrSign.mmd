@@ -1,0 +1,11 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.isNumberOrSign
+    participant CharArrayOffsetCharSource
+    Note right of CharArrayOffsetCharSource: A class in the io.nats.jparse.source package
+    activate CharArrayOffsetCharSource
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: isNumberOrSign(char ch)
+    activate CharArrayOffsetCharSource
+    CharArrayOffsetCharSource-->>CharArrayOffsetCharSource: boolean
+    deactivate CharArrayOffsetCharSource
+    Note left of CharArrayOffsetCharSource: Return value indicates if the character is a number or sign
+    deactivate CharArrayOffsetCharSource

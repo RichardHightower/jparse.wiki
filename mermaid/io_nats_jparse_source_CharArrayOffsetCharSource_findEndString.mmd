@@ -1,0 +1,22 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayOffsetCharSource.findEndString()
+    participant CharArrayOffsetCharSource
+    participant UnexpectedCharacterException
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: int i = ++index
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: final char[] data = this.data
+    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: final int length = data.length
+    loop For loop
+        CharArrayOffsetCharSource->>CharArrayOffsetCharSource: char ch = data[i]
+        alt Switch case
+            CharArrayOffsetCharSource-->>UnexpectedCharacterException: case STRING_END_TOKEN
+            UnexpectedCharacterException-->>CharArrayOffsetCharSource: return i
+            else
+                CharArrayOffsetCharSource->>CharArrayOffsetCharSource: if (ch >= SPACE_WS)
+                alt Continue loop
+                    CharArrayOffsetCharSource->>CharArrayOffsetCharSource: continue
+                else
+                    CharArrayOffsetCharSource-->>UnexpectedCharacterException: throw new UnexpectedCharacterException("Parsing JSON String", "Unexpected character while finding closing for String", this, ch, i)
+                end
+        end
+    end
+    CharArrayOffsetCharSource-->>UnexpectedCharacterException: throw new UnexpectedCharacterException("Parsing JSON String", "Unable to find closing for String", this, ch, i)

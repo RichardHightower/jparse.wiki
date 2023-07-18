@@ -1,0 +1,51 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.TestKeyLookUp.testStringKey
+
+    participant TestKeyLookUp
+    participant JsonParser
+    participant Node
+    participant ObjectNode
+
+    TestKeyLookUp->>JsonParser: create JsonParser instance
+    
+    TestKeyLookUp->>JsonParser: create json1 variable
+    JsonParser-->>TestKeyLookUp: json1 variable created
+    
+    TestKeyLookUp->>JsonParser: create json2 variable
+    JsonParser-->>TestKeyLookUp: json2 variable created
+    
+    TestKeyLookUp->>JsonParser: parse json1
+    JsonParser-->>TestKeyLookUp: json1 parsed
+    
+    TestKeyLookUp->>JsonParser: parse json2
+    JsonParser-->>TestKeyLookUp: json2 parsed
+    
+    TestKeyLookUp->>JsonParser: getJsonRoot for json1
+    JsonParser-->>TestKeyLookUp: json1 root node retrieved
+    
+    TestKeyLookUp->>JsonParser: getJsonRoot for json2
+    JsonParser-->>TestKeyLookUp: json2 root node retrieved
+    
+    TestKeyLookUp->>Node: getNode for key
+    Node-->>TestKeyLookUp: key node retrieved
+    
+    TestKeyLookUp->>ObjectNode: getNode for map
+    ObjectNode-->>TestKeyLookUp: map node retrieved
+    
+    TestKeyLookUp->>ObjectNode: getNode for value
+    ObjectNode-->>TestKeyLookUp: value node retrieved
+    
+    TestKeyLookUp->>TestKeyLookUp: assert value is present
+    TestKeyLookUp-->>TestKeyLookUp: value is present
+    
+    TestKeyLookUp->>ObjectNode: getNode for innerMap
+    ObjectNode-->>TestKeyLookUp: innerMap node retrieved
+    
+    TestKeyLookUp->>TestKeyLookUp: assert innerMap is ObjectNode
+    TestKeyLookUp-->>TestKeyLookUp: innerMap is ObjectNode
+    
+    TestKeyLookUp->>ObjectNode: getLong for "2"
+    ObjectNode-->>TestKeyLookUp: long value retrieved
+    
+    TestKeyLookUp->>TestKeyLookUp: assert value is 1
+    TestKeyLookUp-->>TestKeyLookUp: value is 1

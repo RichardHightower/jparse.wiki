@@ -1,0 +1,34 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.source.CharArrayCharSource.findCommaOrEndForArray()
+
+    participant A as io.nats.jparse.source.CharArrayCharSource
+    participant B as this
+
+    A->>B: findCommaOrEndForArray()
+
+    loop Loop example
+        A->>B: int i = index;
+        A->>B: char ch = 0;
+        A->>B: final char[] data = this.data;
+        A->>B: final int length = data.length;
+
+        alt Switch case: ch
+            A->>B: case ARRAY_END_TOKEN:
+            B-->>A: this.index = i + 1;
+            A->>B: return true;
+        else B->>A: case ARRAY_SEP:
+            B-->>A: this.index = i;
+            A->>B: return false;
+        else B->>A: case NEW_LINE_WS, CARRIAGE_RETURN_WS, TAB_WS, SPACE_WS:
+            A->>B: continue;
+        else B->>A: default
+            B-->>A: throw new UnexpectedCharacterException("Parsing Object Key", "Finding object end or separator", this, ch, i);
+        end
+
+        A->>B: i = i + 1;
+
+        alt Loop condition: i < length
+            A->>B: ch = data[i];
+        else B-->>A: throw new UnexpectedCharacterException("Parsing Array", "Finding list end or separator", this);
+        end
+    end

@@ -1,0 +1,30 @@
+sequenceDiagram
+    title io.nats.jparse.node.support.TokenList.add
+
+    participant "TokenList" as TL
+    participant "Token" as T
+    participant "System" as S
+
+    activate TL
+
+    TL -> TL: Check if index is at capacity
+    alt index is at capacity
+        TL ->> S: Create new array with double the length
+        S -->> TL: Return new array
+    end
+
+    TL ->> TL: Add token to array at index
+    TL ->> TL: Increment index
+    TL ->> TL: Return true
+
+    deactivate TL
+
+    Note over TL: Method returns true
+    
+    Note right of TL: tokens[index] = token
+    
+    Note left of TL: System.arraycopy
+
+    Note over TL, S: new Token[length * 2]
+    
+    Note over TL: index++

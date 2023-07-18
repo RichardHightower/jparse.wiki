@@ -1,0 +1,68 @@
+sequenceDiagram
+    title Class: io.nats.jparse.parser.functable.JsonParserFunctions
+
+    participant A as io.nats.jparse.parser.functable.JsonParserFunctions
+    participant B as CharSource
+    participant C as TokenList
+    participant D as Token
+    participant E as UnexpectedCharacterException
+
+    A->>B: nextSkipWhiteSpace()
+    B-->>A: ch
+
+    A->>B: getIndex()
+    B-->>A: startIndex
+
+    A->>C: getIndex()
+    C-->>A: tokenListIndex
+
+    A->>C: placeHolder()
+
+    A->>D: create new Token
+    A->>D: add Token to tokens
+    A->>D: found = true
+
+    A->>C: set token at tokenListIndex
+    A->>C: update Token with start and end indexes
+
+    A->>B: findObjectEndOrAttributeSep()
+    B-->>A: done
+
+    alt !done && found
+        A->>C: set Token at tokenListIndex
+        A->>C: update Token with start and source indexes
+    else found && done
+        A->>E: throw UnexpectedCharacterException
+    end
+
+    A->>D: create new Token
+    A->>D: add Token to tokens
+    A->>D: found = true
+
+    A->>B: findObjectEndOrAttributeSep()
+    B-->>A: done
+
+    alt !done && found
+        A->>C: set Token at tokenListIndex
+        A->>C: update Token with start and source indexes
+    else found && done
+        A->>E: throw UnexpectedCharacterException
+    end
+
+    A->>B: getIndex()
+    B-->>A: source.getIndex()
+    A->>D: create new Token
+    A->>D: add Token to tokens
+    A->>D: found = true
+
+    A->>B: findObjectEndOrAttributeSep()
+    B-->>A: done
+
+    alt !done && found
+        A->>C: set Token at tokenListIndex
+        A->>C: update Token with start and source indexes
+    else found && done
+        A->>E: throw UnexpectedCharacterException
+    end
+
+    A-->>C: done

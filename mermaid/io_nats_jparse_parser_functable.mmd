@@ -1,0 +1,28 @@
+---
+title: Package functable (io.nats.jparse.parser.functable)
+---
+
+classDiagram
+    class JsonParserFunctions{
+        +static ParseFunction defaultFunc
+    }
+
+    class ParsePartFunction{
+        
+    }
+
+    class JsonFuncParser{
+        -boolean objectsKeysCanBeEncoded
+        -ParseFunction[] funcTable
+        -ParsePartFunction parseKey
+        -ParseFunction defaultFunc
+    }
+
+    class ParseFunction{
+        
+    }
+
+JsonParser <|-- JsonFuncParser: implements
+JsonParserFunctions o-- ParseFunction
+ParsePartFunction <|.. JsonFuncParser
+ParseFunction <|.. JsonFuncParser

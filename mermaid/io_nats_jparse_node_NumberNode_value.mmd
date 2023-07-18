@@ -1,0 +1,31 @@
+sequenceDiagram
+    title UML Sequence Diagram: io.nats.jparse.node.NumberNode.value
+
+    participant NumberNode
+    participant Integer
+    participant Long
+    participant Double
+    participant Object
+
+    NumberNode->>Integer: isInteger()
+    Integer-->>NumberNode: true
+
+    NumberNode->>Integer: intValue()
+    Integer-->>NumberNode: return
+
+    NumberNode->>Long: isLong()
+    Long-->>NumberNode: true
+
+    NumberNode->>Long: longValue()
+    Long-->>NumberNode: return
+
+    NumberNode->>Double: isInteger()
+    Double-->>NumberNode: false
+
+    NumberNode->>Double: isLong()
+    Double-->>NumberNode: false
+
+    NumberNode->>Double: doubleValue()
+    Double-->>NumberNode: return
+
+    NumberNode->>Object: return

@@ -1,0 +1,16 @@
+sequenceDiagram
+    title UML Sequence Diagram: io.nats.jparse.parser.functable.JsonFuncParser.doParse
+
+    participant JsonFuncParser
+    participant CharSource
+    participant TokenList
+    participant defaultFunc
+
+    Note right of JsonFuncParser: A note
+
+    JsonFuncParser->>CharSource: parse source, tokens, ch
+    alt ch < 256
+        CharSource->>TokenList: parse source, tokens 
+    else
+        JsonFuncParser->>defaultFunc: parse source, tokens
+    end

@@ -1,0 +1,48 @@
+sequenceDiagram
+    title io.nats.jparse.parser.indexoverlay.JsonStrictParser.parseArrayItem
+    participant source
+    participant tokens
+    participant parseObject
+    participant parseArray
+    participant parseTrue
+    participant parseFalse
+    participant parseNull
+    participant parseString
+    participant parseNumber
+    participant UnexpectedCharacterException
+
+    source->>source: getCurrentChar()
+    source->>source: nextSkipWhiteSpace()
+    source-->>tokens: getCurrentChar()
+    alt ch is OBJECT_START_TOKEN
+        source->>parseObject: parseObject(source, tokens)
+    else ch is ARRAY_START_TOKEN
+        source->>parseArray: parseArray(source, tokens)
+    else ch is TRUE_BOOLEAN_START
+        source->>parseTrue: parseTrue(source, tokens)
+    else ch is FALSE_BOOLEAN_START
+        source->>parseFalse: parseFalse(source, tokens)
+    else ch is NULL_START
+        source->>parseNull: parseNull(source, tokens)
+    else ch is STRING_START_TOKEN
+        source->>parseString: parseString(source, tokens)
+    else ch is NUM_0 or NUM_1 or NUM_2 or NUM_3 or NUM_4 or NUM_5 or NUM_6 or NUM_7 or NUM_8 or NUM_9 or MINUS or PLUS
+        source->>parseNumber: parseNumber(source, tokens)
+    alt source.getCurrentChar() is ARRAY_END_TOKEN or source.getCurrentChar() is ARRAY_SEP
+        alt source.getCurrentChar() is ARRAY_END_TOKEN
+            source->>source: next()
+            return true
+        else
+            // do nothing
+        end
+    else ch is ARRAY_END_TOKEN
+        alt startChar is ARRAY_SEP
+            throw UnexpectedCharacterException("Parsing Array Item", "Trailing comma", source, (char) ch)
+        else
+            source->>source: next()
+            return true
+        end
+    else
+        throw UnexpectedCharacterException("Parsing Array Item", "Unexpected character", source, (char) ch)
+    end
+    return false

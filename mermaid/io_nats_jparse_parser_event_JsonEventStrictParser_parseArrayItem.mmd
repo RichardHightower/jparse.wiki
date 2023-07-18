@@ -1,0 +1,59 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.parser.event.JsonEventStrictParser.parseArrayItem
+    participant source as CharSource
+    participant event as TokenEventListener
+    participant parser as JsonEventStrictParser
+
+    Note right of parser: A note
+
+    source->>parser: getCurrentChar()
+    parser->>source: nextSkipWhiteSpace()
+    alt ch = ParseConstants.OBJECT_START_TOKEN
+        parser->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+        parser->>parser: parseObject(source, event)
+        parser->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+    else ch = ParseConstants.ARRAY_START_TOKEN
+        parser->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+        parser->>parser: parseArray(source, event)
+        parser->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+    else ch = ParseConstants.TRUE_BOOLEAN_START
+        parser->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+        parser->>parser: parseTrue(source, event)
+        parser->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+    else ch = ParseConstants.FALSE_BOOLEAN_START
+        parser->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+        parser->>parser: parseFalse(source, event)
+        parser->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+    else ch = ParseConstants.NULL_START
+        parser->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+        parser->>parser: parseNull(source, event)
+        parser->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+    else ch = ParseConstants.STRING_START_TOKEN
+        parser->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+        parser->>parser: parseString(source, event)
+        parser->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+    else ch = ParseConstants.NUM_0 or ch = ParseConstants.NUM_1 or ch = ParseConstants.NUM_2 or ch = ParseConstants.NUM_3 or ch = ParseConstants.NUM_4 or ch = ParseConstants.NUM_5 or ch = ParseConstants.NUM_6 or ch = ParseConstants.NUM_7 or ch = ParseConstants.NUM_8 or ch = ParseConstants.NUM_9 or ch = ParseConstants.MINUS or ch = ParseConstants.PLUS
+        parser->>event: start(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+        parser->>parser: parseNumber(source, event)
+        parser->>event: end(TokenTypes.ARRAY_ITEM_TOKEN, getIndex(), source)
+        parser->>source: getCurrentChar()
+        alt source.getCurrentChar() == ParseConstants.ARRAY_END_TOKEN or source.getCurrentChar() == ParseConstants.ARRAY_SEP
+            alt source.getCurrentChar() == ParseConstants.ARRAY_END_TOKEN
+                source->>source: next()
+                parser->>parser: return true
+            else
+                // do nothing
+            end
+        end
+    else ch = ParseConstants.ARRAY_END_TOKEN
+        alt startChar == ParseConstants.ARRAY_SEP
+            throw new UnexpectedCharacterException("Parsing Array Item", "Trailing comma", source, (char) ch)
+        else
+            source->>source: next()
+            parser->>parser: return true
+        end
+    else
+        throw new UnexpectedCharacterException("Parsing Array Item", "Unexpected character", source, (char) ch)
+    end
+
+    parser->>parser: return false

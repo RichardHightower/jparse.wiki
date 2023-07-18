@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant JsonStrictParser
+    participant CharSource
+    participant TokenList
+    participant Token
+    
+    Note over JsonStrictParser: parseObject()
+    
+    JsonStrictParser->CharSource: levelCheck(source)
+    
+    CharSource->TokenList: getIndex()
+    TokenList->Token: placeHolder()
+    
+    loop while not done
+        alt parseKey(source, tokens) returns true
+            JsonStrictParser->CharSource: parseKey()
+        else parseValue(source, tokens) returns true
+            JsonStrictParser->CharSource: parseValue()
+        end
+    end
+    
+    CharSource->CharSource: next()
+    TokenList->TokenList: set(tokenListIndex, new Token(startSourceIndex, source.getIndex(), TokenTypes.OBJECT_TOKEN))

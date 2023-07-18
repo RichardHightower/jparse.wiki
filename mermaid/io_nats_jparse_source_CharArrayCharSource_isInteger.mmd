@@ -1,0 +1,26 @@
+sequenceDiagram
+    title io.nats.jparse.source.CharArrayCharSource.isInteger
+
+    participant Source as io.nats.jparse.source.CharArrayCharSource
+    participant Method as isInteger
+
+    Note right of Source: Initialize variables
+    Source->>Method: offset, end
+    Method-->>Source: len
+
+    Note right of Source: Check if length is less than cmpLen
+    Method->>Method: cmpLen
+    Method-->>Method: Return true if len < cmpLen
+
+    Note right of Source: Check if length is greater than cmpLen
+    Method->>Method: cmpLen
+    Method-->>Method: Return false if len > cmpLen
+
+    Note right of Source: Compare digitChars and cmpStr
+    Method->>Method: cmpStr
+    Method-->>Method: Iterate over digitChars[offset + i] and cmpStr[i]
+    Method-->>Method: Return false if diff != 0
+
+    Method-->>Method: Return true
+
+    Note left of Source: End

@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant BenchMark
+    participant JsonParser
+    participant JsonArray
+    participant Exception
+    
+    BenchMark->>JsonParser: Create JsonParser object
+    JsonParser-->>BenchMark: Return JsonParser object
+    
+    BenchMark->>JsonParser: Parse doublesJsonData
+    JsonParser->>JsonArray: Get Array from parsed data
+    JsonArray-->>BenchMark: Return JsonArray object
+    
+    alt Parsing successful
+        BenchMark-->>BenchMark: Print "DONE"
+    else Exception occurred
+        BenchMark->>Exception: Catch exception
+        Exception-->>BenchMark: Return caught exception
+    end

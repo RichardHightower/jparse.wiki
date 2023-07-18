@@ -1,0 +1,34 @@
+sequenceDiagram
+    title UML Sequence Diagram for io.nats.jparse.node.ObjectNode.lookupElement
+
+    participant ObjectNode
+    participant HashMap
+    participant Node
+    participant Token
+    participant NodeUtils
+
+    ObjectNode->HashMap: elementMap == null?
+    Note right of HashMap: Create new HashMap
+    HashMap->ObjectNode: Return HashMap
+
+    ObjectNode->HashMap: get(key)
+    HashMap->Node: Return node/null
+    Note left of Node: node = null?
+
+    alt node != null
+        Node->ObjectNode: Return node
+    else node == null
+        ObjectNode->ObjectNode: childrenTokens()
+        Note right of ObjectNode: childrenTokens = List of Tokens
+
+        ObjectNode->NodeUtils: doesMatchKey(itemKey, key)
+        NodeUtils->NodeUtils: Create node for object
+        Note right of NodeUtils: node = created node
+
+        ObjectNode->HashMap: elementMap.put(key, node)
+        HashMap->ObjectNode: Return HashMap
+
+        Node->ObjectNode: Return node
+    end
+
+    ObjectNode->Node: Return node
